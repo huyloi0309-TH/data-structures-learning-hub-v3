@@ -20,6 +20,9 @@ export const ui = {
   'pages.label': { zh: '教材頁碼', vi: 'Trang sách' },
 
   'home.title': { zh: '用圖像學資料結構', vi: 'Học cấu trúc dữ liệu bằng hình ảnh' },
+  'home.stat.modules': { zh: '個單元', vi: 'chương' },
+  'home.stat.lessons': { zh: '堂課', vi: 'bài học' },
+  'home.stat.questions': { zh: '道試題', vi: 'câu trắc nghiệm' },
   'home.lead': {
     zh: '從零開始,用圖解、動畫和練習題,看懂資料結構與基本演算法。',
     vi: 'Bắt đầu từ con số 0, hiểu cấu trúc dữ liệu và thuật toán cơ bản qua sơ đồ, hoạt ảnh và bài tập.'
@@ -39,6 +42,8 @@ export const ui = {
   'home.start': { zh: '查看所有課程', vi: 'Xem tất cả bài học' },
 
   'modules.title': { zh: '課程列表', vi: 'Danh sách bài học' },
+  'modules.jump': { zh: '快速跳到單元', vi: 'Nhảy nhanh đến chương' },
+  'modules.progress': { zh: '已完成', vi: 'Đã xong' },
   'modules.lead': {
     zh: '6 個單元,共 24 堂課。尚未完成的課程會標示「即將推出」。',
     vi: '6 chương, 24 bài. Bài chưa làm xong được ghi "Sắp ra mắt".'

@@ -1,34 +1,53 @@
 /* Variables, reset, typography, and language switching rules. */
 :root {
-  --color-bg: #f6f8fb;
+  --color-bg: #f1f4fb;
   --color-surface: #ffffff;
-  --color-text: #1b2430;
-  --color-muted: #4f5d70;
-  --color-border: #d3dae4;
-  --color-primary: #1f5fbf;
-  --color-primary-dark: #17488f;
+  --color-surface-alt: #eef1fb;
+  --color-text: #1a2233;
+  --color-muted: #475166;
+  --color-border: #d5dbea;
+  --color-primary: #4338ca;
+  --color-primary-dark: #3730a3;
+  --color-primary-soft: #e0e7ff;
   --color-on-primary: #ffffff;
-  --color-active: #1f8a4c;      /* active / top / front element */
-  --color-highlight: #e0a100;   /* highlighted / being compared */
-  --color-error: #c0392b;       /* error / overflow / underflow */
-  --color-done: #6b4fbb;        /* finished element */
-  --color-focus: #ff7a00;
+  --color-on-primary-muted: #e0e7ff;
+  --color-on-primary-soft: rgba(255, 255, 255, 0.16);
+  --color-active: #15803d;      /* active / top / front element */
+  --color-highlight: #f59e0b;   /* highlighted / being compared */
+  --color-highlight-dark: #92400e;
+  --color-error: #b91c1c;       /* error / overflow / underflow */
+  --color-done: #7c3aed;        /* finished element */
+  --color-focus: #ea580c;
+
+  /* One accent color per module (used for borders and icon tiles). */
+  --mod-recursion: #7c3aed;
+  --mod-queue: #0891b2;
+  --mod-list: #16a34a;
+  --mod-tree: #d97706;
+  --mod-sorting: #db2777;
+  --mod-searching: #2563eb;
+
+  --gradient-hero: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
+  --shadow-sm: 0 1px 3px rgba(26, 34, 51, 0.1);
+  --shadow-md: 0 6px 18px rgba(26, 34, 51, 0.12);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2.5rem;
+  --touch-size: 44px;           /* minimum height of buttons and links */
 
   --font-body: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
   --font-size-body: 1rem;       /* 16px */
   --font-size-small: 0.875rem;
-  --font-size-h1: 2rem;
-  --font-size-h2: 1.5rem;
+  --font-size-h1: 2.4rem;
+  --font-size-h2: 1.6rem;
   --font-size-h3: 1.2rem;
   --line-height: 1.6;
-  --radius: 8px;
+  --radius: 12px;
+  --radius-sm: 8px;
   --content-width: 960px;
 }
 
@@ -53,6 +72,10 @@ code, pre { font-family: var(--font-code); }
 
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -60,7 +83,7 @@ code, pre { font-family: var(--font-code); }
 
 /* Language switching: html[data-lang] is "both", "zh", or "vi". */
 .bi > .zh, .bi > .vi { display: block; }
-.bi > .vi { color: var(--color-muted); font-size: 0.95em; }
+.bi > .vi { color: var(--color-muted); font-size: 0.92em; }
 .bi-inline > .zh, .bi-inline > .vi { display: inline; }
 html[data-lang="both"] .bi-inline > .vi::before { content: " · "; }
 html[data-lang="zh"] .vi { display: none; }
@@ -70,8 +93,11 @@ html[data-lang="vi"] .bi-inline > .vi::before { content: none; }
 html[data-lang="vi"] .bi > .vi,
 html[data-lang="zh"] .bi > .zh { color: inherit; font-size: inherit; }
 
-/* On colored backgrounds the second language must keep the same readable color. */
+/* On colored backgrounds the second language keeps a readable color. */
 .main-nav a[aria-current="page"] .vi,
 .btn .vi,
-.lang-switch button[aria-pressed="true"] .vi { color: inherit; }
+.lang-switch button[aria-pressed="true"] .vi,
+.hero-banner .vi { color: var(--color-on-primary-muted); }
 .btn-secondary .vi { color: var(--color-primary); }
+.btn-light .vi,
+.hero-banner .btn-light .vi { color: var(--color-primary-dark); }

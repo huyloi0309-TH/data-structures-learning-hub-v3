@@ -1,17 +1,17 @@
 {
   "_comment": "Hand-edited map. 'lessons' fixes the learning order and status (planned | in-progress | done). 'questions' maps a question id to a lesson slug. build-data.py reads this file.",
   "modules": [
-    { "id": "recursion", "zh": "遞迴", "vi": "Đệ quy",
+    { "id": "recursion", "icon": "🔁", "zh": "遞迴", "vi": "Đệ quy",
       "blurb": { "zh": "函數呼叫自己,把大問題拆成小問題。", "vi": "Hàm tự gọi chính nó để chia bài toán lớn thành bài toán nhỏ." } },
-    { "id": "queue", "zh": "佇列", "vi": "Hàng đợi",
+    { "id": "queue", "icon": "🚶", "zh": "佇列", "vi": "Hàng đợi",
       "blurb": { "zh": "先進先出 (FIFO) 的線性結構。", "vi": "Cấu trúc tuyến tính vào trước ra trước (FIFO)." } },
-    { "id": "list", "zh": "串列", "vi": "Danh sách",
+    { "id": "list", "icon": "📋", "zh": "串列", "vi": "Danh sách",
       "blurb": { "zh": "陣列與鏈結串列:兩種存放一串資料的方式。", "vi": "Mảng và danh sách liên kết: hai cách lưu một dãy dữ liệu." } },
-    { "id": "tree", "zh": "樹狀結構", "vi": "Cây",
+    { "id": "tree", "icon": "🌳", "zh": "樹狀結構", "vi": "Cây",
       "blurb": { "zh": "用階層關係組織資料,二元樹是最常見的樹。", "vi": "Tổ chức dữ liệu theo cấp bậc; cây nhị phân là loại phổ biến nhất." } },
-    { "id": "sorting", "zh": "排序", "vi": "Sắp xếp",
+    { "id": "sorting", "icon": "↕️", "zh": "排序", "vi": "Sắp xếp",
       "blurb": { "zh": "把資料依大小排好順序的四種基本方法。", "vi": "Bốn cách cơ bản để sắp xếp dữ liệu theo thứ tự." } },
-    { "id": "searching", "zh": "搜尋", "vi": "Tìm kiếm",
+    { "id": "searching", "icon": "🔍", "zh": "搜尋", "vi": "Tìm kiếm",
       "blurb": { "zh": "在資料中找出目標值的方法。", "vi": "Các cách tìm một giá trị trong dữ liệu." } }
   ],
   "lessons": [
@@ -40,5 +40,25 @@
     { "slug": "binary-search", "module": "searching", "status": "planned" },
     { "slug": "binary-tree-search", "module": "searching", "status": "planned" }
   ],
-  "questions": {}
+  "questions": {
+    "rec-001": "recursion",
+    "rec-002": "recursion",
+    "rec-003": "recursion",
+    "rec-004": "recursive-function",
+    "rec-005": "recursive-function",
+    "rec-006": "recursive-function",
+    "rec-007": "fibonacci",
+    "rec-008": "factorial",
+    "rec-009": "factorial",
+    "rec-010": "fibonacci",
+    "rec-011": "fibonacci",
+    "rec-012": "fibonacci",
+    "rec-013": "gcd",
+    "rec-014": "gcd",
+    "rec-015": "tower-of-hanoi",
+    "rec-016": "tower-of-hanoi",
+    "rec-017": "tower-of-hanoi",
+    "rec-018": "tower-of-hanoi",
+    "rec-019": "tower-of-hanoi"
+  }
 }

@@ -1,0 +1,274 @@
+{
+  "_comment": "AI-created answers, bilingual explanations, missing Vietnamese option translations, and AI supplemental questions (so every lesson has >= 3 questions).",
+  "questions": {
+    "rec-001": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "每次呼叫遞迴函數時，系統都要把參數、區域變數與返回位址壓入「系統堆疊 (Stack)」，返回時再依後進先出 (LIFO) 順序彈出，因此需要堆疊輔助。",
+        "vi": "Mỗi lần gọi hàm đệ quy, hệ thống phải đẩy tham số, biến cục bộ và địa chỉ quay về vào ngăn xếp hệ thống (Stack), khi trả về sẽ lấy ra theo thứ tự vào sau ra trước (LIFO). Do đó cần cấu trúc Ngăn xếp (B)."
+      }
+    },
+    "rec-002": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "函數（副程式）在執行過程中直接或間接呼叫自己本身，這種結構稱為「遞迴 (Recursion)」。",
+        "vi": "Chương trình con (hàm) tự gọi lại chính nó trong quá trình thực thi được gọi là Đệ quy (Recursion) — đáp án (C)."
+      }
+    },
+    "rec-003": {
+      "answer": 3,
+      "confidence": "high",
+      "viOptions": {
+        "A": "C",
+        "B": "C++",
+        "C": "PASCAL",
+        "D": "BASIC"
+      },
+      "explanation": {
+        "zh": "依教材第 210–211 頁，早期 BASIC、FORTRAN、COBOL 等語言不支援遞迴呼叫，而 C、C++、PASCAL 均支援遞迴。",
+        "vi": "Theo giáo trình (tr.210–211), các ngôn ngữ đời đầu như BASIC, FORTRAN, COBOL không hỗ trợ gọi đệ quy, trong khi C, C++ và PASCAL đều hỗ trợ. Chọn (D)."
+      }
+    },
+    "rec-004": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "遞迴在執行時需要額外的堆疊空間且呼叫開銷較大（排除 A、C），能解的問題範圍與迴圈相同（排除 D）。其主要優點是程式碼精簡、結構清晰、表達力較強。",
+        "vi": "Đệ quy tốn thêm bộ nhớ ngăn xếp và thời gian gọi hàm (loại A, C), phạm vi bài toán giải được tương đương vòng lặp (loại D). Ưu điểm chính của đệ quy là mã gọn, rõ ràng, khả năng diễn đạt mạnh hơn (B)."
+      }
+    },
+    "rec-005": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "遞迴通常比迴圈慢且多佔用堆疊記憶體（A、B 錯），且早期 BASIC/FORTRAN 等高階語言不支援遞迴（D 錯）。但對河內塔、樹追蹤等問題，遞迴能讓程式碼大幅精簡（C 正確）。",
+        "vi": "Đệ quy thường chạy chậm hơn và tốn bộ nhớ ngăn xếp hơn vòng lặp (A, B sai), và không phải mọi ngôn ngữ bậc cao đều hỗ trợ đệ quy như BASIC/FORTRAN cổ điển (D sai). Với các bài toán như Tháp Hà Nội, đệ quy giúp mã chương trình ngắn gọn hơn hẳn (C đúng)."
+      }
+    },
+    "rec-006": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "計算 n 階乘、費氏數列與河內塔問題都是教材第 3-6 節列舉的經典遞迴應用，因此選「以上皆是」。",
+        "vi": "Tính n giai thừa, dãy Fibonacci và bài toán Tháp Hà Nội đều là các ứng dụng đệ quy kinh điển được trình bày trong mục 3-6 của giáo trình. Chọn (D) Tất cả."
+      }
+    },
+    "rec-007": {
+      "answer": 1,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Tính n giai thừa",
+        "B": "Dãy Fibonacci",
+        "C": "Bài toán Tháp Hà Nội",
+        "D": "Tất cả đều đúng"
+      },
+      "explanation": {
+        "zh": "費氏數列（Fibonacci）的定義為 Fib(0)=0, Fib(1)=1，當 n≥2 時 Fib(n) = Fib(n−1) + Fib(n−2)，即每一項等於前兩項之和。",
+        "vi": "Dãy Fibonacci có định nghĩa Fib(0)=0, Fib(1)=1 và Fib(n) = Fib(n−1) + Fib(n−2) với n ≥ 2, tức mỗi số hạng bằng tổng hai số đứng ngay trước nó. Chọn (B)."
+      }
+    },
+    "rec-008": {
+      "answer": 2,
+      "confidence": "high",
+      "viOptions": {
+        "A": "72",
+        "B": "24",
+        "C": "81",
+        "D": "Không trả về giá trị"
+      },
+      "explanation": {
+        "zh": "逐步展開：fact(0)=1 → fact(1)=3×1=3 → fact(2)=3×3=9 → fact(3)=3×9=27 → fact(4)=3×27=81（即 3⁴ = 81）。",
+        "vi": "Lần lượt tính từ điều kiện dừng: fact(0)=1 → fact(1)=3×1=3 → fact(2)=3×3=9 → fact(3)=3×9=27 → fact(4)=3×27=81 (tức 3⁴ = 81). Chọn (C)."
+      }
+    },
+    "rec-009": {
+      "answer": 3,
+      "confidence": "low",
+      "needsReview": true,
+      "viOptions": {
+        "A": "10",
+        "B": "28",
+        "C": "64",
+        "D": "136"
+      },
+      "explanation": {
+        "zh": "【題目勘誤與假設】原題函數宣告為 int f(int n)，但題幹問 fact(4) 且遞迴式寫成 2*fact(n-1)+8。比對四個選項，唯一能對應選項的合理解讀是排印時把同一遞迴函數混寫為 f 與 fact，即假設函數統一為 f(n)：f(0)=1，f(n)=2*f(n-1)+8。據此計算：f(0)=1 → f(1)=2×1+8=10 → f(2)=2×10+8=28 → f(3)=2×28+8=64 → f(4)=2×64+8=136（選項 A、B、C 恰好是 f(1)、f(2)、f(3)）。",
+        "vi": "[Đính chính & Giả định đề gốc] Đề gốc khai báo hàm tên `int f(int n)` nhưng câu hỏi ghi `fact(4)` và thân hàm gọi `2*fact(n-1)+8`. Đối chiếu 4 phương án, cách hiểu hợp lý duy nhất khớp đáp án là sách in nhầm tên cùng một hàm đệ quy giữa `f` và `fact` — giả định thống nhất hàm là `f(n)` với `f(0)=1`, `f(n)=2*f(n-1)+8`. Khi đó: f(0)=1 → f(1)=2×1+8=10 → f(2)=2×10+8=28 → f(3)=2×28+8=64 → f(4)=2×64+8=136 (ba phương án A, B, C chính là f(1), f(2), f(3)). Chọn (D)."
+      }
+    },
+    "rec-010": {
+      "answer": 1,
+      "confidence": "high",
+      "viOptions": {
+        "A": "8",
+        "B": "13",
+        "C": "21",
+        "D": "34"
+      },
+      "explanation": {
+        "zh": "從第 0 項依序寫出：Fib(0)=0, Fib(1)=1, Fib(2)=1, Fib(3)=2, Fib(4)=3, Fib(5)=5, Fib(6)=8, Fib(7)=13。",
+        "vi": "Liệt kê từ số hạng thứ 0: Fib(0)=0, Fib(1)=1, Fib(2)=1, Fib(3)=2, Fib(4)=3, Fib(5)=5, Fib(6)=8, Fib(7)=13. Chọn (B)."
+      }
+    },
+    "rec-011": {
+      "answer": 0,
+      "confidence": "high",
+      "viOptions": {
+        "A": "21",
+        "B": "20",
+        "C": "18",
+        "D": "13"
+      },
+      "explanation": {
+        "zh": "承費氏數列：F(0)=0, F(1)=1, F(2)=1, F(3)=2, F(4)=3, F(5)=5, F(6)=8, F(7)=13, F(8)=13+8=21。",
+        "vi": "Tính tiếp dãy Fibonacci: F(6)=8, F(7)=13 ⇒ F(8) = F(7) + F(6) = 13 + 8 = 21. Chọn (A)."
+      }
+    },
+    "rec-012": {
+      "answer": 0,
+      "confidence": "medium",
+      "explanation": {
+        "zh": "在本章（遞迴）脈絡中，以遞迴函數求費氏數列 Fib(n)=Fib(n−1)+Fib(n−2) 時，系統必須利用「堆疊 (Stack)」保存每次未完成的函數呼叫與返回位址（教材亦將費氏數列歸於遞迴與堆疊支援的應用）。註：若改用迴圈填表則可用陣列，但依本章遞迴實作應選堆疊 (A)。",
+        "vi": "Trong ngữ cảnh chương Đệ quy của giáo trình, khi tính dãy Fibonacci bằng hàm đệ quy `Fib(n) = Fib(n-1) + Fib(n-2)`, hệ thống dùng Ngăn xếp (Stack) để lưu trạng thái các lời gọi hàm chưa hoàn tất. (Lưu ý: nếu khử đệ quy bằng quy hoạch động có thể dùng mảng, nhưng theo cách cài đặt đệ quy của chương 3 thì cấu trúc hỗ trợ là Ngăn xếp — chọn A)."
+      }
+    },
+    "rec-013": {
+      "answer": 1,
+      "confidence": "medium",
+      "explanation": {
+        "zh": "依教材第 225 頁的 GCD 演算法：`c = a % b; if (c == 0) return b; else return GCD(b, c);`。求 18 與 15：第 1 次呼叫 GCD(18, 15)，c = 18 % 15 = 3 ≠ 0，遞迴呼叫 GCD(15, 3)；第 2 次呼叫 GCD(15, 3)，c = 15 % 3 = 0，直接回傳 3 結束。共呼叫 2 次。（註：若寫成以 b==0 為終止條件則會多呼叫 1 次，本題依教材程式為 2 次）。",
+        "vi": "Theo đúng thuật toán GCD ở trang 225 giáo trình (`c = a % b; if (c == 0) return b; else return GCD(b, c);`): Lần gọi 1: `GCD(18, 15)` tính `c = 18 % 15 = 3 ≠ 0` nên gọi tiếp `GCD(15, 3)`. Lần gọi 2: `GCD(15, 3)` tính `c = 15 % 3 = 0` nên trả về `3` và dừng ngay. Tổng cộng hàm `GCD()` được gọi **2 lần** — chọn (B). (Lưu ý: nếu viết điều kiện dừng là `b == 0` thì sẽ tốn 3 lần gọi, nhưng theo mã chuẩn trong sách là 2 lần)."
+      }
+    },
+    "rec-014": {
+      "answer": 1,
+      "confidence": "medium",
+      "explanation": {
+        "zh": "同樣依教材 `c = a % b; if (c == 0) return b;` 追蹤 GCD(55, 32)：① GCD(55,32) 餘 23 → ② GCD(32,23) 餘 9 → ③ GCD(23,9) 餘 5 → ④ GCD(9,5) 餘 4 → ⑤ GCD(5,4) 餘 1 → ⑥ GCD(4,1) 餘 0，回傳 1 結束。共呼叫 6 次。",
+        "vi": "Theo đúng mã GCD của giáo trình (`c = a % b; if (c == 0) return b;`), lần lượt các lời gọi là: ① `GCD(55, 32)` dư 23 → ② `GCD(32, 23)` dư 9 → ③ `GCD(23, 9)` dư 5 → ④ `GCD(9, 5)` dư 4 → ⑤ `GCD(5, 4)` dư 1 → ⑥ `GCD(4, 1)` dư 0, trả về 1 và dừng. Tổng cộng **6 lần** gọi — chọn (B)."
+      }
+    },
+    "rec-015": {
+      "answer": 0,
+      "confidence": "high",
+      "viOptions": {
+        "A": "1, 2, 1",
+        "B": "1, 1, 2",
+        "C": "2, 1, 1",
+        "D": "Không đáp án nào đúng"
+      },
+      "explanation": {
+        "zh": "編號 1 為最小盤、2 為最大盤：先將盤 1 移到輔助柱 B，再將盤 2 移到目標柱 C，最後將盤 1 從 B 移到 C，因此搬移盤號順序為 1, 2, 1。",
+        "vi": "Quy ước đĩa 1 nhỏ nhất, đĩa 2 lớn hơn: Bước 1 chuyển đĩa 1 sang cọc trung gian B; Bước 2 chuyển đĩa 2 sang cọc đích C; Bước 3 chuyển đĩa 1 từ B sang C. Thứ tự đĩa được di chuyển là `1, 2, 1` — chọn (A)."
+      }
+    },
+    "rec-016": {
+      "answer": 3,
+      "confidence": "high",
+      "viOptions": {
+        "A": "1,1,2,3,1,2,1",
+        "B": "1,2,1,3,1,1,2",
+        "C": "2,1,1,3,1,2,1",
+        "D": "1,2,1,3,1,2,1"
+      },
+      "explanation": {
+        "zh": "3 個盤子搬移可拆成三段：先搬上面 2 盤到輔助柱（順序 1, 2, 1），再搬最大盤 3 到目標柱（3），最後再把 2 盤搬到目標柱（順序 1, 2, 1），合起來為 1, 2, 1, 3, 1, 2, 1。",
+        "vi": "Chuyển 3 đĩa gồm 3 giai đoạn: chuyển 2 đĩa trên sang cọc phụ (thứ tự `1, 2, 1`), chuyển đĩa lớn nhất số 3 sang cọc đích (`3`), rồi chuyển 2 đĩa từ cọc phụ sang cọc đích (`1, 2, 1`). Ghép lại được `1,2,1,3,1,2,1` — chọn (D)."
+      }
+    },
+    "rec-017": {
+      "answer": 1,
+      "confidence": "high",
+      "viOptions": {
+        "A": "4, 8",
+        "B": "3, 7",
+        "C": "2, 3",
+        "D": "3, 4"
+      },
+      "explanation": {
+        "zh": "河內塔 n 個盤子的最少搬移次數為 2ⁿ − 1。當 n=2 時為 2² − 1 = 3 次；當 n=3 時為 2³ − 1 = 7 次。",
+        "vi": "Số lần chuyển ít nhất cho n đĩa là 2ⁿ − 1. Với n = 2: 2² − 1 = 3 lần; với n = 3: 2³ − 1 = 7 lần. Lần lượt là `3, 7` — chọn (B)."
+      }
+    },
+    "rec-018": {
+      "answer": 0,
+      "confidence": "high",
+      "viOptions": {
+        "A": "31",
+        "B": "32",
+        "C": "15",
+        "D": "16"
+      },
+      "explanation": {
+        "zh": "套用最少搬移次數公式 2ⁿ − 1：當 n = 5 時，2⁵ − 1 = 32 − 1 = 31 次。",
+        "vi": "Áp dụng công thức 2ⁿ − 1 với n = 5: 2⁵ − 1 = 32 − 1 = 31 lần chuyển. Chọn (A)."
+      }
+    },
+    "rec-019": {
+      "answer": 1,
+      "confidence": "high",
+      "viOptions": {
+        "A": "2n−1",
+        "B": "2ⁿ−1",
+        "C": "2(n−1)",
+        "D": "2ⁿ⁻¹"
+      },
+      "explanation": {
+        "zh": "設 T(n) 為搬移 n 個盤子的最少次數，遞迴關係為 T(n) = 2·T(n−1) + 1 且 T(1) = 1，解得 T(n) = 2ⁿ − 1。",
+        "vi": "Gọi T(n) là số lần chuyển tối thiểu cho n đĩa. Do phải chuyển n−1 đĩa hai lần và đĩa lớn nhất 1 lần nên T(n) = 2·T(n−1) + 1 với T(1) = 1, giải ra T(n) = 2ⁿ − 1. Chọn (B)."
+      }
+    }
+  },
+  "aiQuestions": [
+    {
+      "id": "rec-ai-001",
+      "topic": "factorial",
+      "page": 219,
+      "source": "ai",
+      "question": {
+        "zh": "以遞迴函數 `int fact(int n) { if (n == 1) return 1; else return n * fact(n - 1); }` 計算 `fact(5)` 時，回傳值與函數被呼叫的總次數分別為何？",
+        "vi": "Khi gọi `fact(5)` với hàm đệ quy `int fact(int n) { if (n == 1) return 1; else return n * fact(n - 1); }`, giá trị trả về và tổng số lần hàm `fact` được gọi lần lượt là bao nhiêu?"
+      },
+      "code": null,
+      "options": [
+        { "zh": "120，呼叫 4 次", "vi": "120, gọi 4 lần" },
+        { "zh": "120，呼叫 5 次", "vi": "120, gọi 5 lần" },
+        { "zh": "24，呼叫 5 次", "vi": "24, gọi 5 lần" },
+        { "zh": "120，呼叫 6 次", "vi": "120, gọi 6 lần" }
+      ],
+      "answer": 1,
+      "explanation": {
+        "zh": "呼叫鏈為 fact(5) → fact(4) → fact(3) → fact(2) → fact(1)，在 n=1 觸發終止條件，共呼叫 5 次；回傳值為 5×4×3×2×1 = 120。",
+        "vi": "Chuỗi lời gọi là `fact(5) → fact(4) → fact(3) → fact(2) → fact(1)`, dừng tại `n == 1` nên có tất cả 5 lần gọi; kết quả trả về là 5! = 5×4×3×2×1 = 120."
+      },
+      "confidence": "high",
+      "needsReview": false
+    },
+    {
+      "id": "rec-ai-002",
+      "topic": "gcd",
+      "page": 225,
+      "source": "ai",
+      "question": {
+        "zh": "使用教材的輾轉相除遞迴函數 `c = a % b; if (c == 0) return b; else return GCD(b, c);` 求 `GCD(48, 18)`，最大公因數與呼叫次數分別為何？",
+        "vi": "Dùng hàm đệ quy Euclid trong giáo trình (`c = a % b; if (c == 0) return b; else return GCD(b, c);`) để tính `GCD(48, 18)`, ước chung lớn nhất và số lần gọi hàm lần lượt là:"
+      },
+      "code": null,
+      "options": [
+        { "zh": "6，呼叫 2 次", "vi": "6, gọi 2 lần" },
+        { "zh": "6，呼叫 3 次", "vi": "6, gọi 3 lần" },
+        { "zh": "3，呼叫 3 次", "vi": "3, gọi 3 lần" },
+        { "zh": "6，呼叫 4 次", "vi": "6, gọi 4 lần" }
+      ],
+      "answer": 1,
+      "explanation": {
+        "zh": "① GCD(48, 18)：48 % 18 = 12 ≠ 0 → ② GCD(18, 12)：18 % 12 = 6 ≠ 0 → ③ GCD(12, 6)：12 % 6 = 0，回傳 6。因此最大公因數為 6，共呼叫 3 次。",
+        "vi": "① `GCD(48, 18)`: 48 % 18 = 12 ≠ 0 → ② `GCD(18, 12)`: 18 % 12 = 6 ≠ 0 → ③ `GCD(12, 6)`: 12 % 6 = 0, trả về 6 và dừng. Vậy UCLN là 6 và hàm được gọi 3 lần."
+      },
+      "confidence": "high",
+      "needsReview": false
+    }
+  ]
+}
