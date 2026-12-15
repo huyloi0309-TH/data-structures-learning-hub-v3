@@ -1,0 +1,934 @@
+[
+ {
+  "index": 1,
+  "heading": [
+   "Đệ quy",
+   "遞迴"
+  ],
+  "source": "Nguồn: mục 3-4, tr.210–211",
+  "pages": [
+   210,
+   211
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Đệ quy là chương trình con (hàm) có thể tự gọi chính nó.",
+   "Ví dụ: hàm A(int N) khi thực thi đến một đoạn lệnh nào đó thì lại gọi A. Nhưng hàm có điều kiện kết thúc; khi thỏa điều kiện này thì dừng.",
+   "Lưu ý: đệ quy làm chương trình gọn hơn, nhưng phải dùng rất cẩn thận, nếu không dễ sinh vòng lặp vô hạn hoặc lỗi không lường trước.",
+   "Đặc điểm (特色)",
+   "Hàm có thể tự gọi chính nó.",
+   "Bắt buộc thêm điều kiện dừng để tránh rơi vào trường hợp vô hạn.",
+   "Tăng tính dễ đọc, nhưng hiệu quả thực thi thường kém hơn.",
+   "Một số ngôn ngữ lập trình không hỗ trợ viết chương trình đệ quy.",
+   "Trong một số tình huống đặc biệt, có thể giảm đáng kể khó khăn khi viết chương trình.",
+   "Ngôn ngữ có / không hỗ trợ đệ quy",
+   "Không hỗ trợ: BASIC, FORTRAN, COBOL…",
+   "Có hỗ trợ: C, C++, PASCAL…",
+   "Thuật toán mẫu: tính giai thừa",
+   "Procedure fact(int n)",
+   "begin",
+   "   int result;",
+   "   if (n == 1) then result = 1;      // điều kiện dừng",
+   "   else result = n * fact(n-1);      // gọi đệ quy",
+   "   return result;",
+   "end",
+   "End Procedure"
+  ],
+  "title": {
+   "vi": "Đệ quy",
+   "zh": "遞迴"
+  }
+ },
+ {
+  "index": 2,
+  "heading": [
+   "Hàm đệ quy và so sánh ưu – nhược điểm",
+   "遞迴函數"
+  ],
+  "source": "Nguồn: mục 3-5, tr.211–217",
+  "pages": [
+   211,
+   217
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Khi viết chương trình, chia chương trình thành các hàm độc lập; nếu hàm đó có thể lặp đi lặp lại việc tự gọi chính nó thì gọi là hàm đệ quy.",
+   "Cách làm (作法)",
+   "Từ trên xuống, chia một bài toán lớn thành nhiều bài toán nhỏ.",
+   "Lượng dữ liệu của bài toán nhỏ là phiên bản thu nhỏ của bài toán lớn.",
+   "Ví dụ điển hình nhất của hàm đệ quy là chương trình tính n giai thừa.",
+   "Hai đặc điểm của hàm đệ quy n giai thừa",
+   "Hàm tự gọi lặp lại chính nó: tham số lần gọi thứ nhất là n, thứ hai là n−1, thứ ba là n−2…; giá trị tham số giảm dần.",
+   "Khi giá trị tham số bằng 1 thì phải dừng gọi đệ quy.",
+   "Điều kiện của một hàm đệ quy hợp lệ (tr.219)",
+   "Phải đặt “giá trị đầu” và “giá trị cuối” (ví dụ if (n==1) là giá trị cuối).",
+   "Phải có cập nhật giá trị: ví dụ fact(n-1); biến n mỗi lần đều giảm, không được là hằng số.",
+   "Phải tự gọi chính mình: tên hàm gọi đệ quy phải trùng với tên hàm khai báo.",
+   "Ví dụ: tính 1 + 2 + … + n bằng đệ quy",
+   "Sum(n) = 1 nếu n = 1 (điều kiện dừng);  Sum(n) = n + Sum(n−1) nếu n > 1 (điều kiện đệ quy).",
+   "Quá trình gọi hàm (Hình 3-3, fact(4))",
+   "Gọi lần 1 (n=4) → lần 2 (n=3) → lần 3 (n=2) → lần 4 (n=1). Sau đó trả giá trị về ngược lại: lần 4 trả 1, lần 3 trả 2, lần 2 trả 6, lần 1 trả 24.",
+   "Ưu – nhược điểm: đệ quy và không đệ quy (tr.216)",
+   "TABLE-ROW |  | Đệ quy (遞迴) | Không đệ quy (非遞迴)",
+   "TABLE-ROW | Ưu điểm | Chương trình ngắn gọn, rõ ràng; tiết kiệm bộ nhớ; khả năng diễn đạt mạnh; ít biến cục bộ và biến tạm | Tiết kiệm thời gian thực thi; không cần thêm bộ nhớ ngăn xếp",
+   "TABLE-ROW | Nhược điểm | Truy xuất tham số khi chạy tốn thời gian; cần thêm bộ nhớ ngăn xếp hỗ trợ | Chương trình dài; tốn bộ nhớ; khả năng diễn đạt yếu; nhiều biến cục bộ và biến tạm"
+  ],
+  "title": {
+   "vi": "Hàm đệ quy và so sánh ưu – nhược điểm",
+   "zh": "遞迴函數"
+  }
+ },
+ {
+  "index": 3,
+  "heading": [
+   "n giai thừa (n!)",
+   "n 階乘"
+  ],
+  "source": "Nguồn: mục 3-6.1, tr.212–219",
+  "pages": [
+   212,
+   219
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "n! = n × (n−1) × (n−2) × (n−3) × … × 1",
+   "Ví dụ: 5! = 5 × 4! = 5 × 4 × 3! = 5 × 4 × 3 × 2! = 5 × 4 × 3 × 2 × 1! ; vì 1! = 1.",
+   "Công thức đệ quy (假設)",
+   "f(n) = 1 nếu n = 1;  f(n) = n × f(n−1) nếu n ≥ 2.",
+   "Thuật toán",
+   "Procedure fact(int n)",
+   "Begin",
+   "   int Result;",
+   "   if (n == 1) then Result = 1;",
+   "   else Result = n * fact(n-1);",
+   "   return Result;",
+   "End",
+   "End Procedure",
+   "Chương trình C (ch3-6.1.c) – ý chính",
+   "int fact(int N) {            // tên hàm đệ quy",
+   "   if (N == 1) return 1;",
+   "   else return N * fact(N - 1);   // hàm tự gọi chính nó",
+   "}",
+   "Cách viết không đệ quy (tr.216)",
+   "Dùng vòng lặp: đặt Result = 1; for (i = n; i >= 1; i--) Result *= i; return Result. Nguyên lý: lần lượt nhân, mỗi vòng giảm i đi 1."
+  ],
+  "title": {
+   "vi": "n giai thừa (n!)",
+   "zh": "n 階乘"
+  }
+ },
+ {
+  "index": 4,
+  "heading": [
+   "Dãy Fibonacci",
+   "費氏數列"
+  ],
+  "source": "Nguồn: mục 3-6.2, tr.221–224",
+  "pages": [
+   221,
+   224
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Số hạng thứ 0 của dãy là 0, số hạng thứ 1 là 1; mỗi số hạng còn lại bằng tổng của hai số hạng đứng ngay trước nó.",
+   "Công thức (假設)",
+   "Fib(n) = 0 nếu n = 0;  Fib(n) = 1 nếu n = 1;  Fib(n) = Fib(n−1) + Fib(n−2) nếu n ≥ 2.",
+   "Bảng giá trị",
+   "TABLE-ROW | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8",
+   "TABLE-ROW | Fib(n) | 0 | 1 | 1 | 2 | 3 | 5 | 8 | 13 | 21",
+   "",
+   "Thuật toán",
+   "Procedure Fib(int n)",
+   "Begin",
+   "   if (n = 0) return 0;",
+   "   if (n = 1) return 1;",
+   "   if (n >= 2) return Fib(n-1) + Fib(n-2);",
+   "End",
+   "End Procedure",
+   "Muốn tính Fib(8) phải tính từ số hạng thứ 0 (=0) và thứ 1 (=1) trở đi."
+  ],
+  "title": {
+   "vi": "Dãy Fibonacci",
+   "zh": "費氏數列"
+  }
+ },
+ {
+  "index": 5,
+  "heading": [
+   "Ước chung lớn nhất (UCLN)",
+   "最大公因數"
+  ],
+  "source": "Nguồn: mục 3-6.3, tr.224–226",
+  "pages": [
+   224,
+   226
+  ],
+  "lines": [
+   "Ý tưởng (作法)",
+   "Trong toán học, tìm UCLN (Greatest Common Divisor) thường dùng phép chia liên tiếp (輾轉相除法), còn gọi là thuật toán Euclid (歐幾里德演算法). Chia hai số lặp lại cho đến khi số dư bằng 0, rồi lấy số chia khác 0 cuối cùng làm UCLN.",
+   "Công thức toán (數學式)",
+   "GCD(A, B) = B nếu A % B = 0;  GCD(A, B) = GCD(B, A % B) trong trường hợp khác. (% là phép lấy dư)",
+   "Thuật toán",
+   "Procedure GCD(int a, int b)",
+   "Begin",
+   "   c = a % b;",
+   "   if (c == 0) return b;       // dư 0 → trả số chia",
+   "   else return GCD(b, c);      // gọi đệ quy",
+   "End",
+   "End Procedure",
+   "Ví dụ: UCLN của 18 và 15",
+   "Bước 1: lấy số lớn 18 làm số bị chia, số nhỏ 15 làm số chia.",
+   "Bước 2: 18 ÷ 15 được thương 1, dư 3 (dư khác 0).",
+   "Bước 3: số chia 15 thành số bị chia, số dư 3 thành số chia; chia tiếp.",
+   "Bước 4: 15 ÷ 3 dư 0 → dừng; số chia 3 chính là UCLN. Kết quả: 3."
+  ],
+  "title": {
+   "vi": "Ước chung lớn nhất (UCLN)",
+   "zh": "最大公因數"
+  }
+ },
+ {
+  "index": 6,
+  "heading": [
+   "Bài toán Tháp Hà Nội",
+   "河內塔問題"
+  ],
+  "source": "Nguồn: mục 3-6.4, tr.227–228",
+  "pages": [
+   227,
+   228
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Có 3 cọc A, B, C và N chiếc đĩa có kích thước khác nhau; ban đầu N đĩa xếp ở cọc A. Hỏi ít nhất phải chuyển bao nhiêu lần để dời N đĩa từ cọc A sang cọc C?",
+   "Luật chơi (規則)",
+   "Mỗi lần chỉ được di chuyển một đĩa.",
+   "Trong quá trình chuyển, đĩa nhỏ không được đặt dưới đĩa lớn.",
+   "Quy ước (重要觀念)",
+   "n là số đĩa; A là “nguồn”; B là “trung gian”; C là “đích”.",
+   "Chia n đĩa thành ba bước (圖解說明)",
+   "① Trước hết chuyển n−1 đĩa phía trên sang cọc kia (cọc trung gian B).",
+   "② Rồi chuyển đĩa lớn nhất sang đích C.",
+   "③ Cuối cùng chuyển n−1 đĩa còn lại sang đích C.",
+   "Thuật toán",
+   "Procedure Towers(n, A, B, C)",
+   "Begin",
+   "   if (n == 1) printf(\"A to C\");",
+   "   else {",
+   "      Towers(n-1, A, C, B);   // chuyển n-1 đĩa từ A sang B",
+   "      printf(\"A to C\");       // chuyển 1 đĩa từ A sang C",
+   "      Towers(n-1, B, A, C);   // chuyển n-1 đĩa từ B sang C",
+   "   }",
+   "End",
+   "End Procedure",
+   "Số lần chuyển",
+   "Với n đĩa cần ít nhất 2ⁿ − 1 lần chuyển (2 đĩa: 3 lần; 3 đĩa: 7 lần; 5 đĩa: 31 lần). Công thức này không được nêu trong phần văn bản sách mà xuất hiện qua các câu trắc nghiệm; đây là kết quả toán học chuẩn."
+  ],
+  "title": {
+   "vi": "Bài toán Tháp Hà Nội",
+   "zh": "河內塔問題"
+  }
+ },
+ {
+  "index": 7,
+  "heading": [
+   "Hàng đợi (Queue)",
+   "佇列"
+  ],
+  "source": "Nguồn: mục 4-1, tr.238–248",
+  "pages": [
+   238,
+   248
+  ],
+  "lines": [
+   "Ví dụ đời sống",
+   "Xếp hàng lên xe buýt, xếp hàng mua vé xem phim… ai đến trước được xử lý trước, ai đến sau xử lý sau.",
+   "Định nghĩa (定義)",
+   "Hàng đợi là một nhóm phần tử cùng tính chất, có tính chất vào trước ra trước (FIFO).",
+   "Hai phép toán (兩個操作運算)",
+   "Add(item, Queue) – còn gọi là Enqueue: thêm một phần tử mới vào đuôi (Rear) hàng đợi.",
+   "Delete(item, Queue) – còn gọi là Dequeue: xóa một phần tử từ đầu (Front) hàng đợi.",
+   "Các thao tác thường dùng (佇列常用專有名詞)",
+   "Create(Queue): tạo một hàng đợi rỗng.",
+   "Add(item, Queue) / Enqueue: thêm vào đuôi (Rear).",
+   "Delete(item, Queue) / Dequeue: xóa từ đầu (Front).",
+   "IsFull(Queue): kiểm tra hàng đợi đã đầy chưa; đầy trả True, ngược lại False.",
+   "IsEmpty(Queue): kiểm tra hàng đợi rỗng chưa; rỗng trả True, ngược lại False.",
+   "Ví dụ đời thường",
+   "Xếp hàng mua vé (người đứng trước mua trước); xếp hàng lên xe (đến trước lên trước).",
+   "In tài liệu; đọc/ghi dữ liệu trên ổ đĩa từ.",
+   "Robot: cuộc thi robot thông minh cần nhiều robot phối hợp, ví dụ chạy tiếp sức dùng lý thuyết hàng đợi.",
+   "Ứng dụng của hàng đợi (佇列的應用)",
+   "Hệ điều hành có hàng đợi công việc (Job Queue): nếu không xét độ ưu tiên thì công việc vào hệ thống trước được xử lý trước. Ví dụ hàng đợi in: dữ liệu gửi đến trước được in trước, nếu có hai dữ liệu trở lên thì xếp vào hàng đợi chờ in.",
+   "Lập lịch công việc của hệ điều hành.",
+   "Chương trình mô phỏng của máy tính.",
+   "Sắp xếp nhập/xuất (I/O) của đĩa.",
+   "Bộ đệm (Buffer) của I/O.",
+   "Hàng đợi ưu tiên (Priority Queue).",
+   "Duyệt đồ thị theo chiều rộng (BFS)."
+  ],
+  "title": {
+   "vi": "Hàng đợi (Queue)",
+   "zh": "佇列"
+  }
+ },
+ {
+  "index": 8,
+  "heading": [
+   "Cài đặt hàng đợi bằng mảng",
+   "以陣列來製作佇列"
+  ],
+  "source": "Nguồn: mục 4-2, tr.248–258",
+  "pages": [
+   248,
+   258
+  ],
+  "lines": [
+   "Tổng quan",
+   "Cách thường dùng nhất để làm hàng đợi là dùng mảng một chiều. Một hàng đợi hoàn chỉnh cần viết đủ 5 hàm: Create, Add, Delete, IsFull, IsEmpty.",
+   "1. Create(Queue) – tạo hàng đợi rỗng",
+   "#define N 10          // kích thước hàng đợi",
+   "char Queue[N];        // dùng mảng làm hàng đợi",
+   "int Front = -1;       // chỉ số đầu ban đầu = -1",
+   "int Rear  = -1;       // chỉ số đuôi ban đầu = -1",
+   "Ví dụ N = 10 (đánh số 0~9). Front ghi chỉ số “đầu” hiện tại, Rear ghi chỉ số “đuôi” hiện tại. Front = Rear = −1 biểu thị hàng đợi rỗng.",
+   "2. Add – thêm phần tử",
+   "Procedure Add(item, Queue)",
+   "Begin",
+   "   if (Rear = N-1)        // hàng đợi đầy?",
+   "      Queue Is Full;",
+   "   else {",
+   "      Rear = Rear + 1;    // Rear tăng 1",
+   "      Queue[Rear] = item; // đưa dữ liệu vào vị trí Rear",
+   "   }",
+   "End",
+   "End Procedure",
+   "Ví dụ: Add A, B, C vào hàng đợi rỗng → Rear = 2, Front = −1 (Front không đổi). Khi Rear = N−1 thì hàng đợi đầy; thêm tiếp sẽ thất bại.",
+   "3. Delete – lấy phần tử ra",
+   "Procedure Delete(item, Queue)",
+   "Begin",
+   "   if (Front = Rear)      // hàng đợi rỗng?",
+   "      Queue Is Empty;",
+   "   else {",
+   "      Front = Front + 1;  // Front tăng 1",
+   "      item = Queue[Front];// lấy dữ liệu ra",
+   "   }",
+   "End",
+   "End Procedure",
+   "Ví dụ: hàng đợi có A, B, C (Front = −1, Rear = 2). Delete một lần: Front = 0, Rear giữ nguyên 2, lấy ra A. Khi Front = Rear tức hàng đợi rỗng; Delete tiếp sẽ thất bại.",
+   "Ví dụ chuỗi thao tác Add A; Add B; Add C; Delete; Delete; Add D → Front = 1, Rear = 3, hàng đợi còn C, D.",
+   "4. IsFull – kiểm tra đầy",
+   "Cơ bản: if (Rear = N−1) trả True (đầy), ngược lại False.",
+   "Nhược điểm: khi Rear = N−1 chưa chắc hàng đợi thực sự đầy (vì phía đầu có thể đã được Delete, còn ô trống).",
+   "Cải tiến: phải thêm điều kiện: if (Rear = N−1) And (Front = −1) thì mới đầy; nếu không, như hình sách, vẫn còn ô trống mà kết quả lại báo đầy.",
+   "5. IsEmpty – kiểm tra rỗng",
+   "if (Front = Rear) trả True (rỗng), ngược lại False. Với hàng đợi chưa có dữ liệu, Front = Rear = −1.",
+   "Chương trình C (hàng đợi bằng struct)",
+   "Sách dùng Enqueue: nếu qu.Rear == NUM−1 thì báo “đầy”, ngược lại qu.Q[++qu.Rear] = item; Dequeue: nếu qu.Front == qu.Rear thì báo “rỗng” và trả −1, ngược lại trả qu.Q[++qu.Front]; PrintQueue in nội dung hàng đợi.",
+   "Hàng đợi vòng, hàng đợi nâng cao",
+   "Sách có mục 4-3 (hàng đợi vòng), 4-4 (hàng đợi nâng cao), 4-5 (ứng dụng) nhưng nội dung các mục này nằm ở mã QR của sách, không có trong file."
+  ],
+  "title": {
+   "vi": "Cài đặt hàng đợi bằng mảng",
+   "zh": "以陣列來製作佇列"
+  }
+ },
+ {
+  "index": 9,
+  "heading": [
+   "Danh sách (tuần tự và liên kết)",
+   "串列"
+  ],
+  "source": "Nguồn: mục 5-1, tr.262–264",
+  "pages": [
+   262,
+   264
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Danh sách là tập hợp dữ liệu có thứ tự.",
+   "Phân loại (分類)",
+   "Danh sách tuần tự (循序串列 – Sequential List)",
+   "Danh sách liên kết (鏈結串列 – Linked List)",
+   "I. Danh sách tuần tự (循序串列)",
+   "Gồm nhiều phần tử, giữa các phần tử có quan hệ tuyến tính, và được lưu theo thứ tự (liên tiếp). Ví dụ: mảng.",
+   "Ví dụ: dùng mảng A lưu tên bốn mùa: tạo mảng rỗng A[0..3] rồi lần lượt lưu Xuân, Hạ, Thu, Đông.",
+   "Ưu điểm: tìm kiếm dữ liệu thuận tiện, đọc ngẫu nhiên được; thiết kế cấu trúc dữ liệu đơn giản.",
+   "Nhược điểm: phải khai báo trước vùng nhớ cố định, kém linh hoạt; xóa hoặc thêm dữ liệu phải dịch chuyển nhiều dữ liệu.",
+   "II. Danh sách liên kết (鏈結串列)",
+   "Dùng con trỏ để nối danh sách lại với nhau. Mỗi nút có “trường dữ liệu” và “trường liên kết”; nút cuối trỏ Null.",
+   "Ví dụ bốn mùa: tạo nút đầu danh sách, rồi lần lượt tạo các nút lưu Xuân, Hạ, Thu, Đông; nút sau nối với nút trước, nút cuối trỏ Null.",
+   "Ưu điểm: cấp phát bộ nhớ linh hoạt hơn; tách và gộp danh sách dễ.",
+   "Nhược điểm: khi tìm một phần tử có thể tốn thời gian hơn; độ tin cậy thấp (do con trỏ đứt thì dữ liệu bị mất – Lost)."
+  ],
+  "title": {
+   "vi": "Danh sách (tuần tự và liên kết)",
+   "zh": "串列"
+  }
+ },
+ {
+  "index": 10,
+  "heading": [
+   "Mảng và danh sách: có thứ tự / không thứ tự",
+   "陣列與串列"
+  ],
+  "source": "Nguồn: mục 5-2, tr.265–266",
+  "pages": [
+   265,
+   266
+  ],
+  "lines": [
+   "Nếu phân loại danh sách theo thứ tự thì có hai loại: danh sách có thứ tự (有序串列) và danh sách không thứ tự (無序串列).",
+   "I. Danh sách có thứ tự (有序串列)",
+   "Các phần tử được lưu ở vùng nhớ liên tục, ví dụ mảng. Nhược điểm: khi chèn dữ liệu phải dịch chuyển rất nhiều dữ liệu.",
+   "Ví dụ: mảng A = 1, 4, 10, 15, 30 …; muốn chèn số 12 vào giữa 10 và 15:",
+   "Bước 1: dịch số 30 sang phải một ô.",
+   "Bước 2: dịch số 15 sang phải một ô.",
+   "Bước 3: chèn số 12 vào ô trống A[3].",
+   "II. Danh sách không thứ tự (無序串列)",
+   "Các phần tử được lưu ở vùng nhớ không liên tục; nhờ con trỏ có thể linh hoạt tăng/giảm phần tử trong danh sách."
+  ],
+  "title": {
+   "vi": "Mảng và danh sách: có thứ tự / không thứ tự",
+   "zh": "陣列與串列"
+  }
+ },
+ {
+  "index": 11,
+  "heading": [
+   "Cấp phát bộ nhớ động",
+   "動態記憶體配置"
+  ],
+  "source": "Nguồn: mục 5-3, tr.268–275",
+  "pages": [
+   268,
+   275
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Cấp phát bộ nhớ động (Dynamic Memory Allocation) chủ yếu dùng phương pháp danh sách liên kết để giải quyết những vấn đề không thể dự đoán trước lượng dữ liệu nhiều hay ít.",
+   "Là khi ở “giai đoạn biên dịch” không yêu cầu hệ điều hành cấp bộ nhớ, mà đến “giai đoạn thực thi” mới yêu cầu hệ điều hành cấp vùng nhớ cần thiết.",
+   "Ứng dụng trong cấu trúc dữ liệu (5-3.2)",
+   "Dùng cấu trúc mảng để cài đặt ngăn xếp thì bị giới hạn bởi kích thước phải khai báo trước; vì vậy có thể dùng danh sách liên kết để cài đặt ngăn xếp.",
+   "Nút (node) của danh sách gồm hai trường: trường dữ liệu (lưu dữ liệu) và trường con trỏ (lưu vị trí trỏ đến nút kế tiếp).",
+   "Ví dụ xóa nút đầu",
+   "Chỉ cần cho con trỏ đầu danh sách (Head) trỏ vào nút thứ hai là xong; danh sách sau khi xóa bắt đầu từ nút thứ hai.",
+   "Chiến lược chọn khối nhớ trống",
+   "Các câu hỏi trong sách nhắc tới: 最不適法 (worst fit – tìm khối lớn nhất), 最適法 (best fit), 先適法 (first fit). Phần giải thích chi tiết không có trong file này."
+  ],
+  "title": {
+   "vi": "Cấp phát bộ nhớ động",
+   "zh": "動態記憶體配置"
+  }
+ },
+ {
+  "index": 12,
+  "heading": [
+   "Danh sách liên kết",
+   "鏈結串列"
+  ],
+  "source": "Nguồn: mục 5-4, tr.275",
+  "pages": [
+   275,
+   275
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Gồm một hoặc nhiều “nút” được cấp phát bộ nhớ động; mỗi nút gồm hai trường lần lượt lưu “dữ liệu” và “con trỏ”; con trỏ này gọi là “liên kết” (link).",
+   "Đặc tính (特性)",
+   "Các nút không nhất thiết chiếm vùng nhớ liên tục.",
+   "Kiểu dữ liệu của các nút không nhất thiết giống nhau.",
+   "Chèn / xóa nút thuận tiện.",
+   "Phân loại (分類)",
+   "Về cơ bản danh sách liên kết chia làm bốn loại. File này chỉ có hai loại đầu tiên: (1) danh sách liên kết đơn (單向鏈結串列), (2) danh sách liên kết đơn vòng (環狀單向鏈結串列). Hai loại còn lại nằm ở trang không có trong file."
+  ],
+  "title": {
+   "vi": "Danh sách liên kết",
+   "zh": "鏈結串列"
+  }
+ },
+ {
+  "index": 13,
+  "heading": [
+   "Cấu trúc cây",
+   "樹狀結構"
+  ],
+  "source": "Nguồn: mục 6-1, tr.284–290",
+  "pages": [
+   284,
+   290
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Cấu trúc cây là một tập hữu hạn gồm một hoặc nhiều nút, phải thỏa hai điều:",
+   "Cây không được rỗng, ít nhất có một nút gọi là gốc (Root).",
+   "Các nút còn lại chia thành T₁, T₂, …, Tₙ là n tập rời nhau; gọi là các cây con (Sub Tree) của gốc.",
+   "Ví dụ đời sống",
+   "Gia phả (tổ tiên là gốc; cha, bác, chú là nút; thế hệ cuối là lá).",
+   "Lịch thi đấu (8 đội chia thành 4 nhóm, thắng thì vào vòng sau).",
+   "Sơ đồ tổ chức công ty/trường (hiệu trưởng là gốc).",
+   "Trò chơi tìm kho báu; mục lục (cây thư mục: chương cha, mục con).",
+   "Không phải cây",
+   "Cấu trúc cây không được có chu trình (迴圈), cạnh đôi/lặp (重邊) hoặc các phần không nối với nhau (不相連).",
+   "Thuật ngữ (專有術語) – theo Hình 6-1",
+   "TABLE-ROW | Thuật ngữ | Ý nghĩa",
+   "TABLE-ROW | Gốc (Root) | Nút trên cùng của cây; ở Hình 6-1 là A",
+   "TABLE-ROW | Nút (Node) | Đại diện cho một dữ liệu; A, B, C, …, L đều là nút",
+   "TABLE-ROW | Cây con (Sub Tree) | Bỏ gốc A đi, phần còn lại có B, C, D làm gốc của các cây con",
+   "TABLE-ROW | Rừng (Forest) | Gồm nhiều cây con rời nhau; bỏ nút A, phần còn lại gọi là rừng",
+   "TABLE-ROW | Mức (Level) | Vị trí tầng của nút: A ở mức 1, B ở mức 2, K ở mức 4",
+   "TABLE-ROW | Chiều cao (Height) | Mức lớn nhất của các nút trong cây; Hình 6-1 cao 4",
+   "TABLE-ROW | Nút cha (Parent) | Nút ngay phía trên; cha của B là A",
+   "TABLE-ROW | Nút con (Children) | Nút ngay phía dưới; sách ghi con của B là E, F (và K)",
+   "TABLE-ROW | Bậc (Degree) | Số cây con của một nút; A có bậc 3, B có bậc 2",
+   "TABLE-ROW | Nút cuối / lá (Terminal Node) | Nút có bậc 0; Hình 6-1 có K, F, G, H, I, L"
+  ],
+  "title": {
+   "vi": "Cấu trúc cây",
+   "zh": "樹狀結構"
+  }
+ },
+ {
+  "index": 14,
+  "heading": [
+   "Cách biểu diễn cây",
+   "樹狀結構表示法"
+  ],
+  "source": "Nguồn: mục 6-2, tr.290–293",
+  "pages": [
+   290,
+   293
+  ],
+  "lines": [
+   "Có hai cách: (1) dùng trực tiếp danh sách liên kết; (2) dùng cây nhị phân.",
+   "Cách 1: dùng trực tiếp danh sách liên kết",
+   "Giả sử cây có n nút, bậc của cây là k, thì cấu trúc mỗi nút gồm: Data (giá trị của nút) và k trường Link (Link i: con trỏ trỏ đến nút con thứ i).",
+   "Ví dụ cây bậc 3 (A có ba con B, C, D; C có hai con E, F): mỗi nút chuẩn bị 3 trường Link; Link của các nút lá và các Link không dùng đều trỏ Null.",
+   "Nhược điểm: lãng phí không gian Link cực kỳ lớn.",
+   "Công thức lãng phí",
+   "Tổng số Link: n × k (6 nút, k = 3 → 18 Link).",
+   "Số Link có dùng: n − 1 (6 nút → 5 Link).",
+   "Số Link lãng phí: n × k − (n − 1) (6 nút → 13 Link).",
+   "Tỉ lệ lãng phí = [n×k − (n−1)] / (n×k) ≈ (k−1)/k.",
+   "k = 2 → khoảng 1/2; k = 3 → 2/3; k = 4 → 3/4.",
+   "Cách 2: chuyển cây thành cây nhị phân",
+   "Khi k = 2 tỉ lệ lãng phí Link thấp nhất, nên để cải thiện lãng phí bộ nhớ, ta chuyển cây tổng quát (Tree) thành cây nhị phân (Binary Tree) rồi mới lưu."
+  ],
+  "title": {
+   "vi": "Cách biểu diễn cây",
+   "zh": "樹狀結構表示法"
+  }
+ },
+ {
+  "index": 15,
+  "heading": [
+   "Cây nhị phân",
+   "二元樹"
+  ],
+  "source": "Nguồn: mục 6-3, tr.294–298",
+  "pages": [
+   294,
+   298
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Cây nhị phân là dạng phổ biến nhất của cây. Cây có bậc ≤ 2 gọi là cây nhị phân. Cây nhị phân có thể rỗng; nếu không rỗng thì có hai đặc điểm:",
+   "Có nút gốc (Root) và cây con trái, cây con phải.",
+   "Cây con trái và phải cũng là cây nhị phân (bậc ≤ 2).",
+   "Nói đơn giản: mỗi nút có tối đa hai nút con.",
+   "Khác nhau giữa cây nhị phân và cây thường",
+   "TABLE-ROW | Cây nhị phân | Cây thường",
+   "TABLE-ROW | Có thể là tập rỗng | Không thể rỗng",
+   "TABLE-ROW | Bậc 0 ≤ d ≤ 2 | Bậc d ≥ 0",
+   "TABLE-ROW | Cây con trái/phải có thứ tự (hai hình A–B trái/phải là khác nhau) | Cây con trái/phải không phân thứ tự (hai hình giống nhau)",
+   "",
+   "Tính chất (特性)",
+   "Mức i có tối đa 2^(i−1) nút (i ≥ 1): 1, 2, 4, 8 …",
+   "Cây nhị phân cao h có tối đa 2^h − 1 nút (h ≥ 1): h=1→1, 2→3, 3→7, 4→15.",
+   "Tổng số nút V và tổng số cạnh E: V = E + 1 (15 nút ↔ 14 cạnh).",
+   "n₀ là số nút lá, n₂ là số nút bậc 2: n₀ = n₂ + 1 (ví dụ n₀ = 8, n₂ = 7).",
+   "Chứng minh n₀ = n₂ + 1",
+   "Gọi n là tổng số nút, n₁ là số nút bậc 1, E là tổng số cạnh. Ta có n = n₀ + n₁ + n₂; n = E + 1; E = n₁ + 2n₂. Suy ra n₀ + n₁ + n₂ = n₁ + 2n₂ + 1, tức n₀ = n₂ + 1.",
+   "Số cây nhị phân khác nhau với n nút",
+   "b(n) = 1/(n+1) × C(2n, n). Ví dụ: n=1 → 1 cây; n=2 → 2 cây; n=3 → 5 cây.",
+   "Cây nhị phân lệch (斜曲二元樹, Skewed Binary Tree)",
+   "Cây nhị phân hoàn toàn không có nút con trái hoặc không có nút con phải. Hai loại:",
+   "Lệch trái (Left-skewed): hoàn toàn không có nút con phải.",
+   "Lệch phải (Right-skewed): hoàn toàn không có nút con trái (tương ứng)."
+  ],
+  "title": {
+   "vi": "Cây nhị phân",
+   "zh": "二元樹"
+  }
+ },
+ {
+  "index": 16,
+  "heading": [
+   "Sắp xếp – khái niệm chung",
+   "排序"
+  ],
+  "source": "Nguồn: mục 8-1, tr.428–430",
+  "pages": [
+   428,
+   430
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Sắp xếp (Sorting) là sắp xếp lại một tập dữ liệu theo thứ tự theo nhu cầu của người dùng.",
+   "Ưu điểm (優點)",
+   "Dễ đọc, thuận lợi cho phân tích thống kê và có thể tìm kiếm nhanh.",
+   "Phân loại (分類)",
+   "Phương pháp sắp xếp trong và ngoài.",
+   "Phương pháp sắp xếp ổn định và không ổn định.",
+   "Ứng dụng trong robot",
+   "Trong cuộc thi robot thông minh, dùng nhận dạng hình ảnh để đọc số rồi dùng các phương pháp sắp xếp để sắp xếp.",
+   "Sắp xếp trong (Internal Sort) – 內部排序",
+   "Toàn bộ dữ liệu cần sắp xếp được xử lý hoàn toàn trong bộ nhớ chính (RAM). Khi dữ liệu ít, nạp hết một lần vào bộ nhớ chính rồi sắp xếp; còn gọi là “sắp xếp mảng” (陣列排序). Dùng khi: lượng dữ liệu nhỏ.",
+   "Sắp xếp ngoài (External Sort) – 外部排序",
+   "Dữ liệu cần sắp xếp phải nhờ bộ nhớ phụ (ổ cứng) mới thực hiện được. Do tệp quá lớn, không nạp hết một lần vào bộ nhớ chính; còn gọi là “sắp xếp tệp” (檔案排序). Dùng khi: lượng dữ liệu lớn.",
+   "Sắp xếp ổn định (Stable) / không ổn định (Unstable)",
+   "Ổn định: các dữ liệu cùng khóa có vị trí tương đối sau sắp xếp giống trước khi sắp xếp. Ví dụ trước: 3, 5, 19, 1, 3*, 10 → sau: 1, 3, 3*, 5, 10, 19.",
+   "Không ổn định: vị trí tương đối của các dữ liệu cùng khóa sau sắp xếp khác trước. Ví dụ trước: 3, 5, 19, 1, 3*, 10 → sau: 1, 3*, 3, 5, 10, 19.",
+   "Bảng 8-1: So sánh các phương pháp",
+   "TABLE-ROW | Phương pháp | Xấu nhất | Trung bình | Ổn định | Thêm bộ nhớ | Ghi chú",
+   "TABLE-ROW | Nổi bọt (Bubble) | O(n²) | O(n²) | Ổn định | O(1) | n nhỏ",
+   "TABLE-ROW | Chọn (Selection) | O(n²) | O(n²) | Không | O(1) | n nhỏ",
+   "TABLE-ROW | Chèn (Insertion) | O(n²) | O(n²) | Ổn định | O(1) | Phần lớn đã sắp xếp",
+   "TABLE-ROW | Shell | O(nˢ) | O(n log₂n) | Không | O(1) | n nhỏ; 1<s<2, s là số nhóm",
+   "TABLE-ROW | Nhanh (Quick) | O(n²) | O(n log₂n) | Không | O(log n)~O(n) | n lớn",
+   "TABLE-ROW | Heap | O(n log₂n) | O(n log₂n) | Không | O(1) | n lớn",
+   "TABLE-ROW | Trộn (Merge) | O(n log₂n) | O(n log₂n) | Ổn định | O(N) | Thường dùng sắp xếp ngoài",
+   "TABLE-ROW | Cơ số (Radix) | O(n log_r B)* | O(log_r B)~O(n)* | Ổn định | O(n×r) | B: số hộp; r: cơ số",
+   "* Ô của Radix Sort ở bản scan khó đọc, có thể sai chi tiết ký hiệu."
+  ],
+  "title": {
+   "vi": "Sắp xếp – khái niệm chung",
+   "zh": "排序"
+  }
+ },
+ {
+  "index": 17,
+  "heading": [
+   "Sắp xếp nổi bọt",
+   "氣泡排序法"
+  ],
+  "source": "Nguồn: mục 8-2, tr.431–437",
+  "pages": [
+   431,
+   437
+  ],
+  "lines": [
+   "Ý tưởng",
+   "Quét từ phần tử đầu, so sánh hai phần tử kề nhau; nếu phần tử trái lớn hơn phần tử phải thì hoán đổi. Mỗi vòng đẩy phần tử lớn nhất về cuối.",
+   "Ví dụ: 3, 7, 1, 6, 8 (5 phần tử)",
+   "Vòng 1 so sánh 4 lần; vòng 2: 3 lần; vòng 3: 2 lần; vòng 4: 1 lần. Tổng số lần so sánh: 4+3+2+1 = 10. Với n phần tử phải thực hiện n−1 vòng.",
+   "Thuật toán",
+   "Procedure BubSort(int A[], int n)",
+   "begin",
+   "  for (i = n-1; i >= 1; i--)          // n-1 vòng",
+   "     for (j = 0; j <= i-1; j++)       // quét từ phần tử 0",
+   "        if (A[j] > A[j+1]) {          // trái > phải thì đổi",
+   "           Temp = A[j]; A[j] = A[j+1]; A[j+1] = Temp;",
+   "        }",
+   "end",
+   "End Procedure",
+   "Phân tích độ phức tạp thời gian",
+   "Số lần so sánh không phụ thuộc thứ tự dữ liệu nhập: ở cả trường hợp xấu nhất, tốt nhất và trung bình đều là n(n−1)/2.",
+   "Số lần hoán đổi phụ thuộc thứ tự dữ liệu: xấu nhất n(n−1)/2; tốt nhất 0 (đã sắp xếp sẵn).",
+   "Xấu nhất: dữ liệu sắp ngược hoàn toàn so với yêu cầu → O(n²).",
+   "Tốt nhất: dữ liệu đã đúng thứ tự → O(n).",
+   "Kết luận: độ phức tạp thời gian của nổi bọt là O(n²).",
+   "Chú ý: độ phức tạp thời gian xét theo số lần so sánh, không phải số lần hoán đổi."
+  ],
+  "title": {
+   "vi": "Sắp xếp nổi bọt",
+   "zh": "氣泡排序法"
+  }
+ },
+ {
+  "index": 18,
+  "heading": [
+   "Sắp xếp chọn",
+   "選擇排序法"
+  ],
+  "source": "Nguồn: mục 8-3, tr.440–444",
+  "pages": [
+   440,
+   444
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Ở nổi bọt, mỗi lần gặp số lớn/nhỏ hơn đều phải hoán đổi, dễ tốn thời gian ở việc đổi chỗ. Sắp xếp chọn cải tiến: khi tìm thấy số lớn/nhỏ nhất, chỉ ghi nhớ vị trí (chỉ số), chờ xác định xong mới hoán đổi.",
+   "Nguyên lý (原理)",
+   "Vòng 1 chọn dữ liệu nhỏ nhất và đổi chỗ với dữ liệu thứ nhất; vòng 2 chọn dữ liệu nhỏ thứ hai đổi chỗ với dữ liệu thứ hai (vì số nhỏ nhất đã ở vị trí đầu); cứ thế lặp đến dữ liệu cuối cùng.",
+   "Ví dụ: 9, 7, 3, 1, 5 (tăng dần)",
+   "TABLE-ROW | Vòng | Kết quả",
+   "TABLE-ROW | Ban đầu | 9  7  3  1  5",
+   "TABLE-ROW | Vòng 1 | 1  7  3  9  5   (đổi 1 với 9)",
+   "TABLE-ROW | Vòng 2 | 1  3  7  9  5   (đổi 3 với 7)",
+   "TABLE-ROW | Vòng 3 | 1  3  5  9  7   (đổi 5 với 7)",
+   "TABLE-ROW | Vòng 4 | 1  3  5  7  9   (đổi 7 với 9) → xong",
+   "",
+   "Thuật toán",
+   "Procedure SelSort(int A[], int n)",
+   "Begin",
+   "  for (i = 0; i < n-1; i++) {        // n-1 vòng",
+   "     Min = i;                         // đặt vị trí nhỏ nhất",
+   "     for (j = i+1; j <= n; j++)",
+   "        if (A[j] < A[Min]) Min = j;",
+   "     Temp = A[i]; A[i] = A[Min]; A[Min] = Temp;   // đổi chỗ",
+   "  }",
+   "End",
+   "End Procedure",
+   "Theo Bảng 8-1: độ phức tạp O(n²), không ổn định, bộ nhớ phụ O(1)."
+  ],
+  "title": {
+   "vi": "Sắp xếp chọn",
+   "zh": "選擇排序法"
+  }
+ },
+ {
+  "index": 19,
+  "heading": [
+   "Sắp xếp chèn",
+   "插入排序法"
+  ],
+  "source": "Nguồn: mục 8-4, tr.444–451",
+  "pages": [
+   444,
+   451
+  ],
+  "lines": [
+   "Ví dụ đời thường",
+   "Khi chơi bài, chia bài làm hai xấp (xấp 1 đã sắp xếp, xấp 2 chưa); mỗi lần rút lá đầu xấp 2 chèn vào đúng vị trí trong xấp 1.",
+   "Định nghĩa (定義)",
+   "Mỗi lần lấy một bản ghi phía sau chèn vào các bản ghi đã sắp xếp phía trước; tức chèn bản ghi R vào một nhóm bản ghi đã sắp xếp (R₁, R₂, R₃, …, Rᵢ).",
+   "Nguyên lý (原理)",
+   "Lần lượt so sánh phần tử mảng với các dữ liệu đã sắp xếp, rồi chèn phần tử đó vào vị trí thích hợp.",
+   "Ví dụ: 7, 5, 9, 8, 4, 3 (tăng dần)",
+   "TABLE-ROW | Lượt | Phần đã sắp xếp | Mô tả",
+   "TABLE-ROW | 1 | 7 | Nạp số 7",
+   "TABLE-ROW | 2 | 5 7 | Chèn 5 trước 7",
+   "TABLE-ROW | 3 | 5 7 9 | 9 lớn hơn 7 nên đặt sau 7",
+   "TABLE-ROW | 4 | 5 7 8 9 | 8 lớn hơn 7, nhỏ hơn 9 nên chèn giữa 7 và 9",
+   "TABLE-ROW | 5 | 4 5 7 8 9 | 4 nhỏ hơn 5, chèn trước 5",
+   "TABLE-ROW | 6 | 3 4 5 7 8 9 | 3 nhỏ hơn 4, chèn trước 4",
+   "",
+   "Thuật toán",
+   "Procedure InSort(int A[], int n)",
+   "begin",
+   "  for (i = 1; i < n; i++) {           // n-1 lượt",
+   "     Temp = A[i]; j = i-1;",
+   "     while (Temp < A[j]) {            // dịch phần tử lớn sang phải",
+   "        A[j+1] = A[j]; j--;",
+   "        if (j == -1) break;",
+   "     }",
+   "     A[j+1] = Temp;                   // đặt Temp vào chỗ đúng",
+   "  }",
+   "end",
+   "End Procedure",
+   "Độ phức tạp thời gian",
+   "Số lần so sánh phụ thuộc thứ tự dữ liệu nhập.",
+   "Xấu nhất: n(n−1)/2 lần; tốt nhất: n−1 lần.",
+   "Độ phức tạp thời gian: O(n²) (sách ghi nhầm là “chọn” ở đoạn kết luận)."
+  ],
+  "title": {
+   "vi": "Sắp xếp chèn",
+   "zh": "插入排序法"
+  }
+ },
+ {
+  "index": 20,
+  "heading": [
+   "Sắp xếp nhanh",
+   "快速排序法"
+  ],
+  "source": "Nguồn: mục 8-5, tr.453",
+  "pages": [
+   453,
+   453
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Sắp xếp nhanh (Quick Sort) còn gọi là sắp xếp trao đổi phân hoạch (分割交換排序). Ý tưởng: trước hết tìm một giá trị giữa (pivot) trong dữ liệu, đặt dữ liệu nhỏ hơn pivot sang trái, lớn hơn pivot sang phải; rồi xử lý hai phía trái/phải bằng cách tương tự cho đến khi xong.",
+   "Ví dụ: 7, 3, 5, 8, 6, 1 (tăng dần)",
+   "Vòng 1: thường lấy dữ liệu đầu tiên làm giá trị giữa → 7 là pivot. Đặt các số nhỏ hơn 7 sang trái, lớn hơn 7 sang phải.",
+   "Kết quả vòng 1: [3, 5, 6, 1], 7, [8]. Phía trái còn bốn dữ liệu cần tự sắp xếp nhanh tiếp; phía phải chỉ còn một dữ liệu nên không cần sắp xếp.",
+   "(File chỉ có vòng đầu tiên của ví dụ này.)",
+   "Đặc điểm theo Bảng 8-1",
+   "Xấu nhất O(n²); trung bình O(n log₂n).",
+   "Không ổn định; bộ nhớ phụ O(log n) ~ O(n).",
+   "Phù hợp khi n lớn."
+  ],
+  "title": {
+   "vi": "Sắp xếp nhanh",
+   "zh": "快速排序法"
+  }
+ },
+ {
+  "index": 21,
+  "heading": [
+   "Tìm kiếm – khái niệm chung",
+   "搜尋"
+  ],
+  "source": "Nguồn: mục 9-1, tr.502–503",
+  "pages": [
+   502,
+   503
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Tìm kiếm là tìm một dữ liệu cụ thể cần thiết trong một nhóm dữ liệu. Khi dữ liệu rất lớn, cách tìm nhanh là trọng tâm của chương.",
+   "Phân loại theo lượng dữ liệu (分類)",
+   "Tìm kiếm trong (內部搜尋): ví dụ tìm nhị phân và tìm nội suy.",
+   "Tìm kiếm ngoài (外部搜尋): ví dụ tìm tuần tự (theo cách sách ghi).",
+   "I. Tìm kiếm trong",
+   "Khi dữ liệu cần tìm ít, có thể nạp toàn bộ một lần vào bộ nhớ chính rồi tìm; vì bộ nhớ chính gắn trong bo mạch chủ nên gọi là tìm kiếm trong. Dùng khi: lượng dữ liệu nhỏ.",
+   "II. Tìm kiếm ngoài",
+   "Khi dữ liệu nhiều, tệp quá lớn nên dữ liệu cần tìm không thể nạp hết một lần vào bộ nhớ chính; phải nhờ bộ nhớ phụ để xử lý theo lô. Bộ nhớ phụ không gắn trong bo mạch chủ nên gọi là tìm kiếm ngoài. Dùng khi: lượng dữ liệu lớn.",
+   "Bốn phương pháp thường gặp trong môn Cấu trúc dữ liệu",
+   "Tìm tuần tự (循序搜尋), tìm nhị phân (二分搜尋), tìm cây nhị phân (二元樹搜尋) và tìm băm (雜湊搜尋). File này có ba phương pháp đầu; phần băm không có trong file.",
+   "Ứng dụng trong robot",
+   "Trong cuộc thi robot, robot dùng cánh tay máy gắp vật có màu chỉ định, khi đó cần lý thuyết tìm kiếm."
+  ],
+  "title": {
+   "vi": "Tìm kiếm – khái niệm chung",
+   "zh": "搜尋"
+  }
+ },
+ {
+  "index": 22,
+  "heading": [
+   "Tìm kiếm tuần tự",
+   "循序搜尋法"
+  ],
+  "source": "Nguồn: mục 9-2, tr.504–506",
+  "pages": [
+   504,
+   506
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Tìm tuần tự (Sequential Search), còn gọi là tìm tuyến tính (Linear Search): lần lượt lấy các phần tử từ phần tử đầu tiên so sánh với “khóa” (Key), cho đến khi tìm được phần tử cần tìm hoặc đã duyệt hết dữ liệu.",
+   "Ví dụ: 10 dữ liệu thì tối đa tìm 10 lần.",
+   "Ưu điểm",
+   "Chương trình dễ viết.",
+   "Dữ liệu không cần sắp xếp trước.",
+   "Nhược điểm",
+   "Hiệu quả tìm kiếm kém (số lần trung bình = (N+1)/2), vì bất kể thứ tự dữ liệu thế nào, mỗi lần đều phải duyệt từ đầu đến cuối.",
+   "Thuật toán",
+   "Procedure sequential_search(int list[], int n, int key)",
+   "Begin",
+   "  for (i = 0; i < n; i++)         // duyệt từ đầu đến cuối",
+   "     if (list[i] == key)          // so sánh với điều kiện cần tìm",
+   "        return i+1;               // tìm thấy: trả vị trí",
+   "  return(-1);                     // không tìm thấy: trả -1",
+   "End",
+   "End Procedure",
+   "Độ phức tạp thời gian",
+   "Nếu dữ liệu không trùng lặp, tìm thấy thì dừng; trường hợp xấu nhất là không tìm thấy, cần n lần so sánh, độ phức tạp O(n)."
+  ],
+  "title": {
+   "vi": "Tìm kiếm tuần tự",
+   "zh": "循序搜尋法"
+  }
+ },
+ {
+  "index": 23,
+  "heading": [
+   "Tìm kiếm nhị phân",
+   "二分搜尋法"
+  ],
+  "source": "Nguồn: mục 9-3, tr.509–516",
+  "pages": [
+   509,
+   516
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Tìm nhị phân (Binary Search): trước hết sắp xếp dữ liệu, rồi chia làm hai phần; dùng so sánh giữa “khóa” và “giá trị giữa”. Nếu khóa lớn hơn giá trị giữa thì chắc chắn dữ liệu cần tìm nằm ở nửa sau; cứ chia đôi như vậy đến khi tìm thấy.",
+   "Các bước (作法)",
+   "Bước 1: sắp xếp tất cả dữ liệu từ nhỏ đến lớn.",
+   "Bước 2: L (Low) là chỉ số phần tử đầu (nhỏ nhất), H (High) là chỉ số phần tử cuối (lớn nhất).",
+   "Bước 3: M (Middle) là chỉ số phần tử giữa: M = ⌊(L + H) / 2⌋.",
+   "Bước 4: so sánh khóa với giá trị giữa. Khóa > giá trị giữa thì L = M + 1; khóa < giá trị giữa thì H = M − 1; khóa = giá trị giữa thì đã tìm thấy.",
+   "Bước 5: tính lại M, lặp lại các bước trên đến khi tìm thấy hoặc đã tìm hết.",
+   "Ví dụ: tìm 88 trong 8, 1, 99, 76, 88, 45, 15, 33, 24",
+   "Sắp xếp: 1, 8, 15, 24, 33, 45, 76, 88, 99 (A[0]…A[8]); L = 0, H = 8.",
+   "TABLE-ROW | Lần | L | H | M | Giá trị giữa | So sánh với 88",
+   "TABLE-ROW | 1 | 0 | 8 | 4 | 33 | 88 > 33 → L = 5",
+   "TABLE-ROW | 2 | 5 | 8 | 6 | 76 | 88 > 76 → L = 7",
+   "TABLE-ROW | 3 | 7 | 8 | 7 | 88 | 88 = 88 → tìm thấy",
+   "",
+   "Thuật toán (đệ quy)",
+   "Procedure binsearch(A[], key, low, high)",
+   "Begin",
+   "  if (low <= high) {",
+   "     mid = floor((low + high) / 2);",
+   "     switch compare(key, A[mid]) {",
+   "        case \"=\": return mid;                          // tìm thấy",
+   "        case \"<\": return binsearch(A, key, low, mid-1); // tìm nửa trái",
+   "        case \">\": return binsearch(A, key, mid+1, high);// tìm nửa phải",
+   "     }",
+   "  }",
+   "  return -1;                                           // thất bại",
+   "End",
+   "End Procedure",
+   "Độ phức tạp thời gian",
+   "Mỗi lần phạm vi tìm giảm một nửa, tối đa so sánh ⌊log₂N⌋ + 1 lần.",
+   "Trung bình O(log₂n); tốt nhất O(1); xấu nhất O(log₂n).",
+   "1024 dữ liệu chỉ cần so sánh 11 lần: 1024 = 2¹⁰ → ⌊log₂N⌋ + 1 = 10 + 1 = 11.",
+   "So sánh tìm tuần tự và tìm nhị phân",
+   "TABLE-ROW |  | Tuần tự | Nhị phân",
+   "TABLE-ROW | Cách tìm | Tìm theo thứ tự | Bắt đầu từ vị trí giữa",
+   "TABLE-ROW | Sắp xếp trước | Không cần | Cần",
+   "TABLE-ROW | Số lần tìm ít nhất | 1 lần | 1 lần",
+   "TABLE-ROW | Số lần tìm nhiều nhất | n lần | ⌊log₂N⌋ + 1 lần",
+   "TABLE-ROW | Số lần tìm trung bình | (n+1)/2 lần | (⌊log₂N⌋ + 2)/2 lần",
+   "TABLE-ROW | Tốc độ | 1000 dữ liệu: trung bình (1000+1)/2 ≈ 500 lần | 1000 dữ liệu: tối đa ⌊log₂1000⌋+1 = 10 lần",
+   "TABLE-ROW | Phù hợp khi | Dữ liệu ít | Dữ liệu nhiều"
+  ],
+  "title": {
+   "vi": "Tìm kiếm nhị phân",
+   "zh": "二分搜尋法"
+  }
+ },
+ {
+  "index": 24,
+  "heading": [
+   "Tìm kiếm cây nhị phân",
+   "二元樹搜尋法"
+  ],
+  "source": "Nguồn: mục 9-4, tr.519–521",
+  "pages": [
+   519,
+   521
+  ],
+  "lines": [
+   "Định nghĩa (定義)",
+   "Tìm kiếm cây nhị phân (Binary Tree Search): trước hết xây dựng dãy dữ liệu thành một cây tìm kiếm nhị phân, trong đó mỗi nút không được nhỏ hơn nút con trái và không được lớn hơn nút con phải, tức: cây con trái ≤ gốc ≤ cây con phải.",
+   "Ưu điểm",
+   "Khi chèn và xóa chỉ cần đổi ít con trỏ.",
+   "Hiệu quả tìm kiếm khá cao (nằm giữa tìm tuần tự và tìm nhị phân).",
+   "Nhược điểm",
+   "Có hai trường con trỏ trái/phải, cần nhiều bộ nhớ hơn.",
+   "Dữ liệu phải được sắp xếp trước (theo cách sách ghi).",
+   "Độ phức tạp thời gian",
+   "Xấu nhất O(n); trung bình O(log₂n); tốt nhất O(1).",
+   "Các bước tìm kiếm (作法)",
+   "Bước 1: so sánh “khóa tìm” với “khóa gốc”; nếu bằng nhau thì tìm thành công, kết thúc.",
+   "Bước 2: nếu khóa tìm lớn hơn khóa gốc thì bỏ cây con trái, chỉ tìm ở cây con phải; ngược lại nếu nhỏ hơn thì bỏ cây con phải, chỉ tìm ở cây con trái.",
+   "Bước 3: nếu chưa tìm thấy thì lặp lại hai bước trên cho đến khi so sánh hết cây trái và phải; nếu vẫn chưa thấy thì tìm thất bại, kết thúc.",
+   "Cách xây dựng cây tìm kiếm nhị phân: xem mục 6-5 của sách (không có trong file).",
+   "Ví dụ: mảng A = 5, 7, 9, 2, 1, 4, tìm giá trị 4",
+   "Xây cây: phần tử đầu 5 làm gốc; các phần tử sau so với gốc, lớn hơn đặt bên phải, nhỏ hơn đặt bên trái. Cây: gốc 5; con trái 2 (có con 1 và 4); con phải 7 (có con phải 9).",
+   "So 4 với gốc 5: 4 < 5 → sang cây con trái.",
+   "So 4 với 2: 4 > 2 → sang cây con phải của 2.",
+   "So 4 với 4: bằng nhau → tìm thấy. Tổng cộng so sánh 3 lần."
+  ],
+  "title": {
+   "vi": "Tìm kiếm cây nhị phân",
+   "zh": "二元樹搜尋法"
+  }
+ }
+]

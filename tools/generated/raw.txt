@@ -1,0 +1,1037 @@
+Cấu trúc dữ liệu (資料結構)
+Tổng hợp câu trắc nghiệm và khái niệm từng chủ đề
+Nguồn: giáo trình “Cấu trúc dữ liệu – dùng ngôn ngữ C” (bản scan, 96 trang).
+
+Cấu trúc file
+Phần A – Toàn bộ câu trắc nghiệm (127 câu, chia theo chương; mỗi câu có bản gốc tiếng Trung và bản dịch tiếng Việt).
+Phần B – Khái niệm từng chủ đề, mỗi chủ đề một trang riêng (24 chủ đề).
+
+Lưu ý
+Sách không kèm đáp án nên file này không có đáp án.
+Số câu hỏi được đánh số lại liên tục trong từng chương; cột “tr.” ghi số trang của sách.
+Dấu ⚠ đánh dấu câu ở trang bị mờ hoặc bị cắt mép khi scan, nội dung có thể chưa hoàn toàn chính xác.
+File scan thiếu nhiều trang (ví dụ tr.214–215, tr.234–237, tr.276–283), nên một số mục chỉ có một phần nội dung.
+PHẦN A – TOÀN BỘ CÂU TRẮC NGHIỆM
+Chương 3 – Đệ quy (遞迴)  |  19 câu
+1. 系統在處理遞迴函數呼叫時,常需要何種資料結構來輔助?  [tr.211]
+(A) 佇列 (B) 堆疊 (C) 樹 (D) 鏈結串列
+→ Khi xử lý lời gọi hàm đệ quy, hệ thống thường cần cấu trúc dữ liệu nào hỗ trợ?
+(A) Hàng đợi (B) Ngăn xếp (C) Cây (D) Danh sách liên kết
+2. 在資料結構中,函數本身又可以呼叫自己的副程式,稱為哪一種結構?  [tr.211]
+(A) 迴圈 (B) 陣列 (C) 遞迴 (D) 以上皆是
+→ Chương trình con có thể tự gọi chính nó được gọi là gì?
+(A) Vòng lặp (B) Mảng (C) Đệ quy (D) Tất cả đều đúng
+3. 下列哪一種程式語言不具有遞迴呼叫的功能?  [tr.211]
+(A) C (B) C++ (C) PASCAL (D) BASIC
+→ Ngôn ngữ lập trình nào sau đây không có chức năng gọi đệ quy?
+4. 請問以遞迴方式寫程式,比傳統重複方式為佳的好處為:  [tr.217]
+(A) 較節省執行的時間 (B) 表達力較強 (C) 不需額外的堆疊空間 (D) 能解較多的問題
+→ Viết chương trình bằng đệ quy có ưu điểm hơn cách lặp truyền thống ở chỗ:
+(A) Tiết kiệm thời gian thực thi hơn (B) Khả năng diễn đạt mạnh hơn (C) Không cần thêm bộ nhớ ngăn xếp (D) Giải được nhiều bài toán hơn
+5. 有關遞迴演算法的描述何者正確?  [tr.217]
+(A) 執行速度比迴圈演算法快 (B) 執行時佔用的記憶體比迴圈演算法少 (C) 解特定問題(例如河內塔問題)的程式碼比較精簡 (D) 所有的高階程式語言都支援遞迴呼叫
+→ Mô tả nào về thuật toán đệ quy là đúng?
+(A) Chạy nhanh hơn thuật toán vòng lặp (B) Chiếm ít bộ nhớ hơn vòng lặp (C) Với một số bài (như Tháp Hà Nội) mã chương trình gọn hơn (D) Mọi ngôn ngữ bậc cao đều hỗ trợ gọi đệ quy
+6. 關於遞迴的應用,下列何者最常見?  [tr.218]
+(A) 計算 n 階乘 (B) 費氏數列 (C) 河內塔問題 (D) 以上皆是
+→ Về ứng dụng của đệ quy, cái nào phổ biến nhất?
+(A) Tính n giai thừa (B) Dãy Fibonacci (C) Bài toán Tháp Hà Nội (D) Tất cả
+7. 請問「某一數為其前兩個數的和」是屬於遞迴的哪一種應用?  [tr.218]
+(A) 計算 n 階乘 (B) 費氏數列 (C) 河內塔問題 (D) 以上皆是
+→ “Một số bằng tổng của hai số đứng trước nó” thuộc ứng dụng đệ quy nào?
+8. 考慮下列程式,請問 fact(4) 的回傳值為:  Procedure fact(int n) { if (n==0) return 1; else return 3*fact(n-1); }  [tr.221]
+(A) 72 (B) 24 (C) 81 (D) 沒有值傳回
+→ Xét chương trình trên, giá trị trả về của fact(4) là:
+9. 考慮下列程式,請問 fact(4) 的回傳值為:  int f(int n) { if (n==0) return 1; else return 2*fact(n-1)+8; }  [tr.221]
+(A) 10 (B) 28 (C) 64 (D) 136
+→ Xét chương trình trên, giá trị trả về là: (đề gốc ghi fact(4) dù hàm tên f)
+10. 費氏數列的第 0 項為 0,第 1 項為 1,第 n 項 Fib(n)=Fib(n−1)+Fib(n−2),則第 7 項為:  [tr.224]
+(A) 8 (B) 13 (C) 21 (D) 34
+→ Dãy Fibonacci có số hạng thứ 0 là 0, thứ 1 là 1, Fib(n)=Fib(n−1)+Fib(n−2). Số hạng thứ 7 là:
+11. 考慮下列的遞迴函數 F(0)=0, F(1)=1, F(n)=F(n−1)+F(n−2), for n≥2,請問 F(8) 是多少?  [tr.224]
+(A) 21 (B) 20 (C) 18 (D) 13
+→ Với hàm đệ quy trên, F(8) bằng bao nhiêu?
+12. 求費氏級數 0, 1, 1, 2, 3, 5, 8, 13, 21, … 時常用下列哪種資料結構?  [tr.224]
+(A) 堆疊 (B) 佇列 (C) 鏈結串列 (D) 陣列
+→ Khi tính dãy Fibonacci 0, 1, 1, 2, 3, 5, 8, 13, 21, … thường dùng cấu trúc dữ liệu nào?
+(A) Ngăn xếp (B) Hàng đợi (C) Danh sách liên kết (D) Mảng
+13. 利用遞迴的技巧求出兩個整數的最大公因數。試問,求 18 與 15 的最大公因數時,函數 GCD() 會被呼叫幾次?  [tr.227]
+(A) 1 次 (B) 2 次 (C) 3 次 (D) 4 次
+→ Dùng đệ quy tìm UCLN của hai số nguyên. Khi tính UCLN của 18 và 15, hàm GCD() được gọi mấy lần?
+(A) 1 lần (B) 2 lần (C) 3 lần (D) 4 lần
+14. 同上,求 55 與 32 的最大公因數時,函數 GCD() 會被呼叫幾次?  [tr.227]
+(A) 5 次 (B) 6 次 (C) 7 次 (D) 8 次
+→ Tương tự, khi tính UCLN của 55 và 32, hàm GCD() được gọi mấy lần?
+(A) 5 lần (B) 6 lần (C) 7 lần (D) 8 lần
+15. 在河內塔問題中,當有 2 個盤子要搬移時,其盤子的搬移順序為  [tr.233]
+(A) 1, 2, 1 (B) 1, 1, 2 (C) 2, 1, 1 (D) 以上皆非
+→ Trong Tháp Hà Nội, khi có 2 đĩa cần chuyển, thứ tự chuyển đĩa là:
+(D) Không đáp án nào đúng
+16. 在河內塔問題中,當有 3 個盤子要搬移時,其盤子的搬移順序為  [tr.233]
+(A) 1,1,2,3,1,2,1 (B) 1,2,1,3,1,1,2 (C) 2,1,1,3,1,2,1 (D) 1,2,1,3,1,2,1
+→ Khi có 3 đĩa cần chuyển, thứ tự chuyển đĩa là:
+17. 在河內塔問題中,分別有 2 個及 3 個盤子要搬移時,分別總共要搬移幾次?  [tr.233]
+(A) 4, 8 (B) 3, 7 (C) 2, 3 (D) 3, 4
+→ Khi có 2 đĩa và 3 đĩa, tổng số lần chuyển lần lượt là:
+18. 在河內塔問題中,當有 5 個圓盤要搬移時,必須搬移多少次才能完成?  [tr.233]
+(A) 31 (B) 32 (C) 15 (D) 16
+→ Khi có 5 đĩa, phải chuyển bao nhiêu lần mới xong?
+19. 在河內塔問題中,某一柱子 (Peg) 有 n 個盤子 (Dishes),則至少須移動幾次才可將全部盤子移至另一植柱?  [tr.233]
+(A) 2n−1 (B) 2ⁿ−1 (C) 2(n−1) (D) 2ⁿ⁻¹
+→ Một cọc có n đĩa, cần chuyển ít nhất bao nhiêu lần để dời hết sang cọc khác?
+Chương 4 – Hàng đợi (佇列)  |  16 câu
+1. 下列哪一種資料結構具有 FIFO (先進先出) 之特性?  [tr.240]
+(A) 堆疊 (B) 陣列 (C) 鏈狀 (D) 佇列  ⚠ trang mờ, chữ các lựa chọn có thể chưa chính xác
+→ Cấu trúc dữ liệu nào có tính chất FIFO (vào trước ra trước)?
+2. 哪一種線性的資料結構,所有的加入與刪除動作都發生在這個線性結構的不同端?  ⚠ trang mờ  [tr.240]
+(A) 陣列 (B) 堆疊 (C) 佇列 (D) 串列
+→ Cấu trúc tuyến tính nào mà mọi thao tác thêm và xóa diễn ra ở hai đầu khác nhau?
+(A) Mảng (B) Ngăn xếp (C) Hàng đợi (D) Danh sách
+3. 下列何者不正確?  [tr.240]
+(A) 陣列是給定一個固定的空間存放資料 (B) 堆疊的處理方式是後進先出 (LIFO) (C) 佇列的處理方式是後進先出 (LIFO) (D) 佇列的處理方式是先進先出 (FIFO)
+→ Phát biểu nào sau đây KHÔNG đúng?
+(A) Mảng được cấp một vùng nhớ cố định để lưu dữ liệu (B) Ngăn xếp xử lý theo LIFO (C) Hàng đợi xử lý theo LIFO (D) Hàng đợi xử lý theo FIFO
+4. 電影院排隊買票,排在最前方的人會先獲得服務,後到者須排在隊伍的最後面等待,這是下列哪一種資料結構的應用?  [tr.240]
+(A) 陣列 (B) 堆疊 (C) 佇列 (D) 字串
+→ Xếp hàng mua vé xem phim, người đứng đầu được phục vụ trước, người đến sau xếp cuối hàng. Đây là ứng dụng của cấu trúc nào?
+(A) Mảng (B) Ngăn xếp (C) Hàng đợi (D) Chuỗi
+5. 對於佇列的敘述下列何者正確?  [tr.240]
+(A) 是個先進先出的資料結構 (B) 有 8 個儲存空間的環狀佇列最多只能存 7 筆資料 (C) 可用陣列來實作之 (D) 以上皆是
+→ Phát biểu nào về hàng đợi là đúng?
+(A) Là cấu trúc vào trước ra trước (B) Hàng đợi vòng có 8 ô nhớ chỉ lưu tối đa 7 dữ liệu (C) Có thể cài đặt bằng mảng (D) Tất cả đều đúng
+6. 假設有一個空的佇列,經過 Add(A); Delete(); Add(B); Add(C); Add(D); Delete(); 則佇列中的資料由前而後順序是:  [tr.246]
+(A) BC (B) ABCD (C) CD (D) DC
+→ Hàng đợi rỗng, thực hiện lần lượt Add(A); Delete(); Add(B); Add(C); Add(D); Delete(). Dữ liệu trong hàng đợi từ trước ra sau là:
+7. 假設佇列剛開始時不存放任何資料,執行 Add(1); Add(2); Add(3); Delete(); Add(4) 後,則此佇列的內容由前到後為:  [tr.246]
+(A) 1 2 3 4 (B) 4 3 2 (C) 2 3 4 (D) 1 2 3
+→ Hàng đợi ban đầu rỗng, thực hiện Add(1); Add(2); Add(3); Delete(); Add(4). Nội dung từ trước đến sau là:
+8. 許多行程共用 CPU 資源,需使用何種資料結構來協助排程 (Scheduling)?  [tr.247]
+(A) 堆疊 (B) 佇列 (C) 堆積 (D) 樹狀
+→ Nhiều tiến trình dùng chung CPU, cần cấu trúc dữ liệu nào để hỗ trợ lập lịch (Scheduling)?
+(A) Ngăn xếp (B) Hàng đợi (C) Heap (D) Cây
+9. 以下何種運用通常使用佇列處理?  [tr.247]
+(A) 老鼠走迷宮 (B) 作業系統之排程安排 (C) 河內塔問題 (D) 副程式的呼叫
+→ Ứng dụng nào sau đây thường dùng hàng đợi?
+(A) Chuột đi mê cung (B) Lập lịch của hệ điều hành (C) Bài toán Tháp Hà Nội (D) Gọi chương trình con
+10. 把資料透過網路傳送給網路印表機依序列印輸出的服務,適合用哪種資料結構來處理?  [tr.247]
+(A) 佇列 (B) 堆疊 (C) 堆積 (D) 二元樹
+→ Dịch vụ gửi dữ liệu qua mạng đến máy in mạng để in lần lượt, phù hợp dùng cấu trúc nào?
+(A) Hàng đợi (B) Ngăn xếp (C) Heap (D) Cây nhị phân
+11. 關於佇列之敘述何者有誤?  [tr.248]
+(A) 具有為 FIFO 性質 (B) 加入元素端稱為 Rear(後)端 (C) 刪除元素端稱為 Front(前)端 (D) 可運用於副程式呼叫之回歸位址
+→ Phát biểu nào về hàng đợi là SAI?
+(A) Có tính FIFO (B) Đầu thêm phần tử gọi là Rear (C) Đầu xóa phần tử gọi là Front (D) Dùng để lưu địa chỉ quay về khi gọi chương trình con
+12. 下列何種應用不是使用佇列資料結構?  [tr.248]
+(A) 個人電腦的鍵盤緩衝區 (B) 作業系統的處理工作排程 (C) 呼叫函式時儲存返回位址及傳遞參數 (D) 圖形的 BFS 廣度追蹤
+→ Ứng dụng nào KHÔNG dùng hàng đợi?
+(A) Bộ đệm bàn phím máy tính (B) Lập lịch công việc của hệ điều hành (C) Lưu địa chỉ quay về và truyền tham số khi gọi hàm (D) Duyệt đồ thị theo chiều rộng BFS
+13. 有一個佇列初始時為空,接著執行以下動作:Add(A); Add(B); Add(C); Delete; Add(D); Delete,請問最後一個 Delete 會取出何值?  [tr.257]
+(A) E (B) D (C) C (D) B
+→ Hàng đợi ban đầu rỗng, thực hiện Add(A); Add(B); Add(C); Delete; Add(D); Delete. Delete cuối cùng lấy ra giá trị nào?
+14. 依序將 1, 2, 3, 4 Push 到堆疊中,再 Pop 出三筆資料,然後依 Pop 出的順序 Enqueue 到佇列中。當我們從此佇列 Dequeue 取出資料時,第二筆為何?  [tr.257]
+(A) 1 (B) 2 (C) 3 (D) 4
+→ Push lần lượt 1, 2, 3, 4 vào ngăn xếp, Pop ra ba dữ liệu, rồi Enqueue vào hàng đợi theo thứ tự Pop. Khi Dequeue, dữ liệu thứ hai lấy ra là:
+15. 宣告為 A[N] 的陣列計有 A[0], A[1], ……, A[N-1] 等 N 個元素,則佇列滿溢 (Full) 之判斷為:  [tr.258]
+(A) top = N−1 (B) top = −1 (C) Rear = N−1 (D) Front = Rear = −1
+→ Mảng A[N] có N phần tử A[0]…A[N−1]. Điều kiện hàng đợi đầy (Full) là:
+16. 宣告為 A[N] 的陣列計有 A[0], A[1], ……, A[N-1] 等 N 個元素;則佇列空 (Empty) 之判斷為:  [tr.258]
+(A) top = N−1 (B) top = −1 (C) Rear = N−1 (D) Front = Rear = −1
+→ Với mảng A[N] như trên, điều kiện hàng đợi rỗng (Empty) là:
+Chương 5 – Danh sách (串列)  |  13 câu
+1. 捷運系統旅客上下車的順序,若以資料結構觀之,屬於:  [tr.265]
+(A) 串列結構 (B) 佇列結構 (C) 堆疊結構 (D) 樹狀結構
+→ Thứ tự hành khách lên xuống tàu điện ngầm, xét theo cấu trúc dữ liệu, thuộc về:
+(A) Danh sách (B) Hàng đợi (C) Ngăn xếp (D) Cây
+2. 以鏈結串列及陣列來儲存資料,下列敘述何者錯誤?  [tr.265]
+(A) 陣列可以隨機 (Random) 存取其元素 (Element) (B) 陣列設計時,資料結構簡單 (C) 鏈結串列需要額外的 Link 空間需求 (D) 陣列中元素刪除或加入資料只需移動小量資料
+→ Lưu dữ liệu bằng danh sách liên kết và mảng, phát biểu nào SAI?
+(A) Mảng truy cập ngẫu nhiên được (B) Mảng có cấu trúc đơn giản (C) Danh sách liên kết cần thêm không gian cho Link (D) Xóa/thêm phần tử trong mảng chỉ cần dịch chuyển ít dữ liệu
+3. 鏈結串列資料結構在哪一項操作上的效率不如陣列資料結構?  [tr.265 & 268 (lặp lại)]
+(A) 在現有資料中間插入一筆資料 (B) 從現有資料中刪除一筆資料 (C) 隨機讀取任一元素的資料 (D) 以上處理效率皆不如陣列
+→ Danh sách liên kết kém hiệu quả hơn mảng ở thao tác nào?
+(A) Chèn một dữ liệu vào giữa (B) Xóa một dữ liệu (C) Đọc ngẫu nhiên một phần tử bất kỳ (D) Tất cả đều kém hơn mảng
+4. 關於陣列與鏈結串列,請問下列何者不正確?  [tr.268]
+(A) 陣列可以隨機存取其元素 (B) 陣列宣告大小之後,不能在執行中任意加大宣告空間 (C) 陣列結構的搜尋速度會比鏈結串列快 (D) 鏈結串列進行元素的插入或刪除時,其速度比陣列慢
+→ Về mảng và danh sách liên kết, phát biểu nào KHÔNG đúng?
+(A) Mảng truy cập ngẫu nhiên (B) Mảng đã khai báo kích thước thì không thể tăng tùy ý khi chạy (C) Tìm kiếm trên mảng nhanh hơn danh sách liên kết (D) Chèn/xóa trên danh sách liên kết chậm hơn mảng
+5. 比較以鏈結串列及陣列來儲存排序好的數列時,下列敘述何者錯誤?  [tr.268]
+(A) 做加入時,鏈結串列較快 (B) 做刪除時,鏈結串列較快 (C) 做搜尋時,鏈結串列較快 (D) 找第 k 大的資料,陣列較快
+→ So sánh lưu dãy đã sắp xếp bằng danh sách liên kết và mảng, phát biểu nào SAI?
+(A) Thêm: danh sách liên kết nhanh hơn (B) Xóa: danh sách liên kết nhanh hơn (C) Tìm kiếm: danh sách liên kết nhanh hơn (D) Tìm phần tử lớn thứ k: mảng nhanh hơn
+6. 以下有關鏈結串列之敘述何者不正確?  [tr.268]
+(A) 不必佔用連續記憶體位置 (B) 比陣列浪費記憶體空間 (C) 隨機存取功能比陣列弱 (D) 加入與刪除時,需大量移動資料
+→ Phát biểu nào về danh sách liên kết KHÔNG đúng?
+(A) Không cần chiếm vùng nhớ liên tục (B) Tốn bộ nhớ hơn mảng (C) Truy cập ngẫu nhiên yếu hơn mảng (D) Thêm/xóa phải dịch chuyển nhiều dữ liệu
+7. 下列何者不是鏈結串列的優點?  [tr.268]
+(A) 串列分裂、合併容易 (B) 加入/刪除元素較易 (C) 佔用非連續記憶體空間 (D) 可靠度低
+→ Cái nào KHÔNG phải ưu điểm của danh sách liên kết?
+(A) Tách/gộp danh sách dễ (B) Thêm/xóa phần tử dễ hơn (C) Dùng vùng nhớ không liên tục (D) Độ tin cậy thấp
+8. 鏈結串列資料結構在哪一項操作上的效率不如陣列資料結構?  [tr.268]
+(A) 在現有資料中間加入一筆資料 (B) 從現有資料中刪除一筆資料 (C) 隨機讀取任一元素的資料 (D) 以上處理效率皆不如陣列
+→ Danh sách liên kết kém hiệu quả hơn mảng ở thao tác nào? (giống câu 3)
+9. 下列對於靜態與動態資料結構的比較,何者有誤?  [tr.273]
+(A) 靜態加入、刪除及合併時,必須做大量資料的移動 (B) 靜態比較浪費記憶體空間 (C) 動態加入、刪除及合併時,只須改變指標即可 (D) 動態不可以直接存取
+→ So sánh cấu trúc dữ liệu tĩnh và động, phát biểu nào SAI?
+(A) Tĩnh: thêm/xóa/gộp phải dịch chuyển nhiều dữ liệu (B) Tĩnh tốn bộ nhớ hơn (C) Động: thêm/xóa/gộp chỉ cần đổi con trỏ (D) Động không truy cập trực tiếp được
+10. 關於「靜態」資料結構的敘述,何者正確?  [tr.273]
+(A) 加入、刪除及合併時,必須做大量資料的移動 (B) 比較浪費記憶體空間,因為必須多出一個指標 (C) 加入、刪除及合併時,只須改變指標即可 (D) 不可以直接存取
+→ Phát biểu nào về cấu trúc dữ liệu “tĩnh” là đúng?
+(A) Thêm/xóa/gộp phải dịch chuyển nhiều dữ liệu (B) Tốn bộ nhớ vì phải thêm con trỏ (C) Thêm/xóa/gộp chỉ đổi con trỏ (D) Không truy cập trực tiếp được
+11. 關於「動態」資料結構的敘述,何者正確?  [tr.273]
+(A) 比較省記憶體空間 (B) 可以直接存取 (C) 可進行二分法搜尋 (D) 加入、刪除及合併時,須改變指標即可
+→ Phát biểu nào về cấu trúc dữ liệu “động” là đúng?
+(A) Tiết kiệm bộ nhớ hơn (B) Truy cập trực tiếp được (C) Có thể tìm kiếm nhị phân (D) Thêm/xóa/gộp chỉ cần đổi con trỏ
+12. 在動態記憶體管理中,下列何者係找尋整個可用空間串列中最大的一塊?  [tr.275]
+(A) 最不適法 (B) 最適法 (C) 先適法 (D) 以上皆是
+→ Trong quản lý bộ nhớ động, phương pháp nào tìm khối lớn nhất trong toàn bộ danh sách vùng trống?
+(A) Worst fit 最不適法 (B) Best fit 最適法 (C) First fit 先適法 (D) Tất cả
+13. 在動態記憶體管理中,下列何者可以讓記憶體做最有效的運用?  [tr.275]
+(A) 最不適法 (B) 最適法 (C) 先適法 (D) 以上皆是
+→ Trong quản lý bộ nhớ động, phương pháp nào giúp dùng bộ nhớ hiệu quả nhất?
+Chương 6 – Cây (樹狀結構)  |  21 câu
+1. 在樹狀結構中,至少要有一特定節點稱為:  [tr.289]
+(A) 頂點 (B) 主節點 (C) 根 (D) 頭
+→ Trong cấu trúc cây, ít nhất phải có một nút đặc biệt gọi là:
+(A) Đỉnh (B) Nút chính (C) Gốc (D) Đầu
+2. 在樹狀結構中,除了根節點之外,我們可以分成數個子樹,請問這些子樹與子樹之間的關係為何?  [tr.289]
+(A) 交集 (B) 聯集 (C) 差集 (D) 互斥
+→ Ngoài nút gốc, cây chia thành nhiều cây con. Quan hệ giữa các cây con với nhau là gì?
+(A) Giao (B) Hợp (C) Hiệu (D) Rời nhau (互斥)
+3. 樹狀結構中,分支度 (Degree) 為 0 之節點稱為:  [tr.289]
+(A) 樹根 (B) 樹葉 (C) 路徑 (D) 二元樹
+→ Trong cây, nút có bậc (degree) bằng 0 gọi là:
+(A) Gốc (B) Lá (C) Đường đi (D) Cây nhị phân
+4. 在下圖(圖 6-1 的樹)中,下列哪一項敘述不正確?  [tr.289]
+(A) A 節點為 B 節點的父節點 (B) E 節點的階度為 1 (C) 樹之高度為 4 (D) E 節點與 F 節點為兄弟節點
+→ Trong hình (cây A–L, Hình 6-1), phát biểu nào KHÔNG đúng?
+(A) A là nút cha của B (B) Nút E ở mức 1 (C) Chiều cao cây là 4 (D) E và F là nút anh em
+5. 請問下圖有多少個樹葉節點? (圖:A 有子 B、C;B→D→H;C 有子 E、F、G)  [tr.290]
+(A) 4 (B) 3 (C) 9 (D) 11
+→ Hình trên có bao nhiêu nút lá?
+6. 從根節點到樹中所有葉節點的最長可能路徑,稱作樹的:  [tr.290]
+(A) 高度 (B) 階層 (C) 根節點 (D) 葉節點
+→ Đường đi dài nhất có thể từ nút gốc đến các nút lá gọi là … của cây:
+(A) Chiều cao (B) Mức (C) Nút gốc (D) Nút lá
+7. 利用 Linked List 表示樹狀結構,下列敘述何者正確?  [tr.293]
+(A) 浪費空間 (B) 浪費時間 (C) 穩定性高 (D) 速度快
+→ Biểu diễn cây bằng Linked List, phát biểu nào đúng?
+(A) Tốn không gian (B) Tốn thời gian (C) Độ ổn định cao (D) Tốc độ nhanh
+8. 假設樹狀結構有 n 個節點及 k 個分支度,欲利用 Linked List 表示,則必須有多少個 Link 空間?  [tr.293]
+(A) n² (B) n−1 (C) n×k (D) n×k−(n−1)
+→ Cây có n nút và bậc k, biểu diễn bằng Linked List thì cần bao nhiêu Link?
+9. 假設樹狀結構有 n 個節點及 k 個分支度,欲利用 Linked List 表示,則浪費的 Link 數為何?  [tr.293]
+(A) n² (B) n−1 (C) n×k (D) n×k−(n−1)
+→ Số Link bị lãng phí là bao nhiêu?
+10. 假設樹有 n 個節點,樹的分支度為 k,Linked 浪費比例為何?  [tr.293]
+(A) n² (B) n−1 (C) n×k (D) (k−1)/k
+→ Cây n nút, bậc k, tỉ lệ Link lãng phí là bao nhiêu?
+11. 假設樹有 n 個節點,樹的分支度為 2,Linked 浪費比例為何?  [tr.293]
+(A) 1 (B) 1/2 (C) 2/3 (D) 3/4
+→ Cây n nút, bậc 2, tỉ lệ Link lãng phí là bao nhiêu?
+12. 在二元樹的第 4 階度上最多的節點個數為  [tr.297]
+(A) 7 (B) 8 (C) 15 (D) 16
+→ Ở mức 4 của cây nhị phân có tối đa bao nhiêu nút?
+13. 在高度為 4 的二元樹中最多的節點個數為  [tr.297]
+(A) 15 (B) 16 (C) 31 (D) 32
+→ Cây nhị phân cao 4 có tối đa bao nhiêu nút?
+14. 具有 25 個節點的二元樹,最小的深度為  [tr.297]
+(A) 4 (B) 5 (C) 6 (D) 3
+→ Cây nhị phân có 25 nút, độ sâu nhỏ nhất là:
+15. 下列有關樹狀結構的敘述,何者錯誤?  [tr.297]
+(A) 有一個特殊節點稱為樹根 (B) 終點節點是指分支度為 0 的節點 (C) 高度為 h 的二元樹最多有 2^h−1 個節點 (D) 若節點數為 n,則節點之間的連線有 n−1 個
+→ Phát biểu nào về cây là SAI?
+(A) Có một nút đặc biệt gọi là gốc (B) Nút đầu cuối là nút bậc 0 (C) Cây nhị phân cao h có tối đa 2^h−1 nút (D) Nếu có n nút thì có n−1 cạnh nối
+16. 4 個節點所能排出的二元樹之個數有多少?  [tr.297]
+(A) 10 (B) 14 (C) 20 (D) 24
+→ Với 4 nút có thể tạo được bao nhiêu cây nhị phân khác nhau?
+17. 具有 300 個節點的二元樹,其最小高度為何?  [tr.298]
+(A) 2 (B) 5 (C) 9 (D) 12
+→ Cây nhị phân có 300 nút, chiều cao nhỏ nhất là:
+18. 深度為 K 的二元樹最多共有幾個節點?  [tr.298]
+(A) 1 (B) K (C) K−1 (D) 2^K − 1
+→ Cây nhị phân có độ sâu K có tối đa bao nhiêu nút?
+19. 一個高度為 h 的二元樹,分支度為 0 的節點有 n₀ 個,分支度為 2 的節點有 n₂ 個,下列敘述何者為非?  [tr.298]
+(A) 該樹最少有 h+1 個節點 (B) 在第 i 個階層的節點最多有 2^(i−1) 個 (C) 該樹最多有 2^h−1 個節點 (D) n₀ = n₂+1
+→ Cây nhị phân cao h, n₀ nút bậc 0, n₂ nút bậc 2. Phát biểu nào SAI?
+(A) Cây có ít nhất h+1 nút (B) Mức i có tối đa 2^(i−1) nút (C) Cây có tối đa 2^h−1 nút (D) n₀ = n₂+1
+20. 在一個二元樹中,若分支度為 0 的節點有 n₀ 個,而分支度為 2 的節點有 n₂ 個,則 n₀ 與 n₂ 的關係為下列何者?  [tr.298]
+(A) n₀=n₂+2 (B) n₂=n₀+2 (C) n₀=n₂+1 (D) n₂=n₀+1
+→ Quan hệ giữa n₀ và n₂ trong cây nhị phân là:
+21. 下列何者不正確?  [tr.298]
+(A) 二元樹可以為空集合 (B) 二元樹分支度為 0, 1 或 2 (C) 二元樹不一定為 AVL 樹 (D) 任何一非空二元樹,若其終端節點數為 a,而分支度為 2 之節點數為 b,則 b=a+1
+→ Phát biểu nào KHÔNG đúng?
+(A) Cây nhị phân có thể rỗng (B) Bậc của cây nhị phân là 0, 1 hoặc 2 (C) Cây nhị phân không nhất thiết là cây AVL (D) Cây nhị phân không rỗng có a nút lá và b nút bậc 2 thì b = a+1
+Chương 8 – Sắp xếp (排序)  |  22 câu
+1. 資料量很大的排序,通常必須使用到輔助記憶體,這種排序稱為:  [tr.431]
+(A) 外部排序 (B) 內部排序 (C) 快速排序 (D) 插入排序
+→ Sắp xếp dữ liệu rất lớn, thường phải dùng bộ nhớ phụ, gọi là:
+(A) Sắp xếp ngoài (B) Sắp xếp trong (C) Sắp xếp nhanh (D) Sắp xếp chèn
+2. 將欲排序的資料全部載到主記憶體中進行排序的方法稱為:  [tr.431]
+(A) 外置排序 (B) 中置排序 (C) 外部排序 (D) 內部排序
+→ Phương pháp nạp toàn bộ dữ liệu vào bộ nhớ chính để sắp xếp gọi là:
+(D) Sắp xếp trong
+3. 鍵值相同之資料在排序後的相對位置和排序前相同時,稱為何種排序?  [tr.431]
+(A) 同步排序 (B) 即時排序 (C) 不穩定排序 (D) 穩定排序
+→ Dữ liệu cùng khóa có vị trí tương đối sau sắp xếp giống trước khi sắp xếp, gọi là sắp xếp gì?
+(A) Đồng bộ (B) Thời gian thực (C) Không ổn định (D) Ổn định
+4. 假設排序前:3, 5, 19, 1, 3*, 10 (兩個相同鍵值 3,故第二個鍵值 3 寫成 3*),而在排序後:1, 3*, 3, 5, 10, 19,此時,我們稱為何種排序?  [tr.431]
+(A) 同步排序 (B) 即時排序 (C) 不穩定排序 (D) 穩定排序
+→ Trước khi sắp xếp: 3, 5, 19, 1, 3*, 10; sau: 1, 3*, 3, 5, 10, 19. Đây là sắp xếp gì?
+5. 下列排序方法中,以哪一種的平均速度最快:  [tr.431]
+(A) 氣泡排序 (B) 選擇排序 (C) 插入排序 (D) 快速排序
+→ Trong các phương pháp sau, cái nào có tốc độ trung bình nhanh nhất?
+(A) Nổi bọt (B) Chọn (C) Chèn (D) Nhanh
+6. 下列關於排序之敘述,何者錯誤?  [tr.431]
+(A) 排序就是將資料排成某種特定的順序 (B) 排序可分為內部排序與外部排序 (C) 氣泡排序適用於少量資料之排序 (D) 排序最基本的兩個步驟是資料的比較與搜尋
+→ Phát biểu nào về sắp xếp là SAI?
+(A) Sắp xếp là xếp dữ liệu theo một thứ tự nhất định (B) Chia thành sắp xếp trong và ngoài (C) Nổi bọt phù hợp dữ liệu ít (D) Hai bước cơ bản nhất của sắp xếp là so sánh và tìm kiếm dữ liệu
+7. 外部排序和內部排序使用方法不同的主要因素為何?  [tr.431]
+(A) 外部儲存設備 (External Storage Devices) 存取速度較慢 (B) 資料編碼方式不同 (C) 外部儲存設備是隨機存取 (Random Access) (D) 資料量太大無法一併放入主記憶體中
+→ Nguyên nhân chính khiến sắp xếp ngoài và sắp xếp trong dùng phương pháp khác nhau là gì?
+(A) Thiết bị lưu trữ ngoài truy cập chậm hơn (B) Cách mã hóa dữ liệu khác nhau (C) Thiết bị lưu trữ ngoài truy cập ngẫu nhiên (D) Dữ liệu quá lớn, không nạp hết vào bộ nhớ chính
+8. 關於內部排序法的敘述,下列何者為非?  [tr.431]
+(A) 插入排序法的複雜度是穩定 (Stable) 的 (B) 堆積排序法的複雜度是穩定的 (C) 合併排序法的複雜度是穩定的 (D) 選擇排序法的複雜度不是穩定的
+→ Phát biểu nào về sắp xếp trong là SAI?
+(A) Chèn ổn định (B) Heap ổn định (C) Trộn ổn định (D) Chọn không ổn định
+9. 在內部排序法中平均執行時間最快的是:  [tr.431]
+(A) 選擇排序法 (B) 插入排序法 (C) 氣泡排序法 (D) 快速排序法
+→ Trong các phương pháp sắp xếp trong, cái nào có thời gian thực thi trung bình nhanh nhất?
+10. 下列敘述何者錯誤?  [tr.431]
+(A) 插入排序法在最壞情況下需要 O(n²) 時間 (B) 快速排序法在最壞情況下需要 O(n log n) 時間 (C) 合併排序法在最壞情況下需要 O(n log n) 時間 (D) 氣泡排序法在最壞情況下需要 O(n²) 時間
+→ Phát biểu nào SAI về thời gian trường hợp xấu nhất?
+11. 以氣泡排序法排序 n 個資料,其效率 (Efficiency) 是:  [tr.440]
+(A) O(1) (B) O(n) (C) O(n log n) (D) O(n²)
+→ Sắp xếp n dữ liệu bằng nổi bọt, hiệu suất là:
+12. 數列 21, 19, 37, 5, 2 經由氣泡排序法由小到大排序,在第一次執行交換之後所得結果為:  [tr.440]
+(A) 19, 21, 37, 5, 2 (B) 21, 19, 5, 37, 2 (C) 21, 19, 37, 2, 5 (D) 2, 21, 19, 37, 5
+→ Dãy 21, 19, 37, 5, 2 sắp tăng dần bằng nổi bọt, kết quả sau lần hoán đổi đầu tiên là:
+13. 利用氣泡排序法,將以下數列資料 30, 50, 20, 60, 40 依遞減順序排列,請問在第一次循環結束後,此數列應是  [tr.440]
+(A) 30, 50, 60, 40, 20 (B) 50, 30, 60, 40, 20 (C) 20, 30, 40, 50, 60 (D) 30, 40, 50, 60, 20
+→ Dùng nổi bọt sắp giảm dần dãy 30, 50, 20, 60, 40. Sau vòng lặp đầu tiên dãy là:
+14. 給定 10 個大小隨機排列的正整數,如果要以氣泡排序的方式,由小而大排列,在程式設計上使用巢狀 For…Next 處理,請問至少要使用幾層巢狀 For…Next?  [tr.440]
+(A) 1 (B) 2 (C) 10 (D) 9
+→ Cho 10 số nguyên dương ngẫu nhiên, sắp tăng dần bằng nổi bọt với For…Next lồng nhau, cần ít nhất mấy tầng For…Next lồng?
+15. 對於相同的 n 筆資料而言,下列何者排序法的時間複雜度在平均情況下,不為 O(n log n)?  [tr.440]
+(A) 堆積排序法 (B) 快速排序法 (C) 氣泡排序法 (D) 合併排序法
+→ Với cùng n dữ liệu, phương pháp nào có độ phức tạp trung bình KHÔNG phải O(n log n)?
+(A) Heap (B) Nhanh (C) Nổi bọt (D) Trộn
+16. 使用選擇排序法,將數列資料 10, 5, 25, 30, 15 由大到小依序排列,共需進行幾次比較?  [tr.444]
+(A) 8 (B) 9 (C) 10 (D) 11
+→ Dùng sắp xếp chọn, sắp giảm dần dãy 10, 5, 25, 30, 15, cần tổng cộng bao nhiêu lần so sánh?
+17. 若要以選擇排序法,將數列資料 22, 35, 62, 15, 47 由大到小依序排列,請問在第二次循環結束後,數列排列的狀況為何?  [tr.444]
+(A) 62, 47, 22, 35, 15 (B) 62, 47, 35, 22, 15 (C) 62, 47, 22, 15, 35 (D) 15, 62, 22, 47, 35
+→ Sắp giảm dần 22, 35, 62, 15, 47 bằng sắp xếp chọn. Sau vòng lặp thứ hai dãy ở trạng thái nào?
+18. 使用選擇排序法排列 10 筆資料的順序,最多做幾次的排序循環?  [tr.444]
+(A) 7 次 (B) 1 次 (C) 8 次 (D) 9 次
+→ Sắp xếp 10 dữ liệu bằng sắp xếp chọn, tối đa mấy vòng lặp sắp xếp?
+19. 若要依照銷售總額的高低,以選擇排序法來排列園遊會中 30 個攤位的銷售名次,請問需要進行幾次的排序循環?  [tr.444]
+(A) 30 (B) 28 (C) 31 (D) 29
+→ Xếp hạng doanh số 30 gian hàng bằng sắp xếp chọn, cần mấy vòng lặp?
+20. 關於選擇排序法,若其原始資料排列順序為:24, 57, 48, 37, 12, 92, 86, 34,由大到小依序排列,則其 Pass 2(第二回合)之排序結果為下列何者?  [tr.444]
+(A) 92, 86, 57, 37, 12, 24, 48, 34 (B) 92, 86, 48, 37, 12, 24, 57, 34 (C) 92, 86, 57, 48, 37, 34, 24, 12 (D) 92, 86, 57, 48, 12, 24, 37, 34
+→ Dữ liệu ban đầu 24, 57, 48, 37, 12, 92, 86, 34 sắp giảm dần bằng sắp xếp chọn. Kết quả Pass 2 là?
+21. 在概念上哪種排序法的動作很像撲克牌的分門別類?  [tr.453]
+(A) 選擇排序法 (B) 快速排序法 (C) 插入排序法 (D) 合併排序法
+→ Về mặt khái niệm, phương pháp nào giống việc phân loại bài tây?
+(A) Chọn (B) Nhanh (C) Chèn (D) Trộn
+22. 排序方式為從 A 陣列中依序取出一個元素,檢查該元素值與陣列 B 中的資料項做比較,然後再將該元素插入陣列 B 中的適當位置,使陣列 B 中的元素維持在已排序的狀態。這是哪一種排序法?  [tr.453]
+(A) 插入排序法 (B) 合併排序法 (C) 快速排序法 (D) 氣泡排序法
+→ Lần lượt lấy một phần tử từ mảng A, so sánh với dữ liệu trong mảng B rồi chèn vào vị trí thích hợp để B luôn đã sắp xếp. Đây là phương pháp nào?
+(A) Chèn (B) Trộn (C) Nhanh (D) Nổi bọt
+Chương 9 – Tìm kiếm (搜尋)  |  36 câu
+1. 下列何者不是資料結構中探討的搜尋方法?  [tr.503]
+(A) 循序搜尋 (B) 二分搜尋 (C) 二元樹搜尋 (D) 資料庫搜尋
+→ Cái nào KHÔNG phải phương pháp tìm kiếm được bàn trong cấu trúc dữ liệu?
+(A) Tuần tự (B) Nhị phân (C) Cây nhị phân (D) Tìm kiếm cơ sở dữ liệu
+2. 欲找尋的資料量較小,可以一次直接全部載入記憶體中進行搜尋的動作,稱為  [tr.503]
+(A) 循序搜尋 (B) 內部搜尋 (C) 二元樹搜尋 (D) 外部搜尋
+→ Dữ liệu cần tìm ít, có thể nạp hết vào bộ nhớ để tìm kiếm, gọi là:
+(A) Tuần tự (B) Tìm kiếm trong (C) Cây nhị phân (D) Tìm kiếm ngoài
+3. 若要找尋的資料量較大時,無法一次將全部內容置於主記憶體內,而需使用外部的輔助記憶體分批處理的動作,稱為  [tr.503]
+(A) 循序搜尋 (B) 內部搜尋 (C) 二元樹搜尋 (D) 外部搜尋
+→ Dữ liệu lớn, không nạp hết vào bộ nhớ chính, phải dùng bộ nhớ phụ xử lý theo lô, gọi là:
+4. 關於排序與搜尋的敘述,下列何者正確?  [tr.504]
+(A) 所謂排序,就是將資料排列成某種特定的順序 (B) 在一群資料中,尋找符合條件的資料,這個過程稱為資料的搜尋 (C) 經過排序後的資料較有利於以後的資料處理 (D) 以上皆是
+→ Về sắp xếp và tìm kiếm, phát biểu nào đúng?
+(A) Sắp xếp là xếp dữ liệu theo thứ tự nhất định (B) Tìm dữ liệu thỏa điều kiện trong một tập dữ liệu gọi là tìm kiếm (C) Dữ liệu đã sắp xếp thuận lợi cho xử lý sau này (D) Tất cả đều đúng
+5. 以循序搜尋法搜尋某一資料,最多要搜尋幾次,才能從 1000 筆資料中找到所要的資料?  [tr.508]
+(A) 1 (B) 10 (C) 11 (D) 1000
+→ Tìm tuần tự trong 1000 dữ liệu, tối đa phải tìm mấy lần?
+6. 利用循序搜尋法,找尋某一筆已知存在陣列 (有 15 筆資料) 中的資料,平均次數為:  [tr.509]
+(A) 8 (B) 7 (C) 15 (D) 2
+→ Tìm tuần tự một dữ liệu chắc chắn có trong mảng 15 phần tử, số lần trung bình là:
+7. 利用循序搜尋法在 31 筆「已排序」資料中尋找指定資料 (假設該筆資料存在),請問最少需要比較幾次,才能找到指定資料?  [tr.509]
+(A) 32 (B) 31 (C) 5 (D) 1
+→ Tìm tuần tự trong 31 dữ liệu đã sắp xếp (dữ liệu tồn tại), ít nhất cần so sánh mấy lần?
+8. 假設有 500,000 筆資料,採用循序搜尋法最快幾次可以完成?  [tr.509]
+(A) 1 (B) 10 (C) 500 (D) 10000
+→ Có 500.000 dữ liệu, dùng tìm tuần tự thì nhanh nhất mấy lần là xong?
+9. 下列哪種搜尋法最慢?  [tr.509]
+(A) 循序搜尋法 (B) 二分搜尋法 (C) 二元樹搜尋法 (D) 內插搜尋法
+→ Phương pháp tìm kiếm nào chậm nhất?
+(A) Tuần tự (B) Nhị phân (C) Cây nhị phân (D) Nội suy
+10. 循序搜尋法又稱為何種搜尋法?  [tr.509]
+(A) 線性搜尋法 (B) 二分搜尋法 (C) 二元樹搜尋法 (D) 費氏搜尋法
+→ Tìm kiếm tuần tự còn gọi là tìm kiếm gì?
+(A) Tuyến tính (B) Nhị phân (C) Cây nhị phân (D) Fibonacci
+11. 核對統一發票號碼是否中獎時,我們通常會採用逐張比對的方式,來進行號碼的核對,這種找尋資料的方法稱為  [tr.509]
+(A) 二分搜尋 (B) 費氏搜尋 (C) 循序搜尋 (D) 內插搜尋
+→ Đối chiếu số hóa đơn trúng thưởng bằng cách so từng tờ, phương pháp này gọi là:
+(A) Nhị phân (B) Fibonacci (C) Tuần tự (D) Nội suy
+12. 若要在書架上,找到「程式語言」的課本,請問比較適合使用下列哪一種搜尋法?  [tr.509]
+(A) 循序搜尋法 (B) 二分搜尋法 (C) 費氏搜尋法 (D) 內插搜尋法
+→ Muốn tìm sách giáo trình “Ngôn ngữ lập trình” trên giá sách, phương pháp nào phù hợp hơn?
+13. 使用循序搜尋法,在 45 張考卷中搜尋自己的考卷,請問平均要進行幾次的搜尋比較?  [tr.509]
+(A) 1 (B) 23 (C) 45 (D) 46
+→ Tìm bài thi của mình trong 45 bài bằng tìm tuần tự, trung bình phải so sánh mấy lần?
+14. 欲在 N 個資料中做搜尋 (所找的資料可能不在其中),下列哪一個敘述不正確?  [tr.509]
+(A) 若使用循序搜尋法,平均需要比較 (N+1)/2 次 (B) 若使用二分搜尋法,所需比較次數不超過 (log₂N)+1 次 (C) 欲使用循序搜尋法,必須先將資料排序 (D) 欲使用二分搜尋法,必須先將資料排序
+→ Tìm trong N dữ liệu (có thể không tồn tại), phát biểu nào KHÔNG đúng?
+(A) Tuần tự: trung bình so sánh (N+1)/2 lần (B) Nhị phân: số lần so sánh không quá (log₂N)+1 (C) Dùng tuần tự phải sắp xếp trước (D) Dùng nhị phân phải sắp xếp trước
+15. 以下哪一個不是線性搜尋的優點?  [tr.518]
+(A) 資料愈多時,線性搜尋比二分搜尋快 (B) 資料愈少時,線性搜尋比二分搜尋快 (C) 資料無須事先排序 (D) 程式撰寫很簡單
+→ Cái nào KHÔNG phải ưu điểm của tìm kiếm tuyến tính?
+(A) Dữ liệu càng nhiều, tuyến tính càng nhanh hơn nhị phân (B) Dữ liệu càng ít, tuyến tính càng nhanh hơn nhị phân (C) Không cần sắp xếp trước (D) Lập trình rất đơn giản
+16. 若要使用二分搜尋法,在數列 5, 13, 29, 33, 42 中尋找數字「33」,請問需做幾次比較才能找到?  [tr.518]
+(A) 1 次 (B) 2 次 (C) 3 次 (D) 4 次
+→ Dùng tìm nhị phân tìm số 33 trong dãy 5, 13, 29, 33, 42, cần so sánh mấy lần?
+17. 有一個已排序的檔案鍵值為 {1, 2, 3, …, 15},則以二分搜尋法找鍵值 15 時需幾次比較?  [tr.518]
+(A) 2 (B) 3 (C) 4 (D) 5
+→ Tệp đã sắp xếp có khóa {1, 2, …, 15}. Tìm nhị phân khóa 15 cần mấy lần so sánh?
+18. 二分搜尋法搜尋資料是從何處開始?  [tr.518]
+(A) 中間元素 (B) 由大到小 (C) 任意元素 (D) 由小到大
+→ Tìm kiếm nhị phân bắt đầu từ đâu?
+(A) Phần tử giữa (B) Từ lớn đến nhỏ (C) Phần tử bất kỳ (D) Từ nhỏ đến lớn
+19. 以二分搜尋法搜尋某一資料,最多要搜尋幾次,才能從 1000 筆資料中找到所要的資料?  [tr.518]
+(A) 1 (B) 10 (C) 20 (D) 1000
+→ Tìm nhị phân trong 1000 dữ liệu, tối đa phải tìm mấy lần?
+20. 如欲使用二分搜尋法,則資料必須具備以下何種特性?  [tr.518]
+(A) 資料必須先經過排序 (B) 資料必須不重複 (C) 資料必須全為正數或全為負數 (D) 資料必須為整數
+→ Muốn dùng tìm nhị phân, dữ liệu phải có tính chất nào?
+(A) Phải được sắp xếp trước (B) Không trùng lặp (C) Toàn dương hoặc toàn âm (D) Phải là số nguyên
+21. 下列哪一組資料適用二分搜尋法:  [tr.518]
+(A) 1, 3, 6, 2, 7, 10, 9, 30 (B) −3, −7, 10, 11, 18, 20 (C) −1, −2, −3, 0, 1, 2, 3 (D) −6, −5, 0, 1, 8, 10, 60
+→ Nhóm dữ liệu nào phù hợp dùng tìm nhị phân?
+22. 若有 N 筆排好的資料,使用二分搜尋法,最多要花多少個比對的動作去查尋一筆資料?  [tr.518]
+(A) N (B) N/2 (C) N/4 (D) ⌊log₂N⌋+1
+→ Có N dữ liệu đã sắp xếp, tìm nhị phân tối đa mất bao nhiêu lần so sánh?
+23. 二分搜尋法的平均搜尋次數為:  [tr.518]
+(A) n (B) (n+1)/2 (C) log₂n (D) (⌊log₂N⌋+2)/2
+→ Số lần tìm trung bình của tìm nhị phân là:
+24. 關於二分搜尋法,下列哪一項敘述錯誤?  [tr.518]
+(A) 每一次循環,搜尋的資料範圍皆會縮小一半 (B) 若找到資料則停止搜尋 (C) 若資料不在搜尋的數列資料中,則會持續不斷搜尋 (D) 適用在搜尋已排序的多筆資料
+→ Về tìm nhị phân, phát biểu nào SAI?
+(A) Mỗi vòng lặp phạm vi tìm giảm một nửa (B) Tìm thấy thì dừng (C) Nếu dữ liệu không có trong dãy thì tiếp tục tìm mãi (D) Phù hợp tìm trên nhiều dữ liệu đã sắp xếp
+25. 若要搜尋一筆資料,其搜尋過程為先找出資料數列的中央位置,再判斷要搜尋的資料是位於資料數列的前半段或後半段,此種搜尋法稱為:  [tr.519]
+(A) 二分搜尋法 (B) 循序搜尋法 (C) 費氏搜尋法 (D) 內插搜尋法
+→ Tìm vị trí giữa dãy rồi xét dữ liệu nằm nửa trước hay nửa sau, phương pháp này gọi là:
+26. 一陣列有 144 個元素,依照大小順序在陣列裡排好。試用二分搜尋法在這個陣列裡找一個特定的元素,最多需要幾次搜尋?  [tr.519]
+(A) 8 次 (B) 12 次 (C) 72 次 (D) 144 次
+→ Mảng có 144 phần tử đã sắp xếp, tìm nhị phân một phần tử, tối đa mấy lần?
+27. 在資料筆數為 1024 筆的資料下,二分搜尋法最多需要幾次搜尋才能找到一筆資料?  [tr.519]
+(A) 2048 (B) 1024 (C) 10 (D) 11
+→ Với 1024 dữ liệu, tìm nhị phân tối đa mấy lần?
+28. 有一整數陣列,內含 9 個已排序的整數,假設給予一搜尋值 a,並利用二分搜尋法找出搜尋值 a,請問在最壞的情況下,必須對此陣列進行幾次搜尋,才能知道搜尋值 a 是否存在陣列中?  [tr.519]
+(A) 3 次 (B) 1 次 (C) 4 次 (D) 9 次
+→ Mảng 9 số nguyên đã sắp xếp, tìm nhị phân giá trị a. Trường hợp xấu nhất cần mấy lần tìm để biết a có trong mảng hay không?
+29. 下列對二分搜尋法的敘述,何者有誤?  [tr.519]
+(A) 平均效率比循序搜尋法好 (B) 資料必須先排序 (C) 又稱為線性搜尋法 (D) 在 N 個資料中搜尋,比較次數最多為 ⌊log₂N⌋+1
+→ Phát biểu nào về tìm nhị phân là SAI?
+(A) Hiệu suất trung bình tốt hơn tuần tự (B) Dữ liệu phải sắp xếp trước (C) Còn gọi là tìm kiếm tuyến tính (D) Tìm trong N dữ liệu, tối đa ⌊log₂N⌋+1 lần so sánh
+30. 在 N 筆 (N>1000) 已由大至小排序好的資料中,用二分搜尋法搜尋某一特定資料,最多約要比較幾次才能搜尋到該筆資料?  [tr.519]
+(A) 1 (B) log₂N (C) log₁₀N (D) N
+→ Trong N (N>1000) dữ liệu đã sắp xếp giảm dần, tìm nhị phân một dữ liệu, tối đa khoảng mấy lần so sánh?
+31. 欲自已排序的資料組 3, 7, 12, 37, 41, 45, 62, 69, 80 中,搜尋資料項 41,使用循序搜尋法需比使用二分搜尋法多做幾次比較?  [tr.519]
+(A) 3 次 (B) 4 次 (C) 5 次 (D) 6 次
+→ Tìm 41 trong 3, 7, 12, 37, 41, 45, 62, 69, 80. Tìm tuần tự phải so sánh nhiều hơn tìm nhị phân bao nhiêu lần?
+32. 欲從資料檔 1, 3, 5, 7, 9, 11, 13, 15, 17 搜尋資料 14 時,若採用二分搜尋法,則比較幾次之後,才會發現該資料並不存在?  [tr.519]
+(A) 2 (B) 3 (C) 4 (D) 5
+→ Tìm 14 trong 1, 3, 5, 7, 9, 11, 13, 15, 17 bằng tìm nhị phân, sau mấy lần so sánh mới phát hiện dữ liệu không tồn tại?
+33. 二元樹搜尋效率是介於哪兩種搜尋法之間?  [tr.522]
+(A) 內部與循序搜尋 (B) 二分與外部搜尋 (C) 內部與外部搜尋 (D) 循序與二分搜尋
+→ Hiệu suất tìm kiếm cây nhị phân nằm giữa hai phương pháp nào?
+(A) Trong và tuần tự (B) Nhị phân và ngoài (C) Trong và ngoài (D) Tuần tự và nhị phân
+34. 對於含 n 筆資料的二元樹,其搜尋一筆資料時,在最…次?  ⚠ đề bị cắt mép trang, đoạn giữa không đọc được  [tr.522]
+(A) O(n) (B) O(log₂n) (C) O(n²) (D) O(n³)
+→ Cây nhị phân có n dữ liệu, khi tìm một dữ liệu, trong trường hợp xấu nhất cần … (đề bị cắt, có thể hỏi độ phức tạp thời gian).
+35. 關於二元樹搜尋法的敘述,下列何者正確?  [tr.522]
+(A) 左子樹的值 ≤ 樹根的值 ≤ 右子樹的值 (B) 插入與刪除時,只須改變少數指標 (C) 二元樹搜尋效率介於循序法與二分法之間 (D) 以上皆是
+→ Phát biểu nào về tìm kiếm cây nhị phân là đúng?
+(A) Giá trị cây con trái ≤ gốc ≤ cây con phải (B) Chèn/xóa chỉ cần đổi ít con trỏ (C) Hiệu suất nằm giữa tuần tự và nhị phân (D) Tất cả đều đúng
+36. 假設在陣列 A 中存入 5, 7, 9, 2, 1, 4 等 6 個數值資料,並(建立成二元搜尋樹)…請問利用二元樹搜尋法找尋數值 9,必須比較多少次?  ⚠ đề bị cắt mép trang  [tr.522]
+(A) 1 (B) 2 (C) 3 (D) 4
+→ Mảng A lưu 5, 7, 9, 2, 1, 4, xây thành cây tìm kiếm nhị phân. Tìm giá trị 9 bằng tìm kiếm cây nhị phân phải so sánh mấy lần?
+PHẦN B – KHÁI NIỆM TỪNG CHỦ ĐỀ
+Mỗi chủ đề bắt đầu ở một trang mới. Danh sách chủ đề:
+1. Đệ quy (遞迴)
+2. Hàm đệ quy và so sánh ưu – nhược điểm (遞迴函數)
+3. n giai thừa (n!) (n 階乘)
+4. Dãy Fibonacci (費氏數列)
+5. Ước chung lớn nhất (UCLN) (最大公因數)
+6. Bài toán Tháp Hà Nội (河內塔問題)
+7. Hàng đợi (Queue) (佇列)
+8. Cài đặt hàng đợi bằng mảng (以陣列來製作佇列)
+9. Danh sách (tuần tự và liên kết) (串列)
+10. Mảng và danh sách: có thứ tự / không thứ tự (陣列與串列)
+11. Cấp phát bộ nhớ động (動態記憶體配置)
+12. Danh sách liên kết (鏈結串列)
+13. Cấu trúc cây (樹狀結構)
+14. Cách biểu diễn cây (樹狀結構表示法)
+15. Cây nhị phân (二元樹)
+16. Sắp xếp – khái niệm chung (排序)
+17. Sắp xếp nổi bọt (氣泡排序法)
+18. Sắp xếp chọn (選擇排序法)
+19. Sắp xếp chèn (插入排序法)
+20. Sắp xếp nhanh (快速排序法)
+21. Tìm kiếm – khái niệm chung (搜尋)
+22. Tìm kiếm tuần tự (循序搜尋法)
+23. Tìm kiếm nhị phân (二分搜尋法)
+24. Tìm kiếm cây nhị phân (二元樹搜尋法)
+Đệ quy  遞迴
+Nguồn: mục 3-4, tr.210–211
+Định nghĩa (定義)
+Đệ quy là chương trình con (hàm) có thể tự gọi chính nó.
+Ví dụ: hàm A(int N) khi thực thi đến một đoạn lệnh nào đó thì lại gọi A. Nhưng hàm có điều kiện kết thúc; khi thỏa điều kiện này thì dừng.
+Lưu ý: đệ quy làm chương trình gọn hơn, nhưng phải dùng rất cẩn thận, nếu không dễ sinh vòng lặp vô hạn hoặc lỗi không lường trước.
+Đặc điểm (特色)
+Hàm có thể tự gọi chính nó.
+Bắt buộc thêm điều kiện dừng để tránh rơi vào trường hợp vô hạn.
+Tăng tính dễ đọc, nhưng hiệu quả thực thi thường kém hơn.
+Một số ngôn ngữ lập trình không hỗ trợ viết chương trình đệ quy.
+Trong một số tình huống đặc biệt, có thể giảm đáng kể khó khăn khi viết chương trình.
+Ngôn ngữ có / không hỗ trợ đệ quy
+Không hỗ trợ: BASIC, FORTRAN, COBOL…
+Có hỗ trợ: C, C++, PASCAL…
+Thuật toán mẫu: tính giai thừa
+Procedure fact(int n)
+begin
+   int result;
+   if (n == 1) then result = 1;      // điều kiện dừng
+   else result = n * fact(n-1);      // gọi đệ quy
+   return result;
+end
+End Procedure
+Hàm đệ quy và so sánh ưu – nhược điểm  遞迴函數
+Nguồn: mục 3-5, tr.211–217
+Định nghĩa (定義)
+Khi viết chương trình, chia chương trình thành các hàm độc lập; nếu hàm đó có thể lặp đi lặp lại việc tự gọi chính nó thì gọi là hàm đệ quy.
+Cách làm (作法)
+Từ trên xuống, chia một bài toán lớn thành nhiều bài toán nhỏ.
+Lượng dữ liệu của bài toán nhỏ là phiên bản thu nhỏ của bài toán lớn.
+Ví dụ điển hình nhất của hàm đệ quy là chương trình tính n giai thừa.
+Hai đặc điểm của hàm đệ quy n giai thừa
+Hàm tự gọi lặp lại chính nó: tham số lần gọi thứ nhất là n, thứ hai là n−1, thứ ba là n−2…; giá trị tham số giảm dần.
+Khi giá trị tham số bằng 1 thì phải dừng gọi đệ quy.
+Điều kiện của một hàm đệ quy hợp lệ (tr.219)
+Phải đặt “giá trị đầu” và “giá trị cuối” (ví dụ if (n==1) là giá trị cuối).
+Phải có cập nhật giá trị: ví dụ fact(n-1); biến n mỗi lần đều giảm, không được là hằng số.
+Phải tự gọi chính mình: tên hàm gọi đệ quy phải trùng với tên hàm khai báo.
+Ví dụ: tính 1 + 2 + … + n bằng đệ quy
+Sum(n) = 1 nếu n = 1 (điều kiện dừng);  Sum(n) = n + Sum(n−1) nếu n > 1 (điều kiện đệ quy).
+Quá trình gọi hàm (Hình 3-3, fact(4))
+Gọi lần 1 (n=4) → lần 2 (n=3) → lần 3 (n=2) → lần 4 (n=1). Sau đó trả giá trị về ngược lại: lần 4 trả 1, lần 3 trả 2, lần 2 trả 6, lần 1 trả 24.
+Ưu – nhược điểm: đệ quy và không đệ quy (tr.216)
+TABLE-ROW |  | Đệ quy (遞迴) | Không đệ quy (非遞迴)
+TABLE-ROW | Ưu điểm | Chương trình ngắn gọn, rõ ràng; tiết kiệm bộ nhớ; khả năng diễn đạt mạnh; ít biến cục bộ và biến tạm | Tiết kiệm thời gian thực thi; không cần thêm bộ nhớ ngăn xếp
+TABLE-ROW | Nhược điểm | Truy xuất tham số khi chạy tốn thời gian; cần thêm bộ nhớ ngăn xếp hỗ trợ | Chương trình dài; tốn bộ nhớ; khả năng diễn đạt yếu; nhiều biến cục bộ và biến tạm
+n giai thừa (n!)  n 階乘
+Nguồn: mục 3-6.1, tr.212–219
+Định nghĩa (定義)
+n! = n × (n−1) × (n−2) × (n−3) × … × 1
+Ví dụ: 5! = 5 × 4! = 5 × 4 × 3! = 5 × 4 × 3 × 2! = 5 × 4 × 3 × 2 × 1! ; vì 1! = 1.
+Công thức đệ quy (假設)
+f(n) = 1 nếu n = 1;  f(n) = n × f(n−1) nếu n ≥ 2.
+Thuật toán
+Procedure fact(int n)
+Begin
+   int Result;
+   if (n == 1) then Result = 1;
+   else Result = n * fact(n-1);
+   return Result;
+End
+End Procedure
+Chương trình C (ch3-6.1.c) – ý chính
+int fact(int N) {            // tên hàm đệ quy
+   if (N == 1) return 1;
+   else return N * fact(N - 1);   // hàm tự gọi chính nó
+}
+Cách viết không đệ quy (tr.216)
+Dùng vòng lặp: đặt Result = 1; for (i = n; i >= 1; i--) Result *= i; return Result. Nguyên lý: lần lượt nhân, mỗi vòng giảm i đi 1.
+Dãy Fibonacci  費氏數列
+Nguồn: mục 3-6.2, tr.221–224
+Định nghĩa (定義)
+Số hạng thứ 0 của dãy là 0, số hạng thứ 1 là 1; mỗi số hạng còn lại bằng tổng của hai số hạng đứng ngay trước nó.
+Công thức (假設)
+Fib(n) = 0 nếu n = 0;  Fib(n) = 1 nếu n = 1;  Fib(n) = Fib(n−1) + Fib(n−2) nếu n ≥ 2.
+Bảng giá trị
+TABLE-ROW | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+TABLE-ROW | Fib(n) | 0 | 1 | 1 | 2 | 3 | 5 | 8 | 13 | 21
+
+Thuật toán
+Procedure Fib(int n)
+Begin
+   if (n = 0) return 0;
+   if (n = 1) return 1;
+   if (n >= 2) return Fib(n-1) + Fib(n-2);
+End
+End Procedure
+Muốn tính Fib(8) phải tính từ số hạng thứ 0 (=0) và thứ 1 (=1) trở đi.
+Ước chung lớn nhất (UCLN)  最大公因數
+Nguồn: mục 3-6.3, tr.224–226
+Ý tưởng (作法)
+Trong toán học, tìm UCLN (Greatest Common Divisor) thường dùng phép chia liên tiếp (輾轉相除法), còn gọi là thuật toán Euclid (歐幾里德演算法). Chia hai số lặp lại cho đến khi số dư bằng 0, rồi lấy số chia khác 0 cuối cùng làm UCLN.
+Công thức toán (數學式)
+GCD(A, B) = B nếu A % B = 0;  GCD(A, B) = GCD(B, A % B) trong trường hợp khác. (% là phép lấy dư)
+Thuật toán
+Procedure GCD(int a, int b)
+Begin
+   c = a % b;
+   if (c == 0) return b;       // dư 0 → trả số chia
+   else return GCD(b, c);      // gọi đệ quy
+End
+End Procedure
+Ví dụ: UCLN của 18 và 15
+Bước 1: lấy số lớn 18 làm số bị chia, số nhỏ 15 làm số chia.
+Bước 2: 18 ÷ 15 được thương 1, dư 3 (dư khác 0).
+Bước 3: số chia 15 thành số bị chia, số dư 3 thành số chia; chia tiếp.
+Bước 4: 15 ÷ 3 dư 0 → dừng; số chia 3 chính là UCLN. Kết quả: 3.
+Bài toán Tháp Hà Nội  河內塔問題
+Nguồn: mục 3-6.4, tr.227–228
+Định nghĩa (定義)
+Có 3 cọc A, B, C và N chiếc đĩa có kích thước khác nhau; ban đầu N đĩa xếp ở cọc A. Hỏi ít nhất phải chuyển bao nhiêu lần để dời N đĩa từ cọc A sang cọc C?
+Luật chơi (規則)
+Mỗi lần chỉ được di chuyển một đĩa.
+Trong quá trình chuyển, đĩa nhỏ không được đặt dưới đĩa lớn.
+Quy ước (重要觀念)
+n là số đĩa; A là “nguồn”; B là “trung gian”; C là “đích”.
+Chia n đĩa thành ba bước (圖解說明)
+① Trước hết chuyển n−1 đĩa phía trên sang cọc kia (cọc trung gian B).
+② Rồi chuyển đĩa lớn nhất sang đích C.
+③ Cuối cùng chuyển n−1 đĩa còn lại sang đích C.
+Thuật toán
+Procedure Towers(n, A, B, C)
+Begin
+   if (n == 1) printf("A to C");
+   else {
+      Towers(n-1, A, C, B);   // chuyển n-1 đĩa từ A sang B
+      printf("A to C");       // chuyển 1 đĩa từ A sang C
+      Towers(n-1, B, A, C);   // chuyển n-1 đĩa từ B sang C
+   }
+End
+End Procedure
+Số lần chuyển
+Với n đĩa cần ít nhất 2ⁿ − 1 lần chuyển (2 đĩa: 3 lần; 3 đĩa: 7 lần; 5 đĩa: 31 lần). Công thức này không được nêu trong phần văn bản sách mà xuất hiện qua các câu trắc nghiệm; đây là kết quả toán học chuẩn.
+Hàng đợi (Queue)  佇列
+Nguồn: mục 4-1, tr.238–248
+Ví dụ đời sống
+Xếp hàng lên xe buýt, xếp hàng mua vé xem phim… ai đến trước được xử lý trước, ai đến sau xử lý sau.
+Định nghĩa (定義)
+Hàng đợi là một nhóm phần tử cùng tính chất, có tính chất vào trước ra trước (FIFO).
+Hai phép toán (兩個操作運算)
+Add(item, Queue) – còn gọi là Enqueue: thêm một phần tử mới vào đuôi (Rear) hàng đợi.
+Delete(item, Queue) – còn gọi là Dequeue: xóa một phần tử từ đầu (Front) hàng đợi.
+Các thao tác thường dùng (佇列常用專有名詞)
+Create(Queue): tạo một hàng đợi rỗng.
+Add(item, Queue) / Enqueue: thêm vào đuôi (Rear).
+Delete(item, Queue) / Dequeue: xóa từ đầu (Front).
+IsFull(Queue): kiểm tra hàng đợi đã đầy chưa; đầy trả True, ngược lại False.
+IsEmpty(Queue): kiểm tra hàng đợi rỗng chưa; rỗng trả True, ngược lại False.
+Ví dụ đời thường
+Xếp hàng mua vé (người đứng trước mua trước); xếp hàng lên xe (đến trước lên trước).
+In tài liệu; đọc/ghi dữ liệu trên ổ đĩa từ.
+Robot: cuộc thi robot thông minh cần nhiều robot phối hợp, ví dụ chạy tiếp sức dùng lý thuyết hàng đợi.
+Ứng dụng của hàng đợi (佇列的應用)
+Hệ điều hành có hàng đợi công việc (Job Queue): nếu không xét độ ưu tiên thì công việc vào hệ thống trước được xử lý trước. Ví dụ hàng đợi in: dữ liệu gửi đến trước được in trước, nếu có hai dữ liệu trở lên thì xếp vào hàng đợi chờ in.
+Lập lịch công việc của hệ điều hành.
+Chương trình mô phỏng của máy tính.
+Sắp xếp nhập/xuất (I/O) của đĩa.
+Bộ đệm (Buffer) của I/O.
+Hàng đợi ưu tiên (Priority Queue).
+Duyệt đồ thị theo chiều rộng (BFS).
+Cài đặt hàng đợi bằng mảng  以陣列來製作佇列
+Nguồn: mục 4-2, tr.248–258
+Tổng quan
+Cách thường dùng nhất để làm hàng đợi là dùng mảng một chiều. Một hàng đợi hoàn chỉnh cần viết đủ 5 hàm: Create, Add, Delete, IsFull, IsEmpty.
+1. Create(Queue) – tạo hàng đợi rỗng
+#define N 10          // kích thước hàng đợi
+char Queue[N];        // dùng mảng làm hàng đợi
+int Front = -1;       // chỉ số đầu ban đầu = -1
+int Rear  = -1;       // chỉ số đuôi ban đầu = -1
+Ví dụ N = 10 (đánh số 0~9). Front ghi chỉ số “đầu” hiện tại, Rear ghi chỉ số “đuôi” hiện tại. Front = Rear = −1 biểu thị hàng đợi rỗng.
+2. Add – thêm phần tử
+Procedure Add(item, Queue)
+Begin
+   if (Rear = N-1)        // hàng đợi đầy?
+      Queue Is Full;
+   else {
+      Rear = Rear + 1;    // Rear tăng 1
+      Queue[Rear] = item; // đưa dữ liệu vào vị trí Rear
+   }
+End
+End Procedure
+Ví dụ: Add A, B, C vào hàng đợi rỗng → Rear = 2, Front = −1 (Front không đổi). Khi Rear = N−1 thì hàng đợi đầy; thêm tiếp sẽ thất bại.
+3. Delete – lấy phần tử ra
+Procedure Delete(item, Queue)
+Begin
+   if (Front = Rear)      // hàng đợi rỗng?
+      Queue Is Empty;
+   else {
+      Front = Front + 1;  // Front tăng 1
+      item = Queue[Front];// lấy dữ liệu ra
+   }
+End
+End Procedure
+Ví dụ: hàng đợi có A, B, C (Front = −1, Rear = 2). Delete một lần: Front = 0, Rear giữ nguyên 2, lấy ra A. Khi Front = Rear tức hàng đợi rỗng; Delete tiếp sẽ thất bại.
+Ví dụ chuỗi thao tác Add A; Add B; Add C; Delete; Delete; Add D → Front = 1, Rear = 3, hàng đợi còn C, D.
+4. IsFull – kiểm tra đầy
+Cơ bản: if (Rear = N−1) trả True (đầy), ngược lại False.
+Nhược điểm: khi Rear = N−1 chưa chắc hàng đợi thực sự đầy (vì phía đầu có thể đã được Delete, còn ô trống).
+Cải tiến: phải thêm điều kiện: if (Rear = N−1) And (Front = −1) thì mới đầy; nếu không, như hình sách, vẫn còn ô trống mà kết quả lại báo đầy.
+5. IsEmpty – kiểm tra rỗng
+if (Front = Rear) trả True (rỗng), ngược lại False. Với hàng đợi chưa có dữ liệu, Front = Rear = −1.
+Chương trình C (hàng đợi bằng struct)
+Sách dùng Enqueue: nếu qu.Rear == NUM−1 thì báo “đầy”, ngược lại qu.Q[++qu.Rear] = item; Dequeue: nếu qu.Front == qu.Rear thì báo “rỗng” và trả −1, ngược lại trả qu.Q[++qu.Front]; PrintQueue in nội dung hàng đợi.
+Hàng đợi vòng, hàng đợi nâng cao
+Sách có mục 4-3 (hàng đợi vòng), 4-4 (hàng đợi nâng cao), 4-5 (ứng dụng) nhưng nội dung các mục này nằm ở mã QR của sách, không có trong file.
+Danh sách (tuần tự và liên kết)  串列
+Nguồn: mục 5-1, tr.262–264
+Định nghĩa (定義)
+Danh sách là tập hợp dữ liệu có thứ tự.
+Phân loại (分類)
+Danh sách tuần tự (循序串列 – Sequential List)
+Danh sách liên kết (鏈結串列 – Linked List)
+I. Danh sách tuần tự (循序串列)
+Gồm nhiều phần tử, giữa các phần tử có quan hệ tuyến tính, và được lưu theo thứ tự (liên tiếp). Ví dụ: mảng.
+Ví dụ: dùng mảng A lưu tên bốn mùa: tạo mảng rỗng A[0..3] rồi lần lượt lưu Xuân, Hạ, Thu, Đông.
+Ưu điểm: tìm kiếm dữ liệu thuận tiện, đọc ngẫu nhiên được; thiết kế cấu trúc dữ liệu đơn giản.
+Nhược điểm: phải khai báo trước vùng nhớ cố định, kém linh hoạt; xóa hoặc thêm dữ liệu phải dịch chuyển nhiều dữ liệu.
+II. Danh sách liên kết (鏈結串列)
+Dùng con trỏ để nối danh sách lại với nhau. Mỗi nút có “trường dữ liệu” và “trường liên kết”; nút cuối trỏ Null.
+Ví dụ bốn mùa: tạo nút đầu danh sách, rồi lần lượt tạo các nút lưu Xuân, Hạ, Thu, Đông; nút sau nối với nút trước, nút cuối trỏ Null.
+Ưu điểm: cấp phát bộ nhớ linh hoạt hơn; tách và gộp danh sách dễ.
+Nhược điểm: khi tìm một phần tử có thể tốn thời gian hơn; độ tin cậy thấp (do con trỏ đứt thì dữ liệu bị mất – Lost).
+Mảng và danh sách: có thứ tự / không thứ tự  陣列與串列
+Nguồn: mục 5-2, tr.265–266
+Nếu phân loại danh sách theo thứ tự thì có hai loại: danh sách có thứ tự (有序串列) và danh sách không thứ tự (無序串列).
+I. Danh sách có thứ tự (有序串列)
+Các phần tử được lưu ở vùng nhớ liên tục, ví dụ mảng. Nhược điểm: khi chèn dữ liệu phải dịch chuyển rất nhiều dữ liệu.
+Ví dụ: mảng A = 1, 4, 10, 15, 30 …; muốn chèn số 12 vào giữa 10 và 15:
+Bước 1: dịch số 30 sang phải một ô.
+Bước 2: dịch số 15 sang phải một ô.
+Bước 3: chèn số 12 vào ô trống A[3].
+II. Danh sách không thứ tự (無序串列)
+Các phần tử được lưu ở vùng nhớ không liên tục; nhờ con trỏ có thể linh hoạt tăng/giảm phần tử trong danh sách.
+Cấp phát bộ nhớ động  動態記憶體配置
+Nguồn: mục 5-3, tr.268–275
+Định nghĩa (定義)
+Cấp phát bộ nhớ động (Dynamic Memory Allocation) chủ yếu dùng phương pháp danh sách liên kết để giải quyết những vấn đề không thể dự đoán trước lượng dữ liệu nhiều hay ít.
+Là khi ở “giai đoạn biên dịch” không yêu cầu hệ điều hành cấp bộ nhớ, mà đến “giai đoạn thực thi” mới yêu cầu hệ điều hành cấp vùng nhớ cần thiết.
+Ứng dụng trong cấu trúc dữ liệu (5-3.2)
+Dùng cấu trúc mảng để cài đặt ngăn xếp thì bị giới hạn bởi kích thước phải khai báo trước; vì vậy có thể dùng danh sách liên kết để cài đặt ngăn xếp.
+Nút (node) của danh sách gồm hai trường: trường dữ liệu (lưu dữ liệu) và trường con trỏ (lưu vị trí trỏ đến nút kế tiếp).
+Ví dụ xóa nút đầu
+Chỉ cần cho con trỏ đầu danh sách (Head) trỏ vào nút thứ hai là xong; danh sách sau khi xóa bắt đầu từ nút thứ hai.
+Chiến lược chọn khối nhớ trống
+Các câu hỏi trong sách nhắc tới: 最不適法 (worst fit – tìm khối lớn nhất), 最適法 (best fit), 先適法 (first fit). Phần giải thích chi tiết không có trong file này.
+Danh sách liên kết  鏈結串列
+Nguồn: mục 5-4, tr.275
+Định nghĩa (定義)
+Gồm một hoặc nhiều “nút” được cấp phát bộ nhớ động; mỗi nút gồm hai trường lần lượt lưu “dữ liệu” và “con trỏ”; con trỏ này gọi là “liên kết” (link).
+Đặc tính (特性)
+Các nút không nhất thiết chiếm vùng nhớ liên tục.
+Kiểu dữ liệu của các nút không nhất thiết giống nhau.
+Chèn / xóa nút thuận tiện.
+Phân loại (分類)
+Về cơ bản danh sách liên kết chia làm bốn loại. File này chỉ có hai loại đầu tiên: (1) danh sách liên kết đơn (單向鏈結串列), (2) danh sách liên kết đơn vòng (環狀單向鏈結串列). Hai loại còn lại nằm ở trang không có trong file.
+Cấu trúc cây  樹狀結構
+Nguồn: mục 6-1, tr.284–290
+Định nghĩa (定義)
+Cấu trúc cây là một tập hữu hạn gồm một hoặc nhiều nút, phải thỏa hai điều:
+Cây không được rỗng, ít nhất có một nút gọi là gốc (Root).
+Các nút còn lại chia thành T₁, T₂, …, Tₙ là n tập rời nhau; gọi là các cây con (Sub Tree) của gốc.
+Ví dụ đời sống
+Gia phả (tổ tiên là gốc; cha, bác, chú là nút; thế hệ cuối là lá).
+Lịch thi đấu (8 đội chia thành 4 nhóm, thắng thì vào vòng sau).
+Sơ đồ tổ chức công ty/trường (hiệu trưởng là gốc).
+Trò chơi tìm kho báu; mục lục (cây thư mục: chương cha, mục con).
+Không phải cây
+Cấu trúc cây không được có chu trình (迴圈), cạnh đôi/lặp (重邊) hoặc các phần không nối với nhau (不相連).
+Thuật ngữ (專有術語) – theo Hình 6-1
+TABLE-ROW | Thuật ngữ | Ý nghĩa
+TABLE-ROW | Gốc (Root) | Nút trên cùng của cây; ở Hình 6-1 là A
+TABLE-ROW | Nút (Node) | Đại diện cho một dữ liệu; A, B, C, …, L đều là nút
+TABLE-ROW | Cây con (Sub Tree) | Bỏ gốc A đi, phần còn lại có B, C, D làm gốc của các cây con
+TABLE-ROW | Rừng (Forest) | Gồm nhiều cây con rời nhau; bỏ nút A, phần còn lại gọi là rừng
+TABLE-ROW | Mức (Level) | Vị trí tầng của nút: A ở mức 1, B ở mức 2, K ở mức 4
+TABLE-ROW | Chiều cao (Height) | Mức lớn nhất của các nút trong cây; Hình 6-1 cao 4
+TABLE-ROW | Nút cha (Parent) | Nút ngay phía trên; cha của B là A
+TABLE-ROW | Nút con (Children) | Nút ngay phía dưới; sách ghi con của B là E, F (và K)
+TABLE-ROW | Bậc (Degree) | Số cây con của một nút; A có bậc 3, B có bậc 2
+TABLE-ROW | Nút cuối / lá (Terminal Node) | Nút có bậc 0; Hình 6-1 có K, F, G, H, I, L
+Cách biểu diễn cây  樹狀結構表示法
+Nguồn: mục 6-2, tr.290–293
+Có hai cách: (1) dùng trực tiếp danh sách liên kết; (2) dùng cây nhị phân.
+Cách 1: dùng trực tiếp danh sách liên kết
+Giả sử cây có n nút, bậc của cây là k, thì cấu trúc mỗi nút gồm: Data (giá trị của nút) và k trường Link (Link i: con trỏ trỏ đến nút con thứ i).
+Ví dụ cây bậc 3 (A có ba con B, C, D; C có hai con E, F): mỗi nút chuẩn bị 3 trường Link; Link của các nút lá và các Link không dùng đều trỏ Null.
+Nhược điểm: lãng phí không gian Link cực kỳ lớn.
+Công thức lãng phí
+Tổng số Link: n × k (6 nút, k = 3 → 18 Link).
+Số Link có dùng: n − 1 (6 nút → 5 Link).
+Số Link lãng phí: n × k − (n − 1) (6 nút → 13 Link).
+Tỉ lệ lãng phí = [n×k − (n−1)] / (n×k) ≈ (k−1)/k.
+k = 2 → khoảng 1/2; k = 3 → 2/3; k = 4 → 3/4.
+Cách 2: chuyển cây thành cây nhị phân
+Khi k = 2 tỉ lệ lãng phí Link thấp nhất, nên để cải thiện lãng phí bộ nhớ, ta chuyển cây tổng quát (Tree) thành cây nhị phân (Binary Tree) rồi mới lưu.
+Cây nhị phân  二元樹
+Nguồn: mục 6-3, tr.294–298
+Định nghĩa (定義)
+Cây nhị phân là dạng phổ biến nhất của cây. Cây có bậc ≤ 2 gọi là cây nhị phân. Cây nhị phân có thể rỗng; nếu không rỗng thì có hai đặc điểm:
+Có nút gốc (Root) và cây con trái, cây con phải.
+Cây con trái và phải cũng là cây nhị phân (bậc ≤ 2).
+Nói đơn giản: mỗi nút có tối đa hai nút con.
+Khác nhau giữa cây nhị phân và cây thường
+TABLE-ROW | Cây nhị phân | Cây thường
+TABLE-ROW | Có thể là tập rỗng | Không thể rỗng
+TABLE-ROW | Bậc 0 ≤ d ≤ 2 | Bậc d ≥ 0
+TABLE-ROW | Cây con trái/phải có thứ tự (hai hình A–B trái/phải là khác nhau) | Cây con trái/phải không phân thứ tự (hai hình giống nhau)
+
+Tính chất (特性)
+Mức i có tối đa 2^(i−1) nút (i ≥ 1): 1, 2, 4, 8 …
+Cây nhị phân cao h có tối đa 2^h − 1 nút (h ≥ 1): h=1→1, 2→3, 3→7, 4→15.
+Tổng số nút V và tổng số cạnh E: V = E + 1 (15 nút ↔ 14 cạnh).
+n₀ là số nút lá, n₂ là số nút bậc 2: n₀ = n₂ + 1 (ví dụ n₀ = 8, n₂ = 7).
+Chứng minh n₀ = n₂ + 1
+Gọi n là tổng số nút, n₁ là số nút bậc 1, E là tổng số cạnh. Ta có n = n₀ + n₁ + n₂; n = E + 1; E = n₁ + 2n₂. Suy ra n₀ + n₁ + n₂ = n₁ + 2n₂ + 1, tức n₀ = n₂ + 1.
+Số cây nhị phân khác nhau với n nút
+b(n) = 1/(n+1) × C(2n, n). Ví dụ: n=1 → 1 cây; n=2 → 2 cây; n=3 → 5 cây.
+Cây nhị phân lệch (斜曲二元樹, Skewed Binary Tree)
+Cây nhị phân hoàn toàn không có nút con trái hoặc không có nút con phải. Hai loại:
+Lệch trái (Left-skewed): hoàn toàn không có nút con phải.
+Lệch phải (Right-skewed): hoàn toàn không có nút con trái (tương ứng).
+Sắp xếp – khái niệm chung  排序
+Nguồn: mục 8-1, tr.428–430
+Định nghĩa (定義)
+Sắp xếp (Sorting) là sắp xếp lại một tập dữ liệu theo thứ tự theo nhu cầu của người dùng.
+Ưu điểm (優點)
+Dễ đọc, thuận lợi cho phân tích thống kê và có thể tìm kiếm nhanh.
+Phân loại (分類)
+Phương pháp sắp xếp trong và ngoài.
+Phương pháp sắp xếp ổn định và không ổn định.
+Ứng dụng trong robot
+Trong cuộc thi robot thông minh, dùng nhận dạng hình ảnh để đọc số rồi dùng các phương pháp sắp xếp để sắp xếp.
+Sắp xếp trong (Internal Sort) – 內部排序
+Toàn bộ dữ liệu cần sắp xếp được xử lý hoàn toàn trong bộ nhớ chính (RAM). Khi dữ liệu ít, nạp hết một lần vào bộ nhớ chính rồi sắp xếp; còn gọi là “sắp xếp mảng” (陣列排序). Dùng khi: lượng dữ liệu nhỏ.
+Sắp xếp ngoài (External Sort) – 外部排序
+Dữ liệu cần sắp xếp phải nhờ bộ nhớ phụ (ổ cứng) mới thực hiện được. Do tệp quá lớn, không nạp hết một lần vào bộ nhớ chính; còn gọi là “sắp xếp tệp” (檔案排序). Dùng khi: lượng dữ liệu lớn.
+Sắp xếp ổn định (Stable) / không ổn định (Unstable)
+Ổn định: các dữ liệu cùng khóa có vị trí tương đối sau sắp xếp giống trước khi sắp xếp. Ví dụ trước: 3, 5, 19, 1, 3*, 10 → sau: 1, 3, 3*, 5, 10, 19.
+Không ổn định: vị trí tương đối của các dữ liệu cùng khóa sau sắp xếp khác trước. Ví dụ trước: 3, 5, 19, 1, 3*, 10 → sau: 1, 3*, 3, 5, 10, 19.
+Bảng 8-1: So sánh các phương pháp
+TABLE-ROW | Phương pháp | Xấu nhất | Trung bình | Ổn định | Thêm bộ nhớ | Ghi chú
+TABLE-ROW | Nổi bọt (Bubble) | O(n²) | O(n²) | Ổn định | O(1) | n nhỏ
+TABLE-ROW | Chọn (Selection) | O(n²) | O(n²) | Không | O(1) | n nhỏ
+TABLE-ROW | Chèn (Insertion) | O(n²) | O(n²) | Ổn định | O(1) | Phần lớn đã sắp xếp
+TABLE-ROW | Shell | O(nˢ) | O(n log₂n) | Không | O(1) | n nhỏ; 1<s<2, s là số nhóm
+TABLE-ROW | Nhanh (Quick) | O(n²) | O(n log₂n) | Không | O(log n)~O(n) | n lớn
+TABLE-ROW | Heap | O(n log₂n) | O(n log₂n) | Không | O(1) | n lớn
+TABLE-ROW | Trộn (Merge) | O(n log₂n) | O(n log₂n) | Ổn định | O(N) | Thường dùng sắp xếp ngoài
+TABLE-ROW | Cơ số (Radix) | O(n log_r B)* | O(log_r B)~O(n)* | Ổn định | O(n×r) | B: số hộp; r: cơ số
+* Ô của Radix Sort ở bản scan khó đọc, có thể sai chi tiết ký hiệu.
+Sắp xếp nổi bọt  氣泡排序法
+Nguồn: mục 8-2, tr.431–437
+Ý tưởng
+Quét từ phần tử đầu, so sánh hai phần tử kề nhau; nếu phần tử trái lớn hơn phần tử phải thì hoán đổi. Mỗi vòng đẩy phần tử lớn nhất về cuối.
+Ví dụ: 3, 7, 1, 6, 8 (5 phần tử)
+Vòng 1 so sánh 4 lần; vòng 2: 3 lần; vòng 3: 2 lần; vòng 4: 1 lần. Tổng số lần so sánh: 4+3+2+1 = 10. Với n phần tử phải thực hiện n−1 vòng.
+Thuật toán
+Procedure BubSort(int A[], int n)
+begin
+  for (i = n-1; i >= 1; i--)          // n-1 vòng
+     for (j = 0; j <= i-1; j++)       // quét từ phần tử 0
+        if (A[j] > A[j+1]) {          // trái > phải thì đổi
+           Temp = A[j]; A[j] = A[j+1]; A[j+1] = Temp;
+        }
+end
+End Procedure
+Phân tích độ phức tạp thời gian
+Số lần so sánh không phụ thuộc thứ tự dữ liệu nhập: ở cả trường hợp xấu nhất, tốt nhất và trung bình đều là n(n−1)/2.
+Số lần hoán đổi phụ thuộc thứ tự dữ liệu: xấu nhất n(n−1)/2; tốt nhất 0 (đã sắp xếp sẵn).
+Xấu nhất: dữ liệu sắp ngược hoàn toàn so với yêu cầu → O(n²).
+Tốt nhất: dữ liệu đã đúng thứ tự → O(n).
+Kết luận: độ phức tạp thời gian của nổi bọt là O(n²).
+Chú ý: độ phức tạp thời gian xét theo số lần so sánh, không phải số lần hoán đổi.
+Sắp xếp chọn  選擇排序法
+Nguồn: mục 8-3, tr.440–444
+Định nghĩa (定義)
+Ở nổi bọt, mỗi lần gặp số lớn/nhỏ hơn đều phải hoán đổi, dễ tốn thời gian ở việc đổi chỗ. Sắp xếp chọn cải tiến: khi tìm thấy số lớn/nhỏ nhất, chỉ ghi nhớ vị trí (chỉ số), chờ xác định xong mới hoán đổi.
+Nguyên lý (原理)
+Vòng 1 chọn dữ liệu nhỏ nhất và đổi chỗ với dữ liệu thứ nhất; vòng 2 chọn dữ liệu nhỏ thứ hai đổi chỗ với dữ liệu thứ hai (vì số nhỏ nhất đã ở vị trí đầu); cứ thế lặp đến dữ liệu cuối cùng.
+Ví dụ: 9, 7, 3, 1, 5 (tăng dần)
+TABLE-ROW | Vòng | Kết quả
+TABLE-ROW | Ban đầu | 9  7  3  1  5
+TABLE-ROW | Vòng 1 | 1  7  3  9  5   (đổi 1 với 9)
+TABLE-ROW | Vòng 2 | 1  3  7  9  5   (đổi 3 với 7)
+TABLE-ROW | Vòng 3 | 1  3  5  9  7   (đổi 5 với 7)
+TABLE-ROW | Vòng 4 | 1  3  5  7  9   (đổi 7 với 9) → xong
+
+Thuật toán
+Procedure SelSort(int A[], int n)
+Begin
+  for (i = 0; i < n-1; i++) {        // n-1 vòng
+     Min = i;                         // đặt vị trí nhỏ nhất
+     for (j = i+1; j <= n; j++)
+        if (A[j] < A[Min]) Min = j;
+     Temp = A[i]; A[i] = A[Min]; A[Min] = Temp;   // đổi chỗ
+  }
+End
+End Procedure
+Theo Bảng 8-1: độ phức tạp O(n²), không ổn định, bộ nhớ phụ O(1).
+Sắp xếp chèn  插入排序法
+Nguồn: mục 8-4, tr.444–451
+Ví dụ đời thường
+Khi chơi bài, chia bài làm hai xấp (xấp 1 đã sắp xếp, xấp 2 chưa); mỗi lần rút lá đầu xấp 2 chèn vào đúng vị trí trong xấp 1.
+Định nghĩa (定義)
+Mỗi lần lấy một bản ghi phía sau chèn vào các bản ghi đã sắp xếp phía trước; tức chèn bản ghi R vào một nhóm bản ghi đã sắp xếp (R₁, R₂, R₃, …, Rᵢ).
+Nguyên lý (原理)
+Lần lượt so sánh phần tử mảng với các dữ liệu đã sắp xếp, rồi chèn phần tử đó vào vị trí thích hợp.
+Ví dụ: 7, 5, 9, 8, 4, 3 (tăng dần)
+TABLE-ROW | Lượt | Phần đã sắp xếp | Mô tả
+TABLE-ROW | 1 | 7 | Nạp số 7
+TABLE-ROW | 2 | 5 7 | Chèn 5 trước 7
+TABLE-ROW | 3 | 5 7 9 | 9 lớn hơn 7 nên đặt sau 7
+TABLE-ROW | 4 | 5 7 8 9 | 8 lớn hơn 7, nhỏ hơn 9 nên chèn giữa 7 và 9
+TABLE-ROW | 5 | 4 5 7 8 9 | 4 nhỏ hơn 5, chèn trước 5
+TABLE-ROW | 6 | 3 4 5 7 8 9 | 3 nhỏ hơn 4, chèn trước 4
+
+Thuật toán
+Procedure InSort(int A[], int n)
+begin
+  for (i = 1; i < n; i++) {           // n-1 lượt
+     Temp = A[i]; j = i-1;
+     while (Temp < A[j]) {            // dịch phần tử lớn sang phải
+        A[j+1] = A[j]; j--;
+        if (j == -1) break;
+     }
+     A[j+1] = Temp;                   // đặt Temp vào chỗ đúng
+  }
+end
+End Procedure
+Độ phức tạp thời gian
+Số lần so sánh phụ thuộc thứ tự dữ liệu nhập.
+Xấu nhất: n(n−1)/2 lần; tốt nhất: n−1 lần.
+Độ phức tạp thời gian: O(n²) (sách ghi nhầm là “chọn” ở đoạn kết luận).
+Sắp xếp nhanh  快速排序法
+Nguồn: mục 8-5, tr.453
+Định nghĩa (定義)
+Sắp xếp nhanh (Quick Sort) còn gọi là sắp xếp trao đổi phân hoạch (分割交換排序). Ý tưởng: trước hết tìm một giá trị giữa (pivot) trong dữ liệu, đặt dữ liệu nhỏ hơn pivot sang trái, lớn hơn pivot sang phải; rồi xử lý hai phía trái/phải bằng cách tương tự cho đến khi xong.
+Ví dụ: 7, 3, 5, 8, 6, 1 (tăng dần)
+Vòng 1: thường lấy dữ liệu đầu tiên làm giá trị giữa → 7 là pivot. Đặt các số nhỏ hơn 7 sang trái, lớn hơn 7 sang phải.
+Kết quả vòng 1: [3, 5, 6, 1], 7, [8]. Phía trái còn bốn dữ liệu cần tự sắp xếp nhanh tiếp; phía phải chỉ còn một dữ liệu nên không cần sắp xếp.
+(File chỉ có vòng đầu tiên của ví dụ này.)
+Đặc điểm theo Bảng 8-1
+Xấu nhất O(n²); trung bình O(n log₂n).
+Không ổn định; bộ nhớ phụ O(log n) ~ O(n).
+Phù hợp khi n lớn.
+Tìm kiếm – khái niệm chung  搜尋
+Nguồn: mục 9-1, tr.502–503
+Định nghĩa (定義)
+Tìm kiếm là tìm một dữ liệu cụ thể cần thiết trong một nhóm dữ liệu. Khi dữ liệu rất lớn, cách tìm nhanh là trọng tâm của chương.
+Phân loại theo lượng dữ liệu (分類)
+Tìm kiếm trong (內部搜尋): ví dụ tìm nhị phân và tìm nội suy.
+Tìm kiếm ngoài (外部搜尋): ví dụ tìm tuần tự (theo cách sách ghi).
+I. Tìm kiếm trong
+Khi dữ liệu cần tìm ít, có thể nạp toàn bộ một lần vào bộ nhớ chính rồi tìm; vì bộ nhớ chính gắn trong bo mạch chủ nên gọi là tìm kiếm trong. Dùng khi: lượng dữ liệu nhỏ.
+II. Tìm kiếm ngoài
+Khi dữ liệu nhiều, tệp quá lớn nên dữ liệu cần tìm không thể nạp hết một lần vào bộ nhớ chính; phải nhờ bộ nhớ phụ để xử lý theo lô. Bộ nhớ phụ không gắn trong bo mạch chủ nên gọi là tìm kiếm ngoài. Dùng khi: lượng dữ liệu lớn.
+Bốn phương pháp thường gặp trong môn Cấu trúc dữ liệu
+Tìm tuần tự (循序搜尋), tìm nhị phân (二分搜尋), tìm cây nhị phân (二元樹搜尋) và tìm băm (雜湊搜尋). File này có ba phương pháp đầu; phần băm không có trong file.
+Ứng dụng trong robot
+Trong cuộc thi robot, robot dùng cánh tay máy gắp vật có màu chỉ định, khi đó cần lý thuyết tìm kiếm.
+Tìm kiếm tuần tự  循序搜尋法
+Nguồn: mục 9-2, tr.504–506
+Định nghĩa (定義)
+Tìm tuần tự (Sequential Search), còn gọi là tìm tuyến tính (Linear Search): lần lượt lấy các phần tử từ phần tử đầu tiên so sánh với “khóa” (Key), cho đến khi tìm được phần tử cần tìm hoặc đã duyệt hết dữ liệu.
+Ví dụ: 10 dữ liệu thì tối đa tìm 10 lần.
+Ưu điểm
+Chương trình dễ viết.
+Dữ liệu không cần sắp xếp trước.
+Nhược điểm
+Hiệu quả tìm kiếm kém (số lần trung bình = (N+1)/2), vì bất kể thứ tự dữ liệu thế nào, mỗi lần đều phải duyệt từ đầu đến cuối.
+Thuật toán
+Procedure sequential_search(int list[], int n, int key)
+Begin
+  for (i = 0; i < n; i++)         // duyệt từ đầu đến cuối
+     if (list[i] == key)          // so sánh với điều kiện cần tìm
+        return i+1;               // tìm thấy: trả vị trí
+  return(-1);                     // không tìm thấy: trả -1
+End
+End Procedure
+Độ phức tạp thời gian
+Nếu dữ liệu không trùng lặp, tìm thấy thì dừng; trường hợp xấu nhất là không tìm thấy, cần n lần so sánh, độ phức tạp O(n).
+Tìm kiếm nhị phân  二分搜尋法
+Nguồn: mục 9-3, tr.509–516
+Định nghĩa (定義)
+Tìm nhị phân (Binary Search): trước hết sắp xếp dữ liệu, rồi chia làm hai phần; dùng so sánh giữa “khóa” và “giá trị giữa”. Nếu khóa lớn hơn giá trị giữa thì chắc chắn dữ liệu cần tìm nằm ở nửa sau; cứ chia đôi như vậy đến khi tìm thấy.
+Các bước (作法)
+Bước 1: sắp xếp tất cả dữ liệu từ nhỏ đến lớn.
+Bước 2: L (Low) là chỉ số phần tử đầu (nhỏ nhất), H (High) là chỉ số phần tử cuối (lớn nhất).
+Bước 3: M (Middle) là chỉ số phần tử giữa: M = ⌊(L + H) / 2⌋.
+Bước 4: so sánh khóa với giá trị giữa. Khóa > giá trị giữa thì L = M + 1; khóa < giá trị giữa thì H = M − 1; khóa = giá trị giữa thì đã tìm thấy.
+Bước 5: tính lại M, lặp lại các bước trên đến khi tìm thấy hoặc đã tìm hết.
+Ví dụ: tìm 88 trong 8, 1, 99, 76, 88, 45, 15, 33, 24
+Sắp xếp: 1, 8, 15, 24, 33, 45, 76, 88, 99 (A[0]…A[8]); L = 0, H = 8.
+TABLE-ROW | Lần | L | H | M | Giá trị giữa | So sánh với 88
+TABLE-ROW | 1 | 0 | 8 | 4 | 33 | 88 > 33 → L = 5
+TABLE-ROW | 2 | 5 | 8 | 6 | 76 | 88 > 76 → L = 7
+TABLE-ROW | 3 | 7 | 8 | 7 | 88 | 88 = 88 → tìm thấy
+
+Thuật toán (đệ quy)
+Procedure binsearch(A[], key, low, high)
+Begin
+  if (low <= high) {
+     mid = floor((low + high) / 2);
+     switch compare(key, A[mid]) {
+        case "=": return mid;                          // tìm thấy
+        case "<": return binsearch(A, key, low, mid-1); // tìm nửa trái
+        case ">": return binsearch(A, key, mid+1, high);// tìm nửa phải
+     }
+  }
+  return -1;                                           // thất bại
+End
+End Procedure
+Độ phức tạp thời gian
+Mỗi lần phạm vi tìm giảm một nửa, tối đa so sánh ⌊log₂N⌋ + 1 lần.
+Trung bình O(log₂n); tốt nhất O(1); xấu nhất O(log₂n).
+1024 dữ liệu chỉ cần so sánh 11 lần: 1024 = 2¹⁰ → ⌊log₂N⌋ + 1 = 10 + 1 = 11.
+So sánh tìm tuần tự và tìm nhị phân
+TABLE-ROW |  | Tuần tự | Nhị phân
+TABLE-ROW | Cách tìm | Tìm theo thứ tự | Bắt đầu từ vị trí giữa
+TABLE-ROW | Sắp xếp trước | Không cần | Cần
+TABLE-ROW | Số lần tìm ít nhất | 1 lần | 1 lần
+TABLE-ROW | Số lần tìm nhiều nhất | n lần | ⌊log₂N⌋ + 1 lần
+TABLE-ROW | Số lần tìm trung bình | (n+1)/2 lần | (⌊log₂N⌋ + 2)/2 lần
+TABLE-ROW | Tốc độ | 1000 dữ liệu: trung bình (1000+1)/2 ≈ 500 lần | 1000 dữ liệu: tối đa ⌊log₂1000⌋+1 = 10 lần
+TABLE-ROW | Phù hợp khi | Dữ liệu ít | Dữ liệu nhiều
+Tìm kiếm cây nhị phân  二元樹搜尋法
+Nguồn: mục 9-4, tr.519–521
+Định nghĩa (定義)
+Tìm kiếm cây nhị phân (Binary Tree Search): trước hết xây dựng dãy dữ liệu thành một cây tìm kiếm nhị phân, trong đó mỗi nút không được nhỏ hơn nút con trái và không được lớn hơn nút con phải, tức: cây con trái ≤ gốc ≤ cây con phải.
+Ưu điểm
+Khi chèn và xóa chỉ cần đổi ít con trỏ.
+Hiệu quả tìm kiếm khá cao (nằm giữa tìm tuần tự và tìm nhị phân).
+Nhược điểm
+Có hai trường con trỏ trái/phải, cần nhiều bộ nhớ hơn.
+Dữ liệu phải được sắp xếp trước (theo cách sách ghi).
+Độ phức tạp thời gian
+Xấu nhất O(n); trung bình O(log₂n); tốt nhất O(1).
+Các bước tìm kiếm (作法)
+Bước 1: so sánh “khóa tìm” với “khóa gốc”; nếu bằng nhau thì tìm thành công, kết thúc.
+Bước 2: nếu khóa tìm lớn hơn khóa gốc thì bỏ cây con trái, chỉ tìm ở cây con phải; ngược lại nếu nhỏ hơn thì bỏ cây con phải, chỉ tìm ở cây con trái.
+Bước 3: nếu chưa tìm thấy thì lặp lại hai bước trên cho đến khi so sánh hết cây trái và phải; nếu vẫn chưa thấy thì tìm thất bại, kết thúc.
+Cách xây dựng cây tìm kiếm nhị phân: xem mục 6-5 của sách (không có trong file).
+Ví dụ: mảng A = 5, 7, 9, 2, 1, 4, tìm giá trị 4
+Xây cây: phần tử đầu 5 làm gốc; các phần tử sau so với gốc, lớn hơn đặt bên phải, nhỏ hơn đặt bên trái. Cây: gốc 5; con trái 2 (có con 1 và 4); con phải 7 (có con phải 9).
+So 4 với gốc 5: 4 < 5 → sang cây con trái.
+So 4 với 2: 4 > 2 → sang cây con phải của 2.
+So 4 với 4: bằng nhau → tìm thấy. Tổng cộng so sánh 3 lần.
