@@ -1,4 +1,4 @@
-﻿# AGENTS.md — Data Structures Learning Hub (繁體中文 + Tiếng Việt)
+# AGENTS.md — Data Structures Learning Hub (繁體中文 + Tiếng Việt)
 
 This file tells AI coding agents how this project works. Read it fully before changing anything.
 This file itself is written in English because it is an instruction file for agents. The website and the README follow the language rules in section 1.
