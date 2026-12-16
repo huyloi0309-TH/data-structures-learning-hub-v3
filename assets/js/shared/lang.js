@@ -3,7 +3,7 @@ import { ui } from '../../data/i18n.js';
 import { el, bi } from './dom.js';
 
 const STORAGE_KEY = 'dshub-lang';
-const MODES = ['both', 'zh', 'vi'];
+const MODES = ['both', 'zh', 'vi', 'en'];
 
 /** Read the saved mode; fall back to "both" if missing or storage is blocked. */
 export function getLang() {
@@ -25,7 +25,7 @@ export function setLang(mode) {
 export function applyLang(mode = getLang()) {
   const root = document.documentElement;
   root.dataset.lang = mode;
-  root.lang = mode === 'zh' ? 'zh-Hant' : 'vi';
+  root.lang = mode === 'zh' ? 'zh-Hant' : mode === 'en' ? 'en' : 'vi';
   document.querySelectorAll('.lang-switch button').forEach(btn => {
     btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
   });
@@ -44,11 +44,12 @@ export function applyI18n(root = document) {
   });
 }
 
-/** Build the three-button language switcher. */
+/** Build the four-button language switcher. */
 export function createSwitcher() {
-  const group = el('div', { class: 'lang-switch', role: 'group', 'aria-label': '語言 / Ngôn ngữ' });
+  const labels = { both: '中+越', zh: '中文', vi: 'Việt', en: 'EN' };
+  const group = el('div', { class: 'lang-switch', role: 'group', 'aria-label': '語言 / Ngôn ngữ / Language' });
   group.append(...MODES.map(mode =>
-    el('button', { type: 'button', 'data-mode': mode, 'aria-pressed': 'false' }, t(`lang.${mode}`).zh)));
+    el('button', { type: 'button', 'data-mode': mode, 'aria-pressed': 'false' }, labels[mode])));
   group.addEventListener('click', event => {
     const btn = event.target.closest('button[data-mode]');
     if (btn) setLang(btn.dataset.mode);

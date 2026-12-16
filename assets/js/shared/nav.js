@@ -25,7 +25,13 @@ export function projectUrl(path) {
 function isCurrent(path) {
   const target = new URL(path, ROOT).pathname;
   const current = location.pathname;
-  return current === target || (path === 'index.html' && current.endsWith('/'));
+  if (current === target || (path === 'index.html' && current.endsWith('/'))) return true;
+  if (path === 'modules/index.html' && current.includes('/lessons/')) return true;
+  if (path.endsWith('/index.html')) {
+    const dir = target.slice(0, -'index.html'.length);
+    if (current.startsWith(dir)) return true;
+  }
+  return false;
 }
 
 function renderHeader() {
@@ -114,8 +120,18 @@ function initReveal() {
   queueMicrotask(refreshReveal);
 }
 
+function ensureFavicon() {
+  if (document.querySelector('link[rel="icon"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.type = 'image/svg+xml';
+  link.href = projectUrl('assets/img/favicon.svg');
+  document.head.append(link);
+}
+
 /** Call once per page after its DOM exists. */
 export function initPage() {
+  ensureFavicon();
   renderHeader();
   renderFooter();
   applyI18n();

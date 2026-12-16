@@ -9,6 +9,13 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+::selection {
+  background: var(--color-selection-bg);
+  color: var(--color-text);
 }
 
 body {
@@ -18,7 +25,6 @@ body {
   line-height: 1.65;
   color: var(--color-text);
   background: var(--color-bg);
-  transition: background-color var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -111,42 +117,75 @@ p {
   color: var(--color-text);
 }
 
+h1 .bi > .zh,
+h2 .bi > .zh,
+h3 .bi > .zh {
+  font-weight: 700;
+}
+
 .bi:not(.bi-inline) > .vi {
-  font-size: 0.94em;
+  font-size: 0.9em;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--color-muted);
   margin-top: 0.2rem;
+}
+
+.bi:not(.bi-inline) > .en {
+  font-size: 0.94em;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text);
+  margin-top: 0.15rem;
 }
 
 .bi-inline {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35em;
+  gap: 0.2em 0.55em;
 }
 
 .bi-inline > .zh,
-.bi-inline > .vi {
+.bi-inline > .vi,
+.bi-inline > .en {
   display: inline;
 }
 
-.bi-inline > .vi::before {
-  content: "· ";
-  opacity: 0.55;
+.bi-inline > .vi {
+  font-weight: 400;
+  opacity: 0.88;
+}
+
+html[data-lang="both"] .bi > .en {
+  display: none !important;
 }
 
 html[data-lang="zh"] .bi > .vi,
-html[data-lang="zh"] [lang="vi"]:not(html) {
+html[data-lang="zh"] .bi > .en,
+html[data-lang="zh"] [lang="vi"]:not(html),
+html[data-lang="zh"] [lang="en"]:not(html) {
   display: none !important;
 }
 
 html[data-lang="vi"] .bi > .zh,
-html[data-lang="vi"] [lang="zh-Hant"]:not(html) {
+html[data-lang="vi"] .bi > .en,
+html[data-lang="vi"] [lang="zh-Hant"]:not(html),
+html[data-lang="vi"] [lang="en"]:not(html) {
   display: none !important;
 }
 
-html[data-lang="vi"] .bi-inline > .vi::before {
-  content: "";
+html[data-lang="en"] .bi > .en {
+  display: block;
+}
+
+html[data-lang="en"] .bi-inline > .en {
+  display: inline;
+}
+
+html[data-lang="en"] .bi:has(> .en) > .zh,
+html[data-lang="en"] .bi:has(> .en) > .vi {
+  display: none !important;
 }
 
 /* Inline code & syntax highlighting tokens */

@@ -59,5 +59,11 @@ export function bi(text, inline = false) {
     appendFormatted(viEl, text.vi);
   }
   wrapper.append(zhEl, viEl);
+  if (text.en) {
+    const enEl = el('span', { class: 'en', lang: 'en' });
+    if (inline) enEl.textContent = text.en;
+    else appendFormatted(enEl, text.en);
+    wrapper.append(enEl);
+  }
   return wrapper;
 }

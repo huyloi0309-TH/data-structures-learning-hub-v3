@@ -20,6 +20,8 @@
 
   --color-accent: #9a6b1f;
   --color-accent-soft: #fef6e7;
+  --color-hero-glow: rgba(15, 118, 110, 0.08);
+  --color-selection-bg: rgba(15, 118, 110, 0.18);
 
   /* Semantic States */
   --color-active: #15803d;
@@ -119,6 +121,8 @@
 
   --color-accent: #e5b869;
   --color-accent-soft: rgba(229, 184, 105, 0.14);
+  --color-hero-glow: rgba(45, 212, 191, 0.12);
+  --color-selection-bg: rgba(45, 212, 191, 0.24);
 
   --color-active: #4ade80;
   --color-active-soft: rgba(74, 222, 128, 0.14);

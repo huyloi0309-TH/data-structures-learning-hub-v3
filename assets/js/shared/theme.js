@@ -7,9 +7,20 @@ export function getTheme() {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
+function syncThemeMeta(mode) {
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.append(meta);
+  }
+  meta.content = mode === 'dark' ? '#0b1020' : '#faf8f4';
+}
+
 export function setTheme(mode) {
   const next = mode === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
+  syncThemeMeta(next);
   try { localStorage.setItem(STORAGE_KEY, next); } catch { /* ignore */ }
   document.querySelectorAll('.theme-toggle').forEach(btn => {
     btn.setAttribute('aria-pressed', String(next === 'dark'));
@@ -20,6 +31,7 @@ export function setTheme(mode) {
 
 export function createThemeToggle(iconBaseUrl) {
   const isDark = getTheme() === 'dark';
+  syncThemeMeta(isDark ? 'dark' : 'light');
   const btn = el('button', {
     type: 'button',
     class: 'theme-toggle',
