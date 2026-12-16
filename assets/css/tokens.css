@@ -1,0 +1,156 @@
+/* Design System Tokens: single source of truth for colors, typography, spacing, radii, shadows, and motion. */
+:root,
+[data-theme="light"] {
+  /* Surfaces & Ink */
+  --color-bg: #faf8f4;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3efe6;
+  --color-header-bg: rgba(250, 248, 244, 0.86);
+  --color-text: #14171f;
+  --color-muted: #525866;
+  --color-border: #e5e0d5;
+
+  /* Primary Academic Teal & Champagne Gold Accent */
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-primary-soft: #e6f4f1;
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: #e6f4f1;
+  --color-on-primary-soft: rgba(255, 255, 255, 0.16);
+
+  --color-accent: #9a6b1f;
+  --color-accent-soft: #fef6e7;
+
+  /* Semantic States */
+  --color-active: #15803d;
+  --color-active-soft: #eaf7ef;
+  --color-highlight: #d97706;
+  --color-highlight-dark: #92400e;
+  --color-highlight-soft: #fef3c7;
+  --color-error: #b91c1c;
+  --color-error-soft: #fdecec;
+  --color-done: #0f766e;
+  --color-focus: #b45309;
+
+  /* Subtle Module Tones (tonal variants of primary/slate/gold, no rainbow) */
+  --mod-recursion: #0f766e;
+  --mod-queue: #115e59;
+  --mod-list: #1e40af;
+  --mod-tree: #9a6b1f;
+  --mod-sorting: #334155;
+  --mod-searching: #0e7490;
+  --net-accent: #0f766e;
+  --net-accent-dark: #115e59;
+  --net-accent-soft: #e6f4f1;
+
+  /* Code Syntax Palette (Light) */
+  --code-bg: #f6f4ee;
+  --code-gutter: #ece8de;
+  --code-text: #1e293b;
+  --code-kw: #0f766e;
+  --code-type: #1d4ed8;
+  --code-str: #9a3412;
+  --code-num: #9a6b1f;
+  --code-cmt: #64748b;
+  --code-prep: #7c2d12;
+
+  /* Typography */
+  --font-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-xs: 0.78rem;
+  --text-sm: 0.88rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  /* Layout & Spacing (4/8px scale) */
+  --container-max: 1120px;
+  --prose-max: 70ch;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --touch-size: 44px;
+
+  /* Radii & Subtle Multi-layer Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --radius: var(--radius-md);
+  --font-code: var(--font-mono);
+  --font-size-small: var(--text-sm);
+  --shadow-sm: 0 1px 2px rgba(20, 23, 31, 0.04), 0 1px 4px rgba(20, 23, 31, 0.04);
+  --shadow-md: 0 4px 12px rgba(20, 23, 31, 0.06), 0 1px 3px rgba(20, 23, 31, 0.04);
+  --shadow-lg: 0 12px 28px rgba(20, 23, 31, 0.08), 0 2px 6px rgba(20, 23, 31, 0.04);
+
+  /* Print palette */
+  --print-bg: #ffffff;
+  --print-surface-alt: #f5f5f5;
+  --print-text: #000000;
+  --print-muted: #333333;
+  --print-border: #cccccc;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0b1020;
+  --color-surface: #121a2e;
+  --color-surface-alt: #18223a;
+  --color-header-bg: rgba(11, 16, 32, 0.84);
+  --color-text: #f4f1ea;
+  --color-muted: #a3adc2;
+  --color-border: #25304d;
+
+  --color-primary: #2dd4bf;
+  --color-primary-dark: #14b8a6;
+  --color-primary-soft: rgba(45, 212, 191, 0.14);
+  --color-on-primary: #062825;
+  --color-on-primary-muted: #ccfbf1;
+  --color-on-primary-soft: rgba(45, 212, 191, 0.18);
+
+  --color-accent: #e5b869;
+  --color-accent-soft: rgba(229, 184, 105, 0.14);
+
+  --color-active: #4ade80;
+  --color-active-soft: rgba(74, 222, 128, 0.14);
+  --color-highlight: #fbbf24;
+  --color-highlight-dark: #fcd34d;
+  --color-highlight-soft: rgba(251, 191, 36, 0.14);
+  --color-error: #f87171;
+  --color-error-soft: rgba(248, 113, 113, 0.15);
+  --color-done: #2dd4bf;
+  --color-focus: #fbbf24;
+
+  --mod-recursion: #2dd4bf;
+  --mod-queue: #38bdf8;
+  --mod-list: #60a5fa;
+  --mod-tree: #e5b869;
+  --mod-sorting: #94a3b8;
+  --mod-searching: #22d3ee;
+  --net-accent: #2dd4bf;
+  --net-accent-dark: #5eead4;
+  --net-accent-soft: rgba(45, 212, 191, 0.14);
+
+  --code-bg: #0e1629;
+  --code-gutter: #141f38;
+  --code-text: #e2e8f0;
+  --code-kw: #5eead4;
+  --code-type: #93c5fd;
+  --code-str: #fdba74;
+  --code-num: #fcd34d;
+  --code-cmt: #7c8ba1;
+  --code-prep: #fca5a5;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.45);
+}

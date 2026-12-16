@@ -25,7 +25,7 @@ for (const file of files) {
   if (isHtml && /\sstyle\s*=/.test(text)) errors.push(`${file}: inline style attribute`);
   if (isHtml && /\son[a-z]+\s*=/.test(text)) errors.push(`${file}: inline event handler`);
   if (/https?:\/\/[A-Za-z0-9]/.test(text.replace(/http:\/\/www\.w3\.org\/\d+\/\w+|http:\/\/www\.flag\.com\.tw/g, ''))) errors.push(`${file}: external URL`);
-  if (isCss && /#[0-9a-fA-F]{3,8}\b/.test(text) && !file.endsWith('base.css')) errors.push(`${file}: hard-coded color (use a CSS variable)`);
+  if (isCss && /#[0-9a-fA-F]{3,8}\b/.test(text) && !file.endsWith('base.css') && !file.endsWith('tokens.css')) errors.push(`${file}: hard-coded color (use a CSS variable)`);
 
   if (isHtml) {
     for (const m of text.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
