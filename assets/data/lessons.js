@@ -298,7 +298,7 @@ export const lessons = [
       428,
       430
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "bubble-sort",
@@ -312,7 +312,7 @@ export const lessons = [
       431,
       437
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "selection-sort",
@@ -326,7 +326,7 @@ export const lessons = [
       440,
       444
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "insertion-sort",
@@ -340,7 +340,7 @@ export const lessons = [
       444,
       451
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "quick-sort",
@@ -354,7 +354,7 @@ export const lessons = [
       453,
       453
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "searching-overview",
@@ -368,7 +368,7 @@ export const lessons = [
       502,
       503
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "sequential-search",
@@ -382,7 +382,7 @@ export const lessons = [
       504,
       506
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "binary-search",
@@ -396,7 +396,7 @@ export const lessons = [
       509,
       516
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "binary-tree-search",
@@ -410,7 +410,7 @@ export const lessons = [
       519,
       521
     ],
-    "status": "planned"
+    "status": "done"
   }
 ];
 

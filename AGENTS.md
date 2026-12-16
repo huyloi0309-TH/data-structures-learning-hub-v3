@@ -133,8 +133,8 @@ Update this table whenever a lesson is finished. The website reads `assets/data/
 | Queue (2 lessons) | Done |
 | List (4 lessons) | Done |
 | Tree (3 lessons) | Done |
-| Sorting (5 lessons) | Planned |
-| Searching (4 lessons) | Planned |
+| Sorting (5 lessons) | Done |
+| Searching (4 lessons) | Done |
 | Full mock exam, glossary, playground (M4) | Planned |
 
 Statuses: `Not started` → `Planned` → `In progress` → `Done`. A lesson is `Done` only after the checklist in section 11 passes.

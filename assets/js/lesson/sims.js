@@ -2,6 +2,7 @@
 import { mountCallStackSim, mountFibTreeSim, mountGcdSim, mountHanoiSim } from '../visuals/recursion-view.js';
 import { mountQueueSim, mountArrayShiftSim, mountMemoryFitSim, mountLinkedListSim } from '../visuals/queue-list-view.js';
 import { mountTreeAnatomySim, mountTreeWasteSim, mountBinaryTreeSim, mountBstSearchSim } from '../visuals/tree-view.js';
+import { mountSortSim, mountStabilitySim, mountSearchSim } from '../visuals/array-view.js';
 
 export const SIM_REGISTRY = {
   'call-stack': mountCallStackSim,
@@ -15,7 +16,10 @@ export const SIM_REGISTRY = {
   'tree-anatomy': mountTreeAnatomySim,
   'tree-waste': mountTreeWasteSim,
   'binary-tree': mountBinaryTreeSim,
-  'bst-search': mountBstSearchSim
+  'bst-search': mountBstSearchSim,
+  'sort': mountSortSim,
+  'stability': mountStabilitySim,
+  'search': mountSearchSim
 };
 
 /** Mount the registered simulation for a topic into `host`. */

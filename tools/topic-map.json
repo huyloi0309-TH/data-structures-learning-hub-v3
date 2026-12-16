@@ -141,47 +141,47 @@
     {
       "slug": "sorting-overview",
       "module": "sorting",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "bubble-sort",
       "module": "sorting",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "selection-sort",
       "module": "sorting",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "insertion-sort",
       "module": "sorting",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "quick-sort",
       "module": "sorting",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "searching-overview",
       "module": "searching",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "sequential-search",
       "module": "searching",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "binary-search",
       "module": "searching",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "binary-tree-search",
       "module": "searching",
-      "status": "planned"
+      "status": "done"
     }
   ],
   "questions": {

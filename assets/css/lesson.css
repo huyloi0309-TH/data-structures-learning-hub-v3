@@ -162,13 +162,12 @@
 .bar-col { flex: 1 1 2rem; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .bar-val { font-family: var(--font-code); font-weight: 700; font-size: var(--font-size-small); }
 .bar-rect {
-  width: 100%; border-radius: 6px 6px 0 0; background: var(--color-primary);
-  min-height: 14px; transition: height 0.2s, background 0.2s;
+  fill: var(--color-primary); transition: fill 0.2s;
 }
-.bar-rect.is-compare { background: var(--color-highlight); }
-.bar-rect.is-active { background: var(--color-active); }
-.bar-rect.is-done { background: var(--color-done); }
-.bar-rect.is-muted { background: var(--color-border); }
+.bar-rect.is-compare { fill: var(--color-highlight); }
+.bar-rect.is-active { fill: var(--color-active); }
+.bar-rect.is-done { fill: var(--color-done); }
+.bar-rect.is-muted { fill: var(--color-border); }
 
 /* Footer prev/next lesson bar */
 .lesson-footer-nav {
