@@ -79,7 +79,7 @@ function renderHeader() {
 function renderFooter() {
   const footer = document.getElementById('site-footer');
   if (!footer) return;
-  footer.replaceChildren(el('div', { class: 'footer-inner' }, bi(t('site.footer'))));
+  footer.replaceChildren(el('div', { class: 'footer-inner' }, bi(t('footer.text'))));
 }
 
 function initReveal() {
