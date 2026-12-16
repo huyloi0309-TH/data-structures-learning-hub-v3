@@ -8,7 +8,7 @@
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
   padding: var(--space-2) var(--space-3); text-align: center; box-shadow: var(--shadow-sm);
 }
-.quiz-stat strong { display: block; font-size: 1.5rem; color: var(--color-primary); line-height: 1.2; }
+.quiz-stat strong { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--color-primary); line-height: 1.2; }
 
 .quiz-form { display: grid; gap: var(--space-3); }
 .quiz-field { display: grid; gap: var(--space-1); }
@@ -54,10 +54,10 @@
 .quiz-options { display: grid; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
 .quiz-option {
   width: 100%; text-align: left; display: flex; align-items: flex-start; gap: var(--space-3);
-  min-height: var(--touch-size); padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-border); border-radius: var(--radius-sm);
+  min-height: var(--touch-size); padding: 0.85rem var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
   background: var(--color-surface); color: var(--color-text); font: inherit; cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), transform var(--dur-fast);
 }
 .quiz-option:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-surface-alt); }
 .quiz-option:disabled { cursor: default; }
@@ -78,8 +78,12 @@
   padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border);
   background: var(--color-surface); box-shadow: var(--shadow-sm);
 }
+.quiz-result-hero .quiz-stats-bar {
+  flex: 1 1 320px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
 .quiz-ring-wrap { position: relative; display: grid; place-items: center; flex: none; }
-.quiz-ring-label { position: absolute; font-size: var(--text-xl); font-weight: 700; color: var(--color-primary); }
+.quiz-ring-label { position: absolute; font-size: var(--text-xl); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-primary); }
 
 .quiz-feedback {
   border-radius: var(--radius-sm); padding: var(--space-3); margin-bottom: var(--space-3);

@@ -1,16 +1,38 @@
 /* Code Lab styles: code editor lines, blank slots, side-by-side diff, and paper mode. */
-.cl-shell { display: grid; gap: var(--space-4); }
+.cl-shell { display: grid; gap: var(--space-3); }
 
-.cl-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cl-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-3); padding: var(--space-3) var(--space-4);
+}
+.cl-header-main { display: grid; gap: 0.35rem; }
+.cl-header .page-title { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
+
+.cl-tabs {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+  border-radius: var(--radius-pill); border: 1px solid var(--color-border);
+  background: var(--color-surface-alt); justify-self: start;
+}
 .cl-tab {
-  min-height: var(--touch-size); padding: 0 var(--space-3); border-radius: 999px;
-  border: 2px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
-  font: inherit; font-weight: 600; cursor: pointer;
+  min-height: 40px; padding: 0.35rem var(--space-3); border-radius: var(--radius-pill);
+  border: 0; background: transparent; color: var(--color-muted);
+  font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
 }
 .cl-tab[aria-selected="true"] {
-  border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary);
+  background: var(--color-surface); color: var(--color-primary); box-shadow: var(--shadow-sm);
 }
-.cl-tab[aria-selected="true"] .vi { color: var(--color-on-primary-muted); }
+
+.cl-code-frame {
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden;
+}
+.cl-code-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: 0.45rem var(--space-3); background: var(--code-gutter);
+  border-bottom: 1px solid var(--color-border);
+}
+.cl-code-filename { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); }
+.cl-code-frame .cl-code-wrap { border: 0; border-radius: 0; }
 
 /* Code frame: horizontal scroll stays inside this box so 375px viewports never overflow. */
 .cl-code-wrap {

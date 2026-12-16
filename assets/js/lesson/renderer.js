@@ -2,7 +2,7 @@
 // and assets/data/quizzes/<slug>-quiz.js in the exact order required by AGENTS.md.
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
-import { el, bi } from '../shared/dom.js';
+import { el, bi, icon } from '../shared/dom.js';
 import { highlightC } from '../shared/c-highlight.js';
 import { modules, lessons, neighbors } from '../../data/lessons.js';
 import { codeTopicsBySlug } from '../../data/code/index.js';
@@ -83,12 +83,23 @@ export async function renderLesson(slug) {
   const mod = modules.find(m => m.id === topic.module);
   document.title = `${topic.title.zh} · ${topic.title.vi}`;
 
+  // Reading progress bar
+  const readFill = el('div', { class: 'lesson-read-fill' });
+  const readTrack = el('div', { class: 'lesson-read-track', 'aria-hidden': 'true' }, readFill);
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    readFill.style.width = `${pct.toFixed(1)}%`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
   // Header
   const header = el('header', { class: 'lesson-header', 'data-module': topic.module },
     el('div', { class: 'lesson-meta' },
-      mod ? el('span', { class: 'badge' }, `${mod.icon} `, bi(mod.title, true)) : null,
+      mod ? el('span', { class: 'badge' }, icon(mod.id, 'icon'), bi(mod.title, true)) : null,
       topic.pages?.length ? el('span', { class: 'badge' }, bi(t('pages.label'), true), ` tr.${topic.pages.join('–')}`) : null,
-      topic.incomplete ? el('span', { class: 'badge badge-warn' }, '⚠ ', bi(t('lesson.incomplete'), true)) : null
+      topic.incomplete ? el('span', { class: 'badge badge-warn badge-multiline' }, icon('alert', 'icon'), bi(t('lesson.incomplete'), true)) : null
     ),
     el('h1', { class: 'page-title' }, bi(topic.title)),
     el('p', {}, bi(topic.summary)),
@@ -104,8 +115,10 @@ export async function renderLesson(slug) {
   // 1. Definition & Traits
   const secDef = el('section', { class: 'lesson-section', id: 'sec-definition' },
     el('h2', {}, bi(t('lesson.sec.definition'), true)),
-    ...topic.definition.map(p => el('p', {}, bi(p))),
-    el('ul', { class: 'trait-list' }, ...topic.traits.map(tr => el('li', {}, bi(tr))))
+    el('div', { class: 'lesson-def-callout' },
+      ...topic.definition.map(p => el('p', {}, bi(p))),
+      el('ul', { class: 'trait-list' }, ...topic.traits.map(tr => el('li', {}, bi(tr))))
+    )
   );
 
   // 2 & 3 & 4. Visual Explanation + Step-by-step Animation + Interactive Operations
@@ -153,7 +166,24 @@ export async function renderLesson(slug) {
     quizHost
   );
 
-  root.replaceChildren(header, secDef, secVisual, secCode, secCmp, secApps, secQuiz, renderFooterNav(slug));
+  const toc = el('nav', { class: 'lesson-toc', 'aria-label': '章節目錄 / Mục lục bài học' },
+    el('h2', { class: 'lesson-toc-title' }, bi({ zh: '本課目錄', vi: 'Mục lục', en: 'On this page' }, true)),
+    el('ol', { class: 'lesson-toc-list' },
+      el('li', {}, el('a', { href: '#sec-definition' }, bi(t('lesson.sec.definition'), true))),
+      el('li', {}, el('a', { href: '#sec-visual' }, bi(t('lesson.sec.visual'), true))),
+      el('li', {}, el('a', { href: '#sec-code' }, bi(t('lesson.sec.code'), true))),
+      el('li', {}, el('a', { href: '#sec-comparison' }, bi(t('lesson.sec.comparison'), true))),
+      el('li', {}, el('a', { href: '#sec-apps' }, bi(t('lesson.sec.apps'), true))),
+      el('li', {}, el('a', { href: '#sec-quiz' }, bi(t('lesson.sec.quiz'), true)))
+    )
+  );
+
+  const mainCol = el('div', { class: 'lesson-main-col' },
+    secDef, secVisual, secCode, secCmp, secApps, secQuiz, renderFooterNav(slug)
+  );
+
+  root.replaceChildren(readTrack, header, el('div', { class: 'lesson-layout' }, mainCol, toc));
+  updateProgress();
   mountSimulation(simHost, topic.sim);
   mountQuiz(quizHost, {
     questions: quiz,

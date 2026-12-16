@@ -80,10 +80,16 @@ function renderLearnMode() {
     );
   }
 
+  const codeFrame = el('div', { class: 'cl-code-frame' },
+    el('div', { class: 'cl-code-head' },
+      el('span', { class: 'cl-code-filename' }, `${topic.topicId}.c`),
+      copyBtn),
+    codeBox
+  );
+
   return el('div', { class: 'stack' },
     el('p', { class: 'lesson-pages' }, bi(t('codelab.clickLineHint'), true)),
-    el('div', { class: 'quiz-actions' }, copyBtn),
-    codeBox,
+    codeFrame,
     notePanel,
     traceBox
   );
@@ -316,9 +322,10 @@ function render() {
     ? el('span', { class: 'badge badge-supp' }, bi(t('codelab.aiBadge'), true))
     : el('span', { class: 'badge badge-ai' }, bi(t('codelab.bookBadge'), true));
 
-  const header = el('header', { class: 'card stack' },
-    el('div', { class: 'quiz-badges' }, srcBadge),
-    el('h1', { class: 'page-title' }, bi(topic.title)),
+  const header = el('header', { class: 'card cl-header' },
+    el('div', { class: 'cl-header-main' },
+      el('div', { class: 'quiz-badges' }, srcBadge),
+      el('h1', { class: 'page-title' }, bi(topic.title))),
     el('div', { class: 'quiz-actions' },
       el('a', { class: 'btn btn-secondary', href: projectUrl('code-lab/index.html') }, bi(t('codelab.backList'), true)),
       el('a', { class: 'btn btn-secondary', href: projectUrl(`lessons/${topic.topicId}.html`) }, bi(t('quiz.viewTheory'), true))

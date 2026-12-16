@@ -21,7 +21,8 @@ function roadmapItem(module, index) {
 
   const meta = {
     zh: `${items.length} 堂課（已看 ${visited}）· 試題 ${qDone}/${modQs.length}（對 ${qCorrect}）`,
-    vi: `${items.length} bài (đã xem ${visited}) · Quiz ${qDone}/${modQs.length} (đúng ${qCorrect})`
+    vi: `${items.length} bài (đã xem ${visited}) · Quiz ${qDone}/${modQs.length} (đúng ${qCorrect})`,
+    en: `${items.length} lessons (${visited} viewed) · Quiz ${qDone}/${modQs.length} (${qCorrect} correct)`
   };
   const link = el('a', { class: 'module-link', href: projectUrl(`modules/index.html#m-${module.id}`) },
     el('div', { class: 'module-head' },
@@ -41,32 +42,57 @@ function renderContinueCard() {
   if (lastLesson) {
     slot.replaceChildren(el('article', { class: 'card continue-card reveal' },
       el('div', {},
-        el('span', { class: 'badge badge-ai' }, bi({ zh: '繼續學習', vi: 'Tiếp tục học' }, true)),
+        el('span', { class: 'badge badge-ai' }, bi({ zh: '繼續學習', vi: 'Tiếp tục học', en: 'Continue Learning' }, true)),
         el('h2', {}, bi(lastLesson.title, true)),
         el('p', { class: 'lesson-pages' }, bi({
           zh: `已瀏覽 ${visitedArr.length}/${lessons.length} 堂課 · 點擊回到最近一課`,
-          vi: `Đã xem ${visitedArr.length}/${lessons.length} bài · Nhấn để quay lại bài gần nhất`
+          vi: `Đã xem ${visitedArr.length}/${lessons.length} bài · Nhấn để quay lại bài gần nhất`,
+          en: `Viewed ${visitedArr.length}/${lessons.length} lessons · Click to resume`
         }, true))),
       el('a', { class: 'btn', href: projectUrl(`lessons/${lastLesson.slug}.html`) },
-        bi({ zh: '繼續閱讀 →', vi: 'Học tiếp →' }, true))));
+        bi({ zh: '繼續閱讀 →', vi: 'Học tiếp →', en: 'Resume →' }, true))));
   } else {
     const first = lessons[0];
     if (!first) return;
     slot.replaceChildren(el('article', { class: 'card continue-card reveal' },
       el('div', {},
-        el('span', { class: 'badge badge-ai' }, bi({ zh: '推薦起點', vi: 'Bắt đầu ngay' }, true)),
+        el('span', { class: 'badge badge-ai' }, bi({ zh: '推薦起點', vi: 'Bắt đầu ngay', en: 'Recommended Start' }, true)),
         el('h2', {}, bi(first.title, true)),
         el('p', { class: 'lesson-pages' }, bi({
           zh: '從第一課開始，搭配互動動畫與隨堂測驗逐步掌握。',
-          vi: 'Bắt đầu từ bài đầu tiên với minh họa tương tác và câu hỏi trắc nghiệm.'
+          vi: 'Bắt đầu từ bài đầu tiên với minh họa tương tác và câu hỏi trắc nghiệm.',
+          en: 'Start from lesson 1 with interactive step animations and quick quizzes.'
         }, true))),
       el('a', { class: 'btn', href: projectUrl(`lessons/${first.slug}.html`) },
-        bi({ zh: '開始第一課 →', vi: 'Học bài đầu tiên →' }, true))));
+        bi({ zh: '開始第一課 →', vi: 'Học bài đầu tiên →', en: 'Start Lesson 1 →' }, true))));
   }
 }
 
 function stat(number, key) {
-  return el('li', {}, el('span', { class: 'stat-number' }, number), bi(t(key), true));
+  const numEl = el('span', { class: 'stat-number', 'data-stat': String(number) }, String(number));
+  return el('li', {}, numEl, bi(t(key), true));
+}
+
+function animateStats() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.stat-number[data-stat]').forEach(node => {
+    const raw = node.dataset.stat;
+    const match = /^(\d+)(\/\d+)?$/.exec(raw);
+    if (!match) return;
+    const target = Number(match[1]);
+    const suffix = match[2] || '';
+    if (!target) return;
+    const start = performance.now();
+    const dur = 420;
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      node.textContent = `${val}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    node.textContent = `0${suffix}`;
+    requestAnimationFrame(tick);
+  });
 }
 
 initPage();
@@ -84,6 +110,7 @@ document.getElementById('stats').replaceChildren(
   stat(`${totalQuizDone}/${bookQuestions.length}`, 'home.stat.questions'),
   stat(`${doneCodeEx}/${totalCodeEx}`, 'home.stat.codelab'),
   stat(`${netDone}/${netTotal}`, 'home.stat.network'));
+animateStats();
 
 renderContinueCard();
 document.getElementById('roadmap').replaceChildren(...modules.map(roadmapItem));
@@ -96,14 +123,17 @@ document.getElementById('net-card-link').href = projectUrl('networks/index.html'
 
 document.getElementById('ds-home-meta').replaceChildren(bi({
   zh: `${modules.length} 大模組 · ${lessons.length} 堂課 · ${bookQuestions.length} 題練習`,
-  vi: `${modules.length} chương · ${lessons.length} bài học · ${bookQuestions.length} câu trắc nghiệm`
+  vi: `${modules.length} chương · ${lessons.length} bài học · ${bookQuestions.length} câu trắc nghiệm`,
+  en: `${modules.length} modules · ${lessons.length} lessons · ${bookQuestions.length} questions`
 }, true));
 document.getElementById('codelab-home-meta').replaceChildren(bi({
   zh: `${codeTopics.length} 個主題 · 已完成 ${doneCodeEx}/${totalCodeEx} 題練習`,
-  vi: `${codeTopics.length} chủ đề · Đã hoàn thành ${doneCodeEx}/${totalCodeEx} bài tập`
+  vi: `${codeTopics.length} chủ đề · Đã hoàn thành ${doneCodeEx}/${totalCodeEx} bài tập`,
+  en: `${codeTopics.length} topics · ${doneCodeEx}/${totalCodeEx} exercises passed`
 }, true));
 document.getElementById('net-home-meta').replaceChildren(bi({
   zh: `${networkChapters.length} 章 · 105 個概念 · 已作答 ${netDone}/${netTotal} 題`,
-  vi: `${networkChapters.length} chương · 105 khái niệm · Đã làm ${netDone}/${netTotal} câu`
+  vi: `${networkChapters.length} chương · 105 khái niệm · Đã làm ${netDone}/${netTotal} câu`,
+  en: `${networkChapters.length} chapters · 105 concepts · ${netDone}/${netTotal} answered`
 }, true));
 applyLang();
