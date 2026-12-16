@@ -129,7 +129,7 @@ Out of scope for V1 (do not add without being asked): Stack lesson, Graph, Heap,
 ### Second Subject: Computer Network (`networks/`, `assets/data/networks/`)
 
 - **Scope:** 13 chapters (`ch01`–`ch15`, excluding `ch04` and `ch06` per source `1151_ComputerNetwork_OnThi.docx`), 105 concepts, and 293 multiple-choice questions.
-- **Answer & wording rule:** Answers (`answer`) and per-option analyses (`optionAnalysis`) are taken **directly from the source `.docx`** (not AI-invented). Keep Traditional Chinese, Vietnamese, and English terms as written in the source. Disputed questions (`6` flagged `⚠` items) keep `needsReview: true`, `reviewNote`, and `sourceAnswer`.
+- **Answer & wording rule:** When the source file provides an original answer key, **that original key is the standard**; AI only adds a neutral note if textbook text differs and **never overrides the source answer**. Keep Traditional Chinese, Vietnamese, and English terms as written in the source. Printing-defect questions (`ch01` Q11, `ch07` Q17) keep `needsReview: true` and `reviewNote`.
 - **Progress isolation:** `localStorage` uses the `net:` prefix (`net:quiz-progress-v1`) so it never collides with Data Structures progress.
 
 ### Implementation status

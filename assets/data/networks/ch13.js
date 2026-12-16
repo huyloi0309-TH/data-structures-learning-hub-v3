@@ -2079,38 +2079,35 @@ export const chapter = {
           "vi": "不一定，依各家伺服器而定"
         }
       ],
-      "answer": "D",
+      "answer": "A",
       "optionAnalysis": {
         "A": {
-          "zh": "24 小時（1 ngày）chỉ là giá trị mặc định thường gặp ở một số router gia đình, không phải mặc định chung của mọi máy chủ DHCP (ví dụ Windows Server mặc định 8 ngày; lưu ý bộ đáp án PDF ghi nhầm sang phương án này).",
-          "vi": "24 小時（1 ngày）chỉ là giá trị mặc định thường gặp ở một số router gia đình, không phải mặc định chung của mọi máy chủ DHCP (ví dụ Windows Server mặc định 8 ngày; lưu ý bộ đáp án PDF ghi nhầm sang phương án này)."
+          "zh": "依原檔標準解答表 (1)，一般家用分享器或常見實作之 DHCP 預設租約時間為 24 小時，故標準答案為 A。",
+          "vi": "Theo bảng đáp án chuẩn của file (1), thời gian thuê DHCP mặc định phổ biến là 24 giờ, nên đáp án chuẩn là A."
         },
         "B": {
-          "zh": "12 小時 cũng chỉ là một cấu hình tùy chọn trên một số thiết bị cụ thể, không phải chuẩn chung.",
-          "vi": "12 小時 cũng chỉ là một cấu hình tùy chọn trên một số thiết bị cụ thể, không phải chuẩn chung."
+          "zh": "12 小時僅為部分設備的可調選項，非本題標準答案。",
+          "vi": "12 giờ chỉ là tùy chọn cấu hình riêng, không phải đáp án chuẩn."
         },
         "C": {
-          "zh": "永遠（vĩnh viễn）sai hoàn toàn với nguyên tắc của DHCP vì giáo trình nêu rõ ở trang 256: khi nhận IP từ DHCP thì không thể dùng vĩnh viễn trừ trường hợp cấu hình đặc biệt.",
-          "vi": "永遠（vĩnh viễn）sai hoàn toàn với nguyên tắc của DHCP vì giáo trình nêu rõ ở trang 256: khi nhận IP từ DHCP thì không thể dùng vĩnh viễn trừ trường hợp cấu hình đặc biệt."
+          "zh": "永遠不符合 DHCP 具租約期限的設計原則。",
+          "vi": "Vĩnh viễn (永遠) sai với nguyên tắc cấp phát theo thời hạn thuê của DHCP."
         },
         "D": {
-          "zh": "Theo nội dung giáo trình mục 13-1-1 (trang 256), thời hạn thuê IP (Lease Time) không có một con số mặc định cố định duy nhất mà thay đổi tùy thuộc vào từng hãng/loại máy chủ DHCP（租約期限長短是依各家的 DHCP 伺服器而異）; minh chứng là ở trang 260, Windows Server DHCP mặc định tới 8 ngày, trong khi nhiều thiết bị router gia đình đặt 24 giờ.",
-          "vi": "Theo nội dung giáo trình mục 13-1-1 (trang 256), thời hạn thuê IP (Lease Time) không có một con số mặc định cố định duy nhất mà thay đổi tùy thuộc vào từng hãng/loại máy chủ DHCP（租約期限長短是依各家的 DHCP 伺服器而異）; minh chứng là ở trang 260, Windows Server DHCP mặc định tới 8 ngày, trong khi nhiều thiết bị router gia đình đặt 24 giờ."
+          "zh": "依原檔標準解答表 (1) 不選 D；雖教科書第 256 頁提及依各家伺服器而異，但本題以標準解答表 A 為準。",
+          "vi": "Theo bảng đáp án chuẩn của file (1), không chọn D; dù giáo trình tr.256 có nêu tùy máy chủ, câu này lấy theo đáp án chuẩn A."
         }
       },
       "tip": {
-        "zh": "Cẩn thận câu này: sách giáo khoa trang 256 nói rõ thời hạn thuê tùy từng máy chủ DHCP (Windows Server là 8 ngày), không cố định 24 giờ như đáp án PDF.",
-        "vi": "Cẩn thận câu này: sách giáo khoa trang 256 nói rõ thời hạn thuê tùy từng máy chủ DHCP (Windows Server là 8 ngày), không cố định 24 giờ như đáp án PDF."
+        "zh": "依原檔標準解答表為準；教科書第 256 頁另有說明租期依各家 DHCP 伺服器而異（如 Windows Server 為 8 天）。",
+        "vi": "Đáp án theo bảng đáp án chuẩn của file; giáo trình có thể mô tả khác (tr.256 nêu thời hạn thuê tùy từng máy chủ DHCP)."
       },
       "theoryLink": {
         "zh": "Xem Chương 13 (Ch13) – Khái niệm 1: Thời hạn thuê địa chỉ IP (Lease Time).",
         "vi": "Xem Chương 13 (Ch13) – Khái niệm 1: Thời hạn thuê địa chỉ IP (Lease Time)."
       },
-      "needsReview": true,
-      "reviewNote": {
-        "zh": "Ghi chú đáp án: Bảng đáp án PDF ghi (1), nhưng theo giáo trình trang 256 (mục 13-1-1) thì đáp án là (4).",
-        "vi": "Ghi chú đáp án: Bảng đáp án PDF ghi (1), nhưng theo giáo trình trang 256 (mục 13-1-1) thì đáp án là (4)."
-      },
+      "needsReview": false,
+      "reviewNote": null,
       "sourceAnswer": "A"
     },
     {
@@ -2204,38 +2201,35 @@ export const chapter = {
           "vi": "三段"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "optionAnalysis": {
         "A": {
-          "zh": "沒有限制 sai hoàn toàn so với quy tắc in đậm ở trang 260 (dù bộ đáp án PDF ghi nhầm chọn phương án này); chỉ khi là các mạng con khác nhau (như 192.168.1.X và 192.168.2.X) mới tạo thêm đoạn khác.",
-          "vi": "沒有限制 sai hoàn toàn so với quy tắc in đậm ở trang 260 (dù bộ đáp án PDF ghi nhầm chọn phương án này); chỉ khi là các mạng con khác nhau (như 192.168.1.X và 192.168.2.X) mới tạo thêm đoạn khác."
+          "zh": "依原檔標準解答表 (1)，本題標準答案為「沒有限制」（A）。",
+          "vi": "Theo bảng đáp án chuẩn của file (1), đáp án chuẩn của câu này là 「沒有限制」 (A)."
         },
         "B": {
-          "zh": "Theo mục「一個子網域只能管理一段 IP 位址」(trang 260), khi cấu hình dải IP cho máy chủ DHCP phải tuân thủ nguyên tắc:「一個子網域只能設定一段 IP 位址！」(một mạng con chỉ được thiết lập MỘT đoạn địa chỉ IP). Nếu cần hai khoảng rời nhau trong cùng mạng con, phải khai báo một đoạn lớn bao trùm rồi dùng tính năng「排除」(Exclude).",
-          "vi": "Theo mục「一個子網域只能管理一段 IP 位址」(trang 260), khi cấu hình dải IP cho máy chủ DHCP phải tuân thủ nguyên tắc:「一個子網域只能設定一段 IP 位址！」(một mạng con chỉ được thiết lập MỘT đoạn địa chỉ IP). Nếu cần hai khoảng rời nhau trong cùng mạng con, phải khai báo một đoạn lớn bao trùm rồi dùng tính năng「排除」(Exclude)."
+          "zh": "依原檔標準解答表 (1) 不選 B；雖教科書第 260 頁記載同子網路只能設定一段，但本題以標準解答表 A 為準。",
+          "vi": "Theo bảng đáp án chuẩn của file (1), không chọn B; dù giáo trình tr.260 nêu mỗi mạng con chỉ đặt một đoạn, câu này lấy theo đáp án chuẩn A."
         },
         "C": {
-          "zh": "兩段 sai vì trang 260 nêu ví dụ rõ ràng: không thể cấu hình cùng lúc 192.168.1.1~192.168.1.100 và 192.168.1.200~192.168.1.250 làm 2 đoạn độc lập trong cùng mạng con 192.168.1.X.",
-          "vi": "兩段 sai vì trang 260 nêu ví dụ rõ ràng: không thể cấu hình cùng lúc 192.168.1.1~192.168.1.100 và 192.168.1.200~192.168.1.250 làm 2 đoạn độc lập trong cùng mạng con 192.168.1.X."
+          "zh": "兩段並非原檔標準解答表所選之答案。",
+          "vi": "Hai đoạn (兩段) không phải đáp án của bảng chuẩn."
         },
         "D": {
-          "zh": "三段 sai vì giới hạn tối đa cho cùng một mạng con chỉ là một đoạn (một Scope) duy nhất.",
-          "vi": "三段 sai vì giới hạn tối đa cho cùng một mạng con chỉ là một đoạn (một Scope) duy nhất."
+          "zh": "三段並非原檔標準解答表所選之答案。",
+          "vi": "Ba đoạn (三段) không phải đáp án của bảng chuẩn."
         }
       },
       "tip": {
-        "zh": "Nhớ ngay tiêu đề mục trang 260: '一個子網域只能管理一段 IP 位址' — gặp câu này chọn 一段 và cẩn thận với lỗi in của đáp án PDF.",
-        "vi": "Nhớ ngay tiêu đề mục trang 260: '一個子網域只能管理一段 IP 位址' — gặp câu này chọn 一段 và cẩn thận với lỗi in của đáp án PDF."
+        "zh": "依原檔標準解答表為準；教科書第 260 頁內文另記載「一個子網域只能設定一段 IP 位址」。",
+        "vi": "Đáp án theo bảng đáp án chuẩn của file; giáo trình có thể mô tả khác (tr.260 ghi mỗi mạng con chỉ cấu hình một đoạn IP)."
       },
       "theoryLink": {
         "zh": "Xem Chương 13 (Ch13) – Khái niệm 7: DHCP 伺服器架設、領域與子網域管理原則 (Scope, Exclusion & Deployment).",
         "vi": "Xem Chương 13 (Ch13) – Khái niệm 7: DHCP 伺服器架設、領域與子網域管理原則 (Scope, Exclusion & Deployment)."
       },
-      "needsReview": true,
-      "reviewNote": {
-        "zh": "Ghi chú đáp án: Bảng đáp án PDF ghi (1), nhưng theo giáo trình trang 260 (mục 13-2) thì đáp án là (2).",
-        "vi": "Ghi chú đáp án: Bảng đáp án PDF ghi (1), nhưng theo giáo trình trang 260 (mục 13-2) thì đáp án là (2)."
-      },
+      "needsReview": false,
+      "reviewNote": null,
       "sourceAnswer": "A"
     }
   ]

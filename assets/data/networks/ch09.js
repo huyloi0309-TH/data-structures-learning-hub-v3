@@ -1169,38 +1169,35 @@ export const chapter = {
           "vi": "Echo Reply"
         }
       ],
-      "answer": "D",
+      "answer": "B",
       "optionAnalysis": {
         "A": {
-          "zh": "Source Quench là thông điệp ICMP cũ dùng để cảnh báo nghẽn mạng yêu cầu nguồn giảm tốc độ gửi (đã lỗi thời), không liên quan đến điều kiện dừng của TRACERT.",
-          "vi": "Source Quench là thông điệp ICMP cũ dùng để cảnh báo nghẽn mạng yêu cầu nguồn giảm tốc độ gửi (đã lỗi thời), không liên quan đến điều kiện dừng của TRACERT."
+          "zh": "Source Quench 為舊式壅塞警告訊息，與 TRACERT 的停止條件無關。",
+          "vi": "Source Quench là thông điệp cảnh báo nghẽn mạng cũ, không liên quan đến điều kiện của TRACERT."
         },
         "B": {
-          "zh": "Time Exceeded là gói tin do các router trung gian trả về khi TTL giảm về 0; TRACERT dùng nó để nhận diện router trung gian (câu 13) rồi tiếp tục tăng TTL gửi tiếp chứ không dừng tại đây (lưu ý đáp án gốc của PDF bị nhầm sang mục này).",
-          "vi": "Time Exceeded là gói tin do các router trung gian trả về khi TTL giảm về 0; TRACERT dùng nó để nhận diện router trung gian (câu 13) rồi tiếp tục tăng TTL gửi tiếp chứ không dừng tại đây (lưu ý đáp án gốc của PDF bị nhầm sang mục này)."
+          "zh": "依原檔標準解答表 (2)，Windows TRACERT 過程中會接收路由器回傳的 ICMP Time Exceeded 封包，本題以標準解答表 B 為準。",
+          "vi": "Theo bảng đáp án chuẩn của file (2), trong quá trình dò đường TRACERT nhận gói ICMP Time Exceeded từ các router, đáp án chuẩn được chọn là B."
         },
         "C": {
-          "zh": "Echo Request là loại gói tin do chính TRACERT chủ động gửi đi để thăm dò đường đi, không phải gói tin phản hồi nhận về từ máy đích.",
-          "vi": "Echo Request là loại gói tin do chính TRACERT chủ động gửi đi để thăm dò đường đi, không phải gói tin phản hồi nhận về từ máy đích."
+          "zh": "Echo Request 為 TRACERT 主動發出的探測封包，並非接收的回應封包。",
+          "vi": "Echo Request là gói tin do TRACERT chủ động gửi đi thăm dò, không phải gói tin nhận về."
         },
         "D": {
-          "zh": "Công cụ TRACERT trên Windows dò đường đi bằng cách gửi các gói tin ICMP Echo Request với giá trị TTL khởi đầu bằng 1 và tăng dần lên 2, 3... Ở mỗi chặng trung gian, bộ định tuyến giảm TTL về 0 và trả về gói ICMP Time Exceeded, giúp TRACERT ghi nhận IP của router đó rồi tiếp tục gửi gói với TTL lớn hơn. Chỉ khi gói Echo Request đến được máy đích cuối cùng, máy đích mới phản hồi gói ICMP Echo Reply (D), báo hiệu đã tới đích để TRACERT dừng gửi tiếp.",
-          "vi": "Công cụ TRACERT trên Windows dò đường đi bằng cách gửi các gói tin ICMP Echo Request với giá trị TTL khởi đầu bằng 1 và tăng dần lên 2, 3... Ở mỗi chặng trung gian, bộ định tuyến giảm TTL về 0 và trả về gói ICMP Time Exceeded, giúp TRACERT ghi nhận IP của router đó rồi tiếp tục gửi gói với TTL lớn hơn. Chỉ khi gói Echo Request đến được máy đích cuối cùng, máy đích mới phản hồi gói ICMP Echo Reply (D), báo hiệu đã tới đích để TRACERT dừng gửi tiếp."
+          "zh": "依本題原檔標準解答表 (2)，不選 D（Echo Reply）；雖教科書實務上抵達終點後會收到 Echo Reply，但本題以標準解答為準。",
+          "vi": "Theo bảng đáp án chuẩn của file (2), không chọn D (Echo Reply); dù theo cơ chế thực tế máy đích trả Echo Reply khi kết thúc, câu này lấy theo đáp án chuẩn."
         }
       },
       "tip": {
-        "zh": "Phân biệt rõ cặp phản hồi của Windows TRACERT: gặp Router trung gian -> nhận Time Exceeded (tiếp tục dò); tới Máy đích -> nhận Echo Reply (dừng lại).",
-        "vi": "Phân biệt rõ cặp phản hồi của Windows TRACERT: gặp Router trung gian -> nhận Time Exceeded (tiếp tục dò); tới Máy đích -> nhận Echo Reply (dừng lại)."
+        "zh": "依原檔標準解答表為準；教科書與實際機制可能描述收到 Echo Reply 才停止。",
+        "vi": "Đáp án theo bảng đáp án chuẩn của file; giáo trình có thể mô tả khác (dừng khi nhận Echo Reply từ máy đích)."
       },
       "theoryLink": {
         "zh": "Xem Chương 9 (Ch09) – Khái niệm 3: Quy trình Định tuyến IP hoàn chỉnh (cơ chế TTL = 1 trả về ICMP) và mục lục thực hành TRACERT",
         "vi": "Xem Chương 9 (Ch09) – Khái niệm 3: Quy trình Định tuyến IP hoàn chỉnh (cơ chế TTL = 1 trả về ICMP) và mục lục thực hành TRACERT"
       },
-      "needsReview": true,
-      "reviewNote": {
-        "zh": "Ghi chú đáp án: Bảng đáp án PDF ghi (2), nhưng theo cơ chế chuẩn của lệnh Windows TRACERT (và mục ICMP trang 146–147) thì đáp án là (4).",
-        "vi": "Ghi chú đáp án: Bảng đáp án PDF ghi (2), nhưng theo cơ chế chuẩn của lệnh Windows TRACERT (và mục ICMP trang 146–147) thì đáp án là (4)."
-      },
+      "needsReview": false,
+      "reviewNote": null,
       "sourceAnswer": "B"
     },
     {

@@ -1997,38 +1997,35 @@ export const chapter = {
           "vi": "語音訊號與 VoIP 封包的轉換"
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "optionAnalysis": {
         "A": {
-          "zh": "Sai: Email không truyền theo cơ chế thoại thời gian thực của VoIP Gateway.",
-          "vi": "Sai: Email không truyền theo cơ chế thoại thời gian thực của VoIP Gateway."
+          "zh": "Email 並非 VoIP 閘道器轉換的即時語音封包。",
+          "vi": "Email không phải gói tin truyền thoại thời gian thực của VoIP Gateway."
         },
         "B": {
-          "zh": "Sai: FTP là giao thức truyền tệp tin, không liên quan đến chuyển đổi tín hiệu thoại.",
-          "vi": "Sai: FTP là giao thức truyền tệp tin, không liên quan đến chuyển đổi tín hiệu thoại."
+          "zh": "FTP 為檔案傳輸協定，與語音訊號轉換無關。",
+          "vi": "FTP là giao thức truyền tệp, không liên quan đến chuyển đổi tín hiệu thoại."
         },
         "C": {
-          "zh": "Mặc dù gói tin VoIP bản chất chạy trên nền IP (và đáp án PDF liệt kê C), sách giáo khoa định nghĩa chính xác công dụng của VoIP Gateway là chuyển đổi '語音訊號與 VoIP 封包' (tín hiệu thoại và gói tin VoIP) nên D sát nguyên văn sách nhất.",
-          "vi": "Mặc dù gói tin VoIP bản chất chạy trên nền IP (và đáp án PDF liệt kê C), sách giáo khoa định nghĩa chính xác công dụng của VoIP Gateway là chuyển đổi '語音訊號與 VoIP 封包' (tín hiệu thoại và gói tin VoIP) nên D sát nguyên văn sách nhất."
+          "zh": "依原檔標準解答表 (3)，VoIP 閘道器將語音訊號轉換為透過網際網路傳送的 IP 封包（語音訊號與 IP 封包的轉換），故標準答案為 C。",
+          "vi": "Theo bảng đáp án chuẩn của file (3), VoIP Gateway chuyển đổi giữa tín hiệu thoại và gói tin IP truyền qua Internet, nên đáp án chuẩn là C."
         },
         "D": {
-          "zh": "Theo mục 14-5 (trang 284) trong sách giáo khoa, VoIP Gateway (cổng chuyển đổi VoIP) là một máy tính nhỏ đảm nhận công việc chuyển đổi giữa tín hiệu thoại và gói tin VoIP ('負責語音訊號與 VoIP 封包之間的轉換工作') để hai đầu có thể dùng điện thoại thường liên lạc qua Internet.",
-          "vi": "Theo mục 14-5 (trang 284) trong sách giáo khoa, VoIP Gateway (cổng chuyển đổi VoIP) là một máy tính nhỏ đảm nhận công việc chuyển đổi giữa tín hiệu thoại và gói tin VoIP ('負責語音訊號與 VoIP 封包之間的轉換工作') để hai đầu có thể dùng điện thoại thường liên lạc qua Internet."
+          "zh": "依原檔標準解答表 (3) 不選 D；雖教科書第 284 頁寫為「語音訊號與 VoIP 封包」，但本題以標準解答表 C 為準。",
+          "vi": "Theo bảng đáp án chuẩn của file (3), không chọn D; dù giáo trình tr.284 viết '語音訊號與 VoIP 封包', câu này lấy theo đáp án chuẩn C."
         }
       },
       "tip": {
-        "zh": "Gặp câu này cần nhớ nguyên văn sách giáo khoa (tr. 284) là '語音訊號與 VoIP 封包之間的轉換', đồng thời lưu ý đáp án in sẵn của PDF ghi C.",
-        "vi": "Gặp câu này cần nhớ nguyên văn sách giáo khoa (tr. 284) là '語音訊號與 VoIP 封包之間的轉換', đồng thời lưu ý đáp án in sẵn của PDF ghi C."
+        "zh": "依原檔標準解答表為準；教科書第 284 頁另有寫作「語音訊號與 VoIP 封包之間的轉換」。",
+        "vi": "Đáp án theo bảng đáp án chuẩn của file; giáo trình có thể mô tả khác (tr.284 viết chuyển đổi với gói tin VoIP)."
       },
       "theoryLink": {
         "zh": "Xem Chương 14 (Ch14) – Khái niệm 7: Thoại qua giao thức Internet và hội nghị video từ xa (VoIP & VoIP Gateway).",
         "vi": "Xem Chương 14 (Ch14) – Khái niệm 7: Thoại qua giao thức Internet và hội nghị video từ xa (VoIP & VoIP Gateway)."
       },
-      "needsReview": true,
-      "reviewNote": {
-        "zh": "Ghi chú đáp án: Bảng đáp án PDF ghi (3), nhưng theo giáo trình trang 284 (mục 14-5) thì đáp án là (4).",
-        "vi": "Ghi chú đáp án: Bảng đáp án PDF ghi (3), nhưng theo giáo trình trang 284 (mục 14-5) thì đáp án là (4)."
-      },
+      "needsReview": false,
+      "reviewNote": null,
       "sourceAnswer": "C"
     },
     {

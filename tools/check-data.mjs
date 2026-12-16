@@ -203,7 +203,7 @@ if (existsSync(netDir)) {
   }
   if (netConceptCount !== 105) errors.push(`networks: expected 105 concepts total, got ${netConceptCount}`);
   if (netQuestionCount !== 293) errors.push(`networks: expected 293 questions total, got ${netQuestionCount}`);
-  if (netReviewCount !== 6) errors.push(`networks: expected 6 flagged questions, got ${netReviewCount}`);
+  if (netReviewCount !== 2) errors.push(`networks: expected 2 flagged questions, got ${netReviewCount}`);
 }
 
 console.log(errors.length ? errors.join('\n') : `Data checks passed (${lessons.length} lessons, ${topicCount} topics, ${Object.keys(ui).length} UI strings, ${quizCount} quiz questions, ${codeTopicCount} code topics / ${codeExCount} exercises, ${netChaptersCount} net chapters / ${netConceptCount} concepts / ${netQuestionCount} net questions)`);
