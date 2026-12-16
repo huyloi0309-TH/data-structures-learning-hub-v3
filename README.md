@@ -1,36 +1,54 @@
 # Data Structures Learning Hub (繁體中文 + Tiếng Việt)
 
-Web tĩnh giúp người mới học cấu trúc dữ liệu qua sơ đồ, hoạt ảnh và câu trắc nghiệm. Toàn bộ giao diện song ngữ **繁體中文 + Tiếng Việt** (có nút chuyển: `中文 + Việt`, `中文`, `Việt`).
+Trang web tĩnh (HTML/CSS/JS thuần, không framework, không bước build) giúp người mới học **Cấu trúc dữ liệu và Giải thuật** thông qua bài giảng trực quan, minh họa tương tác từng bước và ngân hàng **127 câu trắc nghiệm gốc** từ giáo trình *"Cấu trúc dữ liệu – dùng ngôn ngữ C"*.
 
-Nội dung lấy từ file `tools/source/CauTrucDuLieu_TracNghiem_KhaiNiem.docx`: 127 câu trắc nghiệm và 24 chủ đề lý thuyết (giáo trình "Cấu trúc dữ liệu – dùng ngôn ngữ C").
+Toàn bộ giao diện song ngữ **繁體中文 + Tiếng Việt** (chuyển đổi tức thì giữa `中文 + Việt`, `中文`, `Việt` và lưu lựa chọn trong `localStorage`).
+
+## Tính năng chính
+
+- **6 chương · 24 bài học (`lessons/*.html`):** Đệ quy (6), Hàng đợi (2), Danh sách (4), Cây (3), Sắp xếp (5), Tìm kiếm (4). Mỗi bài gồm: Định nghĩa, Đặc điểm, Minh họa tương tác từng bước (`Back / Next / Auto / Reset`, phím `← / → / Space`), Code C có chú thích từng dòng, Bảng so sánh, Độ phức tạp, Ứng dụng thực tế và Quiz nhỏ cuối bài.
+- **Luyện tập & Thi thử (`quiz/index.html`):** Đủ 127 câu gốc có đáp án và lời giải song ngữ (kèm 2 câu bổ sung tách riêng), lọc theo chương / chủ đề / câu sai / câu đánh dấu, 2 chế độ Luyện tập & Thi thử đếm ngược, trộn câu và trộn A–D giữ đúng đáp án, phím tắt `1–4 / A–D / ← / → / Enter`, lưu tiến độ `localStorage`.
+- **Thực hành tự do (`playground/index.html`):** Gom toàn bộ 24 mô phỏng trực quan vào một chỗ.
+- **Thuật ngữ (`glossary/index.html`):** Tra cứu tức thì thuật ngữ Trung – Việt – Anh.
 
 ## Chạy thử trên máy
 
-Cần Python để chạy server cục bộ (module ES không chạy khi mở file trực tiếp):
+Do sử dụng ES Modules, cần mở qua máy chủ cục bộ (không mở trực tiếp bằng `file://`):
 
-```
+```bash
 python -m http.server 8000
 ```
 
-Mở `http://localhost:8000`.
+Sau đó mở trình duyệt tại `http://localhost:8000`.
 
-## Triển khai
+## Cấu trúc thư mục
 
-GitHub Pages, nhánh `main`, thư mục gốc. Không có bước build. Mọi đường dẫn đều tương đối.
+```text
+data-structures-learning-hub-v3/
+├── index.html                  # Trang chủ + lộ trình & tiến độ thật
+├── modules/index.html          # Danh sách 6 chương, 24 bài học
+├── lessons/<slug>.html         # 24 trang bài học (sinh từ _template.html)
+├── quiz/index.html             # Hệ thống Luyện tập & Thi thử 127 câu
+├── playground/index.html       # Khu thực hành tự do tất cả mô phỏng
+├── glossary/index.html         # Bảng thuật ngữ Trung – Việt – Anh
+├── assets/
+│   ├── css/                    # base.css, layout.css, components.css, quiz.css, lesson.css
+│   ├── data/                   # i18n.js, lessons.js, glossary.js, topics/*.js, quizzes/*.js
+│   └── js/                     # structures/ (thuần logic), visuals/, lesson/, pages/, shared/
+└── tools/                      # Công cụ ngoại tuyến (extract, build, verify, test)
+```
 
-## Công cụ dữ liệu (chỉ chạy offline, web không cần)
+## Cách thêm câu hỏi hoặc bài học mới
 
-| Lệnh | Việc làm |
-|---|---|
-| `python tools/extract-docx.py` | Đọc file docx → `tools/generated/` (raw.txt, questions.json, topics.json) và kiểm tra số câu |
-| `python tools/build-data.py` | Sinh `assets/data/lessons.js` từ `tools/topic-map.json` |
-| `node tools/check-data.mjs` | Kiểm tra dữ liệu song ngữ, đáp án, danh sách bài |
-| `node tools/check-links.mjs` | Kiểm tra link, đường dẫn tuyệt đối, style/onclick, URL ngoài |
+1. **Thêm / sửa câu hỏi:** chỉnh sửa `tools/answers.json` (và `tools/topic-map.json`), sau đó chạy `python tools/build-data.py` để tự động tái tạo `assets/data/quizzes/*.js` và `assets/data/quizzes/index.js`.
+2. **Thêm bài học mới:** khai báo trong `tools/topic-map.json`, tạo file dữ liệu lý thuyết ở `assets/data/topics/<slug>.js`, đăng ký mô phỏng trong `assets/js/lesson/sims.js` (nếu là kiểu mới), rồi chạy `python tools/build-data.py`.
+3. **Kiểm tra trước khi commit:**
+   ```bash
+   node tools/check-data.mjs
+   node tools/check-links.mjs
+   node tools/test-quiz.mjs
+   ```
 
-## Về đáp án
+## Triển khai GitHub Pages
 
-File Word gốc **không có đáp án**. Đáp án và lời giải do AI tạo; các câu tính toán được kiểm tra bằng mô phỏng. Chi tiết quy tắc nằm trong `AGENTS.md`, các lỗi của đề nằm trong `tools/data-issues.md`.
-
-## Tiến độ
-
-Xem bảng "Implementation status" trong `AGENTS.md`.
+Nhánh `main`, thư mục gốc (`/`). Mọi đường dẫn đều là đường dẫn tương đối.

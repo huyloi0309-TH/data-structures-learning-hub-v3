@@ -1,20 +1,32 @@
-// Home page: roadmap of the six modules and the hero statistics.
+// Home page: roadmap of the six modules, hero statistics, and live localStorage progress.
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
 import { el, bi } from '../shared/dom.js';
 import { modules, lessons, lessonsOf } from '../../data/lessons.js';
+import { bookQuestions } from '../../data/quizzes/index.js';
+import { loadProgress } from '../shared/progress.js';
 
-const QUESTION_COUNT = 127; // number of questions in the source file
+const progress = loadProgress();
+const visitedSet = new Set(progress.visitedLessons);
 
 function roadmapItem(module, index) {
-  const count = lessonsOf(module.id).length;
-  const countText = { zh: `${count} 堂課`, vi: `${count} bài` };
+  const items = lessonsOf(module.id);
+  const visited = items.filter(l => visitedSet.has(l.slug)).length;
+  const modSlugs = new Set(items.map(l => l.slug));
+  const modQs = bookQuestions.filter(q => modSlugs.has(q.topic));
+  const qDone = modQs.filter(q => progress.answered[q.id]).length;
+  const qCorrect = modQs.filter(q => progress.answered[q.id]?.correct).length;
+
+  const meta = {
+    zh: `${items.length} 堂課（已看 ${visited}）· 試題 ${qDone}/${modQs.length}（對 ${qCorrect}）`,
+    vi: `${items.length} bài (đã xem ${visited}) · Quiz ${qDone}/${modQs.length} (đúng ${qCorrect})`
+  };
   const link = el('a', { class: 'module-link', href: projectUrl(`modules/index.html#m-${module.id}`) },
     el('div', { class: 'module-head' },
       el('span', { class: 'module-icon', 'aria-hidden': 'true' }, module.icon),
       el('h3', {}, `${index + 1}. `, bi(module.title, true))),
     el('div', {}, bi(module.blurb)),
-    el('p', { class: 'lesson-pages' }, bi(countText, true)));
+    el('p', { class: 'lesson-pages' }, bi(meta, true)));
   return el('article', { class: 'card module-card roadmap-card', 'data-module': module.id }, link);
 }
 
@@ -23,10 +35,11 @@ function stat(number, key) {
 }
 
 initPage();
+const totalQuizDone = bookQuestions.filter(q => progress.answered[q.id]).length;
 document.getElementById('stats').replaceChildren(
   stat(modules.length, 'home.stat.modules'),
-  stat(lessons.length, 'home.stat.lessons'),
-  stat(QUESTION_COUNT, 'home.stat.questions'));
+  stat(`${visitedSet.size}/${lessons.length}`, 'home.stat.lessons'),
+  stat(`${totalQuizDone}/${bookQuestions.length}`, 'home.stat.questions'));
 document.getElementById('roadmap').replaceChildren(...modules.map(roadmapItem));
 document.getElementById('start-link').href = projectUrl('modules/index.html');
 applyLang();

@@ -8,6 +8,7 @@ export function el(tag, attrs = {}, ...children) {
     node.setAttribute(name, value === true ? '' : value);
   }
   for (const child of children.flat()) {
+    if (child == null || child === false) continue;
     node.append(child instanceof Node ? child : document.createTextNode(String(child)));
   }
   return node;

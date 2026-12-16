@@ -1,10 +1,16 @@
-// Modules page: lists every module and its lessons from the registry.
+// Modules page: lists every module and its lessons from the registry,
+// showing real learner progress (visited lessons & quiz questions answered/correct) from localStorage.
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
 import { el, bi } from '../shared/dom.js';
 import { modules, lessonsOf } from '../../data/lessons.js';
+import { bookQuestions } from '../../data/quizzes/index.js';
+import { loadProgress } from '../shared/progress.js';
 
-/** One row of the lesson list. Only finished lessons are links. */
+const progress = loadProgress();
+const visitedSet = new Set(progress.visitedLessons);
+
+/** One row of the lesson list. Finished lessons are links; visited lessons show a check mark. */
 export function lessonRow(lesson, base) {
   const title = bi(lesson.title);
   const name = lesson.status === 'done'
@@ -13,16 +19,27 @@ export function lessonRow(lesson, base) {
   const pages = lesson.pages.length
     ? el('span', { class: 'lesson-pages' }, bi(t('pages.label'), true), ` tr.${lesson.pages.join('–')}`)
     : null;
-  const status = el('span', { class: `badge badge-${lesson.status}` }, bi(t(`status.${lesson.status}`), true));
-  return el('li', {}, el('div', { class: 'lesson-title' }, name), pages, status);
+  const visited = visitedSet.has(lesson.slug);
+  const statusBadge = lesson.status === 'done'
+    ? el('span', { class: 'badge badge-done' }, visited ? '✓ ' : '', bi(t('status.done'), true))
+    : el('span', { class: `badge badge-${lesson.status}` }, bi(t(`status.${lesson.status}`), true));
+  return el('li', {}, el('div', { class: 'lesson-title' }, name), pages, statusBadge);
 }
 
-/** Progress bar showing finished lessons of a module. */
-function progress(items) {
-  const done = items.filter(l => l.status === 'done').length;
+/** Progress bars showing real visited lessons and real quiz accuracy for a module. */
+function moduleProgress(module, items) {
+  const visited = items.filter(l => visitedSet.has(l.slug)).length;
+  const modSlugs = new Set(items.map(l => l.slug));
+  const modQs = bookQuestions.filter(q => modSlugs.has(q.topic));
+  const qDone = modQs.filter(q => progress.answered[q.id]).length;
+  const qCorrect = modQs.filter(q => progress.answered[q.id]?.correct).length;
+  const quizLabel = {
+    zh: `已看 ${visited}/${items.length} 課 · 測驗 ${qDone}/${modQs.length}（對 ${qCorrect}）`,
+    vi: `Đã xem ${visited}/${items.length} bài · Quiz ${qDone}/${modQs.length} (đúng ${qCorrect})`
+  };
   return el('div', { class: 'progress' },
-    bi(t('modules.progress'), true), ` ${done}/${items.length}`,
-    el('progress', { class: 'progress-bar', max: items.length, value: done, 'aria-hidden': 'true' }));
+    bi(quizLabel, true),
+    el('progress', { class: 'progress-bar', max: modQs.length || 1, value: qDone, 'aria-hidden': 'true' }));
 }
 
 function moduleCard(module, base) {
@@ -32,8 +49,11 @@ function moduleCard(module, base) {
       el('span', { class: 'module-icon', 'aria-hidden': 'true' }, module.icon),
       el('h2', { id: `h-${module.id}` }, bi(module.title, true))),
     el('div', {}, bi(module.blurb)),
-    progress(items),
-    el('ul', { class: 'lesson-list' }, items.map(l => lessonRow(l, base))));
+    moduleProgress(module, items),
+    el('ul', { class: 'lesson-list' }, items.map(l => lessonRow(l, base))),
+    el('div', { class: 'quiz-actions' },
+      el('a', { class: 'btn btn-secondary', href: `${base}quiz/index.html?module=${module.id}&mode=practice` },
+        bi(t('lesson.doTopicQuiz'), true))));
 }
 
 function jumpLinks() {
@@ -46,5 +66,4 @@ const base = projectUrl('');
 document.getElementById('jump').replaceChildren(...jumpLinks());
 document.getElementById('module-list').replaceChildren(...modules.map(m => moduleCard(m, base)));
 applyLang();
-// The cards are built by script, so jump to a #hash target after they exist.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
