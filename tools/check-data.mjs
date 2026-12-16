@@ -32,7 +32,7 @@ if (lessons.length !== 24) errors.push(`expected 24 lessons, found ${lessons.len
 for (const [key, value] of Object.entries(ui)) {
   if (!isBilingual(value)) errors.push(`i18n ${key}: needs zh and vi`);
 }
-const htmlFiles = ['index.html', ...['modules', 'playground', 'practice', 'glossary', 'lessons'].filter(existsSync)
+const htmlFiles = ['index.html', ...['modules', 'playground', 'practice', 'quiz', 'glossary', 'lessons'].filter(existsSync)
   .flatMap(d => readdirSync(d).filter(f => f.endsWith('.html')).map(f => `${d}/${f}`))];
 for (const file of htmlFiles) {
   for (const m of readFileSync(file, 'utf8').matchAll(/data-i18n="([^"]+)"/g)) {

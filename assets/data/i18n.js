@@ -58,5 +58,79 @@ export const ui = {
   'footer.text': {
     zh: '資料來源:「資料結構 — 使用 C 語言」教材整理。',
     vi: 'Nguồn nội dung: tổng hợp từ giáo trình "Cấu trúc dữ liệu – dùng ngôn ngữ C".'
+  },
+
+  'quiz.title': { zh: '線上練習與模擬測驗', vi: 'Luyện tập & Thi thử trắc nghiệm' },
+  'quiz.lead': {
+    zh: '收錄 127 題教材原題（雙語解析），支援立即回饋練習與計時模擬考。',
+    vi: 'Gồm đủ 127 câu trắc nghiệm gốc từ giáo trình (có lời giải song ngữ), hỗ trợ Luyện tập và Thi thử tính giờ.'
+  },
+  'quiz.aiNote': { zh: 'AI 生成答案', vi: 'Đáp án do AI tạo' },
+  'quiz.aiSupplement': { zh: 'AI 補充題', vi: 'Câu bổ sung' },
+  'quiz.reviewWarn': {
+    zh: '原題可能有掃描模糊或印誤，答案僅供參考。',
+    vi: 'Đề có thể lỗi/mờ, đáp án mang tính tham khảo.'
+  },
+  'quiz.scope': { zh: '選擇範圍', vi: 'Chọn phạm vi' },
+  'quiz.scope.all': { zh: '全部 127 題原題', vi: 'Toàn bộ 127 câu gốc' },
+  'quiz.scope.module': { zh: '依單元（章節）', vi: 'Theo chương' },
+  'quiz.scope.topic': { zh: '依主題（課別）', vi: 'Theo chủ đề (bài học)' },
+  'quiz.scope.wrong': { zh: '只練曾答錯的題目', vi: 'Chỉ câu đã làm sai' },
+  'quiz.scope.flagged': { zh: '只練已標記的題目', vi: 'Chỉ câu đã đánh dấu' },
+  'quiz.mode': { zh: '作答模式', vi: 'Chế độ làm bài' },
+  'quiz.mode.practice': { zh: '練習模式（即時顯示對錯與解析）', vi: 'Luyện tập (hiện ngay đúng/sai & giải thích)' },
+  'quiz.mode.exam': { zh: '模擬測驗（計時、交卷後統一計分）', vi: 'Thi thử (đếm ngược, chấm khi nộp bài)' },
+  'quiz.count': { zh: '題數', vi: 'Số câu' },
+  'quiz.count.all': { zh: '全部', vi: 'Toàn bộ' },
+  'quiz.shuffleQ': { zh: '隨機打亂題目順序', vi: 'Trộn thứ tự câu hỏi' },
+  'quiz.shuffleO': { zh: '隨機打亂選項順序（自動對應答案）', vi: 'Trộn thứ tự phương án A–D' },
+  'quiz.start': { zh: '開始作答', vi: 'Bắt đầu làm bài' },
+  'quiz.emptyPool': { zh: '目前選擇的範圍沒有題目。', vi: 'Phạm vi đang chọn chưa có câu hỏi nào.' },
+  'quiz.prev': { zh: '上一題', vi: 'Câu trước' },
+  'quiz.next': { zh: '下一題', vi: 'Câu tiếp' },
+  'quiz.submit': { zh: '交卷計分', vi: 'Nộp bài' },
+  'quiz.flag': { zh: '標記複習', vi: 'Đánh dấu xem lại' },
+  'quiz.flagged': { zh: '已標記', vi: 'Đã đánh dấu' },
+  'quiz.viewTheory': { zh: '查看對應理論', vi: 'Xem lý thuyết' },
+  'quiz.theorySoon': { zh: '理論頁即將推出', vi: 'Bài lý thuyết sắp ra mắt' },
+  'quiz.correct': { zh: '答對了！', vi: 'Chính xác!' },
+  'quiz.wrong': { zh: '答錯了', vi: 'Chưa đúng' },
+  'quiz.correctAnswer': { zh: '正確答案', vi: 'Đáp án đúng' },
+  'quiz.yourAnswer': { zh: '你的選擇', vi: 'Bạn chọn' },
+  'quiz.unanswered': { zh: '未作答', vi: 'Chưa chọn' },
+  'quiz.explanation': { zh: '題目解析', vi: 'Giải thích' },
+  'quiz.submitWarn': {
+    zh: '還有未作答的題目，確定要現在交卷嗎？',
+    vi: 'Vẫn còn câu chưa làm. Bạn chắc chắn muốn nộp bài ngay?'
+  },
+  'quiz.confirmYes': { zh: '確定交卷', vi: 'Xác nhận nộp' },
+  'quiz.confirmNo': { zh: '繼續作答', vi: 'Làm tiếp' },
+  'quiz.resultTitle': { zh: '測驗結果', vi: 'Kết quả bài làm' },
+  'quiz.score': { zh: '得分', vi: 'Điểm số' },
+  'quiz.accuracy': { zh: '正確率', vi: 'Tỉ lệ đúng' },
+  'quiz.elapsed': { zh: '用時', vi: 'Thời gian' },
+  'quiz.breakdown': { zh: '各單元／主題表現', vi: 'Thống kê theo chương / chủ đề' },
+  'quiz.wrongList': { zh: '錯題與未答檢討', vi: 'Danh sách câu sai & chưa làm' },
+  'quiz.allCorrect': { zh: '太棒了！全部答對！', vi: 'Tuyệt vời! Bạn trả lời đúng toàn bộ!' },
+  'quiz.retryWrong': { zh: '重練錯題', vi: 'Làm lại câu sai' },
+  'quiz.retryAll': { zh: '重新測驗', vi: 'Làm lại toàn bộ' },
+  'quiz.backSetup': { zh: '返回設定', vi: 'Về trang chọn đề' },
+  'quiz.progressTitle': { zh: '你的學習進度', vi: 'Tiến độ của bạn' },
+  'quiz.statDone': { zh: '已練題數', vi: 'Câu đã làm' },
+  'quiz.statWrong': { zh: '待複習錯題', vi: 'Câu đang sai' },
+  'quiz.statFlagged': { zh: '已標記題目', vi: 'Câu đánh dấu' },
+  'quiz.statBest': { zh: '最高正確率', vi: 'Điểm cao nhất' },
+  'quiz.history': { zh: '最近測驗紀錄', vi: 'Lịch sử các lần làm bài' },
+  'quiz.noHistory': { zh: '尚無測驗紀錄。', vi: 'Chưa có lịch sử làm bài.' },
+  'quiz.resetBtn': { zh: '清除所有進度', vi: 'Xoá tiến độ' },
+  'quiz.resetAsk': {
+    zh: '確定要清除所有作答紀錄、錯題與標記嗎？此動作無法復原。',
+    vi: 'Bạn chắc chắn muốn xoá toàn bộ tiến độ, câu sai và đánh dấu? Không thể hoàn tác.'
+  },
+  'quiz.resetYes': { zh: '確定清除', vi: 'Xác nhận xoá' },
+  'quiz.resetNo': { zh: '取消', vi: 'Huỷ' },
+  'quiz.shortcuts': {
+    zh: '鍵盤快捷鍵：1–4 或 A–D 選答案 · Enter / → 下一題 · ← 上一題',
+    vi: 'Phím tắt: 1–4 hoặc A–D chọn đáp án · Enter / → câu tiếp · ← câu trước'
   }
 };

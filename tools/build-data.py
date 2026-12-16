@@ -101,11 +101,22 @@ def build_quizzes(topic_map, raw_questions, answers_data):
 
     QUIZZES.mkdir(parents=True, exist_ok=True)
     total = 0
-    for slug, items in sorted(by_topic.items()):
+    slugs = sorted(by_topic.keys())
+    for slug in slugs:
+        items = by_topic[slug]
         text = HEADER + f"export const quiz = {js(items)};\n"
         (QUIZZES / f"{slug}-quiz.js").write_text(text, encoding="utf-8")
         total += len(items)
-    return len(by_topic), total
+    # Write a single index module that re-exports every quiz list for the practice/exam pages.
+    imports = "\n".join(f"import {{ quiz as q{i} }} from './{s}-quiz.js';" for i, s in enumerate(slugs))
+    by_slug_entries = ", ".join(f"'{s}': q{i}" for i, s in enumerate(slugs))
+    all_spread = ", ".join(f"...q{i}" for i in range(len(slugs)))
+    index_text = (HEADER + imports + "\n\n"
+                  f"export const quizzesByTopic = {{ {by_slug_entries} }};\n"
+                  f"export const allQuestions = [{all_spread}];\n"
+                  "export const bookQuestions = allQuestions.filter(q => q.source === 'book');\n")
+    (QUIZZES / "index.js").write_text(index_text, encoding="utf-8")
+    return len(slugs), total
 
 
 def main():
