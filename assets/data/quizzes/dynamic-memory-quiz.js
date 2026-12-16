@@ -31,8 +31,8 @@ export const quiz = [
     ],
     "answer": 1,
     "explanation": {
-      "zh": "依教材第 5-3 節觀點，相較於靜態資料結構（如陣列），動態資料結構（如鏈結串列）每個節點必須額外存放指標（Link）欄位，因此「靜態比較浪費記憶體空間」與第 10 題教材敘述相矛盾，故 (B) 有誤。（註：另一角度靜態陣列若預留過大未用滿也會浪費空間，但比對本頁第 10、11 題皆明確指出 A、C、D 正確，唯有 B 與教材相悖。）",
-      "vi": "Đối chiếu trực tiếp với câu 10 và câu 11 cùng trang 273: cả (A) cấu trúc tĩnh phải dịch nhiều dữ liệu khi thêm/xóa/gộp, (C) cấu trúc động chỉ cần đổi con trỏ, và (D) cấu trúc động không truy cập trực tiếp được đều là các khẳng định đúng theo giáo trình. Riêng (B) sai vì trong bộ câu hỏi của sách, cấu trúc động mới tốn thêm bộ nhớ cho trường con trỏ (xem câu 10B, 11A) → chọn (B)."
+      "zh": "選 (B) 靜態比較浪費記憶體空間（有誤）：對照同頁第 10 題 (B) 與第 11 題 (A)，教材觀點認為動態資料結構（鏈結串列）因每節點須額外存放指標（Link）而較浪費記憶體空間，並非靜態結構較浪費。其餘選項依教材皆為正確敘述：(A) 靜態增刪合併需大量搬移資料；(C) 動態增刪合併只需改變指標；(D) 動態結構無法直接（隨機）存取，本身是正確敘述。",
+      "vi": "Chọn (B) là phát biểu SAI: đối chiếu trực tiếp với câu `lst-010(B)` và `lst-011(A)` cùng trang 273, sách coi cấu trúc động (danh sách liên kết) mới tốn thêm bộ nhớ cho trường con trỏ, không phải cấu trúc tĩnh tốn hơn. Ba phương án còn lại đều là phát biểu đúng: (A) tĩnh phải dịch nhiều dữ liệu khi thêm/xóa/gộp, (C) động chỉ cần đổi con trỏ, và (D) «động không truy cập trực tiếp được» là phát biểu đúng."
     },
     "confidence": "medium",
     "needsReview": false

@@ -7,12 +7,16 @@ Phát hiện khi đọc `CauTrucDuLieu_TracNghiem_KhaiNiem.docx`. Cách xử lý
 - **Không có đáp án.** Đáp án do AI tạo (xem `AGENTS.md`, mục "Answers and explanations").
 - **Thiếu trang scan:** tr.214–215, 234–237, 276–283. Một số bài chỉ có một phần nội dung.
 
-## 2. Câu hỏi bị mờ (đánh dấu ⚠ trong file)
+## 2. Câu hỏi bị mờ (đánh dấu ⚠ trong file) & câu cần xem lại
 
-Đặt `needsReview: true`, `confidence` tối đa là `medium`.
-
-- Chương 4, câu 1 (`que-001`) và câu 2 (`que-002`)
-- Chương 9, câu 34 (`sch-034`) và câu 36 (`sch-036`)
+- **4 câu `confidence: "low"` (`needsReview: true`):**
+  - `rec-009` (lỗi in tên hàm `f` vs `fact`)
+  - `que-001` và `que-002` (Chương 4, trang 240 mờ `⚠`)
+  - `tre-015` (Chương 6, trộn quy ước chiều cao gốc 0/1)
+- **1 câu `confidence: "medium"` (`needsReview: true`):**
+  - `lst-001` (Chương 5, tr.265 — có cách hiểu khác là Hàng đợi nhưng giữ đáp án A Danh sách vì khách xuống tàu không theo thứ tự FIFO)
+- **Đã đối chiếu bản scan trang 522, nâng lên `high` và bỏ `needsReview`:**
+  - `sch-034` (A — `O(n)`) và `sch-036` (C — `3` lần so sánh)
 
 ## 3. Lỗi trong đề
 

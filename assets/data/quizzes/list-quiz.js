@@ -31,10 +31,10 @@ export const quiz = [
     ],
     "answer": 0,
     "explanation": {
-      "zh": "捷運旅客可於任意車門自由上下車、增減人員，不像佇列只能尾進頭出或堆疊只能同端進出，屬於一般的「串列結構 (List)」，故選 (A)。其餘選項：(B) 佇列限 FIFO；(C) 堆疊限 LIFO；(D) 樹狀為階層關係。",
-      "vi": "Hành khách lên xuống tàu điện ngầm có thể ra/vào ở nhiều cửa khác nhau (thêm/xóa linh hoạt tại nhiều vị trí), không bị gò bó một đầu như Ngăn xếp hay hai đầu cố định như Hàng đợi, nên thuộc cấu trúc Danh sách (List) → chọn (A). Các phương án sai: (B) Hàng đợi chỉ vào cuối ra đầu (FIFO); (C) Ngăn xếp chỉ vào/ra cùng một đầu (LIFO); (D) Cây là cấu trúc phân cấp."
+      "zh": "選 (A) 串列結構：捷運旅客可於任意車門自由上下車、隨時增減，屬於一般線性串列。另有一種解讀認為屬於 (B) 佇列結構，但因乘客下車並非嚴格遵守「先進先出（先上車必先下車）」順序，故不選佇列；(C) 堆疊限同端進出，(D) 樹狀為階層關係。",
+      "vi": "Chọn (A) Danh sách: hành khách lên xuống tàu điện ngầm tại nhiều cửa, có thể ra vào linh hoạt tại nhiều vị trí nên thuộc cấu trúc Danh sách. Một cách hiểu khác là (B) Hàng đợi, nhưng bị loại vì khách xuống tàu không tuân theo thứ tự vào trước ra trước (FIFO); (C) Ngăn xếp là LIFO, (D) Cây là phân cấp."
     },
-    "confidence": "high",
-    "needsReview": false
+    "confidence": "medium",
+    "needsReview": true
   }
 ];

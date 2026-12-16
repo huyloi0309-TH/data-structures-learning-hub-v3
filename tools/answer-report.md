@@ -105,21 +105,23 @@ Giữ nguyên 100% văn bản chữ Hán gốc (`zh`), bổ sung đầy đủ tr
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | Ch.3 Đệ quy (`rec`) | 19 | 4 | 8 | 3 | 4 | 15 | 3 | 1 (`rec-009`) | `verify-answers.mjs` (13/13 PASS) |
 | Ch.4 Hàng đợi (`que`) | 16 | 1 | 2 | 8 | 5 | 13 | 1 | 2 (`que-001`, `que-002`) | `verify-queue.mjs` (7/7 PASS) |
-| Ch.5 Danh sách (`lst`) | 13 | 3 | 2 | 3 | 5 | 11 | 2 | 0 | — (toàn bộ là câu lý thuyết) |
+| Ch.5 Danh sách (`lst`) | 13 | 3 | 2 | 3 | 5 | 10 | 3 (`lst-001*`, `lst-009`, `lst-013`) | 0 | — (toàn bộ là câu lý thuyết) |
 | Ch.6 Cây (`tre`) | 21 | 5 | 6 | 5 | 5 | 20 | 0 | 1 (`tre-015`) | `verify-tree.mjs` (7/7 PASS) |
 | Ch.8 Sắp xếp (`srt`) | 22 | 3 | 5 | 5 | 9 | 22 | 0 | 0 | `verify-sorting.mjs` (7/7 PASS) |
-| Ch.9 Tìm kiếm (`sch`) | 36 | 11 | 7 | 7 | 11 | 34 | 0 | 2 (`sch-034`, `sch-036`) | `verify-searching.mjs` (14/14 PASS) |
-| **Tổng 127 câu gốc** | **127** | **27** | **30** | **31** | **39** | **115** | **6** | **6 câu `low`** | **48/48 câu tính toán PASS** |
+| Ch.9 Tìm kiếm (`sch`) | 36 | 11 | 7 | 7 | 11 | 36 | 0 | 0 | `verify-searching.mjs` (14/14 PASS) |
+| **Tổng 127 câu gốc** | **127** | **27** | **30** | **31** | **39** | **116** | **7** | **4 câu `low`** | **48/48 câu tính toán PASS** |
 
 *(Tách riêng: 2 câu bổ sung `source: "ai"` là `rec-ai-001` và `rec-ai-002` không tính vào bảng 127 câu gốc.)*
 
-## 2. Danh sách 6 câu `confidence: "low"` (`needsReview: true`)
-1. `rec-009` — Đề gốc in nhầm tên hàm `f` và `fact` → giả định cùng 1 hàm `f(n)=2*f(n-1)+8, f(0)=1 ⇒ f(4)=136` (**D**).
-2. `que-001` — Trang 240 mờ `⚠` (chữ Hán gốc giữ nguyên, AI dịch thêm 4 phương án `viSource:"ai"`) → **D** (`佇列`).
-3. `que-002` — Trang 240 mờ `⚠` (chữ gốc đọc rõ) → **C** (`佇列`).
-4. `tre-015` — Lỗi đề gốc trộn quy ước chiều cao cây (cả 4 phương án A–D đều đúng nếu gốc ở mức 1) → tạm chọn **C** theo giả định gốc ở mức 0 (hoặc C thu hẹp về cây nhị phân trong câu hỏi cây tổng quát).
-5. `sch-034` — Trang 522 bị cắt mép `⚠` (`在最…次?`) → AI khôi phục thành «trường hợp xấu nhất của cây nhị phân lệch» khớp tr.521 → **A** (`O(n)`).
-6. `sch-036` — Trang 522 bị cắt mép `⚠` → AI giả định dựng BST tuần tự từ `5, 7, 9, 2, 1, 4` theo ví dụ cùng mảng tr.521, tìm `9` mất 3 lần so sánh → **C** (`3`).
+## 2. Danh sách 4 câu `confidence: "low"` (`needsReview: true`) & câu `medium` cần xem lại
+- **4 câu `low` (`needsReview: true`):**
+  1. `rec-009` — Đề gốc in nhầm tên hàm `f` và `fact` → giả định cùng 1 hàm `f(n)=2*f(n-1)+8, f(0)=1 ⇒ f(4)=136` (**D**).
+  2. `que-001` — Trang 240 mờ `⚠` (chữ Hán gốc giữ nguyên, AI dịch thêm 4 phương án `viSource:"ai"`) → **D** (`佇列`).
+  3. `que-002` — Trang 240 mờ `⚠` (chữ gốc đọc rõ) → **C** (`佇列`).
+  4. `tre-015` — Lỗi đề gốc trộn quy ước chiều cao cây (cả 4 phương án A–D đều đúng nếu gốc ở mức 1) → tạm chọn **C** theo giả định gốc ở mức 0 (hoặc C thu hẹp về cây nhị phân trong câu hỏi cây tổng quát).
+- **1 câu `medium` có `needsReview: true`:**
+  - `lst-001` — Giữ đáp án **A** (Danh sách), hạ từ `high` xuống `medium` + `needsReview: true` do có cách hiểu khác là (B) Hàng đợi (đã giải thích lý do loại FIFO trong lời giải).
+- **Đã nâng lên `high` & bỏ `needsReview` (đã đối chiếu bản scan trang 522):** `sch-034` (**A**), `sch-036` (**C**).
 
 ## 3. Các câu hai lượt giải từng có lưu ý / lệch góc nhìn & quyết định cuối (4 chương mới)
 - **`lst-009` (`medium`):** Lượt 1 cân nhắc mảng tĩnh cấp thừa gây lãng phí, nhưng đối chiếu câu 10B và 11A cùng tr.273 thì sách khẳng định cấu trúc động tốn thêm bộ nhớ cho con trỏ và A, C, D đều đúng ⇒ chốt **B**.

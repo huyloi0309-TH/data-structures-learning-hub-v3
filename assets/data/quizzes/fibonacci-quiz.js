@@ -151,8 +151,8 @@ export const quiz = [
     ],
     "answer": 0,
     "explanation": {
-      "zh": "在本章（遞迴）脈絡中，以遞迴函數求費氏數列 Fib(n)=Fib(n−1)+Fib(n−2) 時，系統必須利用「堆疊 (Stack)」保存每次未完成的函數呼叫與返回位址（教材亦將費氏數列歸於遞迴與堆疊支援的應用）。註：若改用迴圈填表則可用陣列，但依本章遞迴實作應選堆疊 (A)。",
-      "vi": "Trong ngữ cảnh chương Đệ quy của giáo trình, khi tính dãy Fibonacci bằng hàm đệ quy `Fib(n) = Fib(n-1) + Fib(n-2)`, hệ thống dùng Ngăn xếp (Stack) để lưu trạng thái các lời gọi hàm chưa hoàn tất. (Lưu ý: nếu khử đệ quy bằng quy hoạch động có thể dùng mảng, nhưng theo cách cài đặt đệ quy của chương 3 thì cấu trúc hỗ trợ là Ngăn xếp — chọn A)."
+      "zh": "選 (A) 堆疊：因為本章以遞迴函數 Fib(n) = Fib(n−1) + Fib(n−2) 計算費氏數列時，系統必須使用「堆疊（Stack）」來保存每次未完成的函數呼叫與返回位址。補充：若改用迴圈（非遞迴／動態規劃）計算費氏數列，則通常使用陣列儲存各項數值。",
+      "vi": "Chọn (A) Ngăn xếp: khi tính dãy Fibonacci bằng hàm đệ quy `Fib(n) = Fib(n-1) + Fib(n-2)` trong chương Đệ quy, hệ thống phải dùng Ngăn xếp (Stack) để lưu các lời gọi hàm chưa hoàn tất. Lưu ý: nếu tính Fibonacci bằng vòng lặp thì thường dùng mảng để lưu các số hạng."
     },
     "confidence": "medium",
     "needsReview": false

@@ -67,11 +67,11 @@ export const quiz = [
     ],
     "answer": 0,
     "explanation": {
-      "zh": "【掃描檔截字與假設 ⚠】原題 tr.522 遭裁切，原檔可見文字為「對於含 n 筆資料的二元樹,其搜尋一筆資料時,在最…次?」，四選項為時間複雜度 O(n)、O(log₂n)、O(n²)、O(n³)。AI 依教材第 9-4 節「最壞 O(n)；平均 O(log₂n)；最佳 O(1)」推斷截去字句為「最壞情況下時間複雜度為何（或最多需比較幾次）」。當二元搜尋樹退化為斜曲二元樹時，高度為 n，最壞情況需 O(n)，故選 (A)。(B) O(log₂n) 為平均情況；(C)(D) 超過節點總數。",
-      "vi": "[Lưu ý trang bị cắt mép ⚠ & Giả định] Chữ gốc đọc được ở tr.522 là «對於含 n 筆資料的二元樹,其搜尋一筆資料時,在最…次?» cùng 4 phương án độ phức tạp. AI khôi phục phần bị cắt là «trong trường hợp xấu nhất cần độ phức tạp thời gian là bao nhiêu» (khớp mục 9-4 trang 521: Xấu nhất `O(n)`, trung bình `O(log₂n)`, tốt nhất `O(1)`). Khi cây nhị phân lệch hẳn sang một bên, tìm kiếm xấu nhất phải duyệt hết `n` nút → **`O(n)`** → chọn (A). (B) `O(log₂n)` là trường hợp trung bình; (C), (D) vượt quá số nút."
+      "zh": "選 (A) O(n)：已對照原書第 522 頁，題意詢問含 n 筆資料的二元樹在最壞情況下搜尋一筆資料的時間複雜度。當二元搜尋樹退化為斜曲二元樹時高度為 n，最壞情況需比較 n 次，即 O(n)（教材第 9-4 節：最壞 O(n)、平均 O(log₂n)、最佳 O(1)）。(B) O(log₂n) 為平均情況；(C)(D) 超過總節點數。",
+      "vi": "Chọn (A) O(n): theo bản scan trang 522, đề hỏi độ phức tạp thời gian trong trường hợp xấu nhất khi tìm một dữ liệu trên cây nhị phân có n nút. Khi cây suy biến thành cây lệch một phía có chiều cao n, tìm kiếm xấu nhất cần O(n) (khớp mục 9-4 trang 521: xấu nhất O(n), trung bình O(log₂n), tốt nhất O(1)). (B) là trường hợp trung bình; (C), (D) vượt quá số nút."
     },
-    "confidence": "low",
-    "needsReview": true
+    "confidence": "high",
+    "needsReview": false
   },
   {
     "id": "sch-035",
@@ -139,10 +139,10 @@ export const quiz = [
     ],
     "answer": 2,
     "explanation": {
-      "zh": "【掃描檔截字與假設 ⚠】原題 tr.522 頁面邊緣被截切，原檔可見陣列 `5, 7, 9, 2, 1, 4` 與問題「請問利用二元樹搜尋法找尋數值 9,必須比較多少次?」，括號內「(建立成二元搜尋樹)」為整理檔補註。AI 假設依教材第 9-4 節同數列範例（tr.521）由左至右依序插入建樹：5 為根 → 7 放 5 右子 → 9 放 7 右子 → 2 放 5 左子 → 1 放 2 左子 → 4 放 2 右子。搜尋 9：① 比 5 (9 > 5 往右) → ② 比 7 (9 > 7 往右) → ③ 比 9 (相等找到)。共比較 3 次，選 (C)。(A) 1 只比到根 5；(B) 2 只比到 7；(D) 4 過多。",
-      "vi": "[Lưu ý trang bị cắt mép ⚠ & Giả định] Chữ gốc đọc được gồm mảng `5, 7, 9, 2, 1, 4` và câu hỏi tìm `9` mất mấy lần so sánh; cụm «(建立成二元搜尋樹)» được bổ chú theo ngữ cảnh. AI giả định xây cây BST bằng cách chèn tuần tự từ trái sang phải đúng như ví dụ cùng mảng `5, 7, 9, 2, 1, 4` ở mục 9-4 (tr.521): gốc `5`, con phải `7`, con phải của `7` là `9`, con trái `2` (có con `1, 4`). Tìm `9`: ① so với `5` (`9 > 5` sang phải) → ② so với `7` (`9 > 7` sang phải) → ③ so với `9` (bằng nhau, tìm thấy). Tổng cộng **3 lần** so sánh → chọn (C)."
+      "zh": "選 (C) 3：已對照原書第 522 頁與第 9-4 節範例，將陣列 A = [5, 7, 9, 2, 1, 4] 依序建立成二元搜尋樹（5 為根；右子 7、7 的右子為 9；左子 2、2 的左右子為 1 與 4）。搜尋數值 9：① 比根 5（9 > 5 往右）→ ② 比 7（9 > 7 往右）→ ③ 比 9（相等找到）。共需比較 3 次。(A) 1 只比到 5；(B) 2 只比到 7；(D) 4 過多。",
+      "vi": "Chọn (C) 3: theo bản scan trang 522 và ví dụ mục 9-4 (tr.521), dựng cây tìm kiếm nhị phân (BST) tuần tự từ mảng `5, 7, 9, 2, 1, 4` ta có gốc `5`, con phải `7`, con phải của `7` là `9`, con trái `2` (con `1, 4`). Tìm giá trị `9`: ① so với `5` (`9 > 5` sang phải) → ② so với `7` (`9 > 7` sang phải) → ③ so với `9` (khớp, tìm thấy). Tổng cộng **3 lần** so sánh."
     },
-    "confidence": "low",
-    "needsReview": true
+    "confidence": "high",
+    "needsReview": false
   }
 ];

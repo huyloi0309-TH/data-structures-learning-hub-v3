@@ -130,8 +130,8 @@
       "answer": 0,
       "confidence": "medium",
       "explanation": {
-        "zh": "在本章（遞迴）脈絡中，以遞迴函數求費氏數列 Fib(n)=Fib(n−1)+Fib(n−2) 時，系統必須利用「堆疊 (Stack)」保存每次未完成的函數呼叫與返回位址（教材亦將費氏數列歸於遞迴與堆疊支援的應用）。註：若改用迴圈填表則可用陣列，但依本章遞迴實作應選堆疊 (A)。",
-        "vi": "Trong ngữ cảnh chương Đệ quy của giáo trình, khi tính dãy Fibonacci bằng hàm đệ quy `Fib(n) = Fib(n-1) + Fib(n-2)`, hệ thống dùng Ngăn xếp (Stack) để lưu trạng thái các lời gọi hàm chưa hoàn tất. (Lưu ý: nếu khử đệ quy bằng quy hoạch động có thể dùng mảng, nhưng theo cách cài đặt đệ quy của chương 3 thì cấu trúc hỗ trợ là Ngăn xếp — chọn A)."
+        "zh": "選 (A) 堆疊：因為本章以遞迴函數 Fib(n) = Fib(n−1) + Fib(n−2) 計算費氏數列時，系統必須使用「堆疊（Stack）」來保存每次未完成的函數呼叫與返回位址。補充：若改用迴圈（非遞迴／動態規劃）計算費氏數列，則通常使用陣列儲存各項數值。",
+        "vi": "Chọn (A) Ngăn xếp: khi tính dãy Fibonacci bằng hàm đệ quy `Fib(n) = Fib(n-1) + Fib(n-2)` trong chương Đệ quy, hệ thống phải dùng Ngăn xếp (Stack) để lưu các lời gọi hàm chưa hoàn tất. Lưu ý: nếu tính Fibonacci bằng vòng lặp thì thường dùng mảng để lưu các số hạng."
       }
     },
     "rec-013": {
@@ -358,11 +358,12 @@
     },
     "lst-001": {
       "answer": 0,
-      "confidence": "high",
+      "confidence": "medium",
       "explanation": {
-        "zh": "捷運旅客可於任意車門自由上下車、增減人員，不像佇列只能尾進頭出或堆疊只能同端進出，屬於一般的「串列結構 (List)」，故選 (A)。其餘選項：(B) 佇列限 FIFO；(C) 堆疊限 LIFO；(D) 樹狀為階層關係。",
-        "vi": "Hành khách lên xuống tàu điện ngầm có thể ra/vào ở nhiều cửa khác nhau (thêm/xóa linh hoạt tại nhiều vị trí), không bị gò bó một đầu như Ngăn xếp hay hai đầu cố định như Hàng đợi, nên thuộc cấu trúc Danh sách (List) → chọn (A). Các phương án sai: (B) Hàng đợi chỉ vào cuối ra đầu (FIFO); (C) Ngăn xếp chỉ vào/ra cùng một đầu (LIFO); (D) Cây là cấu trúc phân cấp."
-      }
+        "zh": "選 (A) 串列結構：捷運旅客可於任意車門自由上下車、隨時增減，屬於一般線性串列。另有一種解讀認為屬於 (B) 佇列結構，但因乘客下車並非嚴格遵守「先進先出（先上車必先下車）」順序，故不選佇列；(C) 堆疊限同端進出，(D) 樹狀為階層關係。",
+        "vi": "Chọn (A) Danh sách: hành khách lên xuống tàu điện ngầm tại nhiều cửa, có thể ra vào linh hoạt tại nhiều vị trí nên thuộc cấu trúc Danh sách. Một cách hiểu khác là (B) Hàng đợi, nhưng bị loại vì khách xuống tàu không tuân theo thứ tự vào trước ra trước (FIFO); (C) Ngăn xếp là LIFO, (D) Cây là phân cấp."
+      },
+      "needsReview": true
     },
     "lst-002": {
       "answer": 3,
@@ -430,8 +431,8 @@
       "answer": 1,
       "confidence": "medium",
       "explanation": {
-        "zh": "依教材第 5-3 節觀點，相較於靜態資料結構（如陣列），動態資料結構（如鏈結串列）每個節點必須額外存放指標（Link）欄位，因此「靜態比較浪費記憶體空間」與第 10 題教材敘述相矛盾，故 (B) 有誤。（註：另一角度靜態陣列若預留過大未用滿也會浪費空間，但比對本頁第 10、11 題皆明確指出 A、C、D 正確，唯有 B 與教材相悖。）",
-        "vi": "Đối chiếu trực tiếp với câu 10 và câu 11 cùng trang 273: cả (A) cấu trúc tĩnh phải dịch nhiều dữ liệu khi thêm/xóa/gộp, (C) cấu trúc động chỉ cần đổi con trỏ, và (D) cấu trúc động không truy cập trực tiếp được đều là các khẳng định đúng theo giáo trình. Riêng (B) sai vì trong bộ câu hỏi của sách, cấu trúc động mới tốn thêm bộ nhớ cho trường con trỏ (xem câu 10B, 11A) → chọn (B)."
+        "zh": "選 (B) 靜態比較浪費記憶體空間（有誤）：對照同頁第 10 題 (B) 與第 11 題 (A)，教材觀點認為動態資料結構（鏈結串列）因每節點須額外存放指標（Link）而較浪費記憶體空間，並非靜態結構較浪費。其餘選項依教材皆為正確敘述：(A) 靜態增刪合併需大量搬移資料；(C) 動態增刪合併只需改變指標；(D) 動態結構無法直接（隨機）存取，本身是正確敘述。",
+        "vi": "Chọn (B) là phát biểu SAI: đối chiếu trực tiếp với câu `lst-010(B)` và `lst-011(A)` cùng trang 273, sách coi cấu trúc động (danh sách liên kết) mới tốn thêm bộ nhớ cho trường con trỏ, không phải cấu trúc tĩnh tốn hơn. Ba phương án còn lại đều là phát biểu đúng: (A) tĩnh phải dịch nhiều dữ liệu khi thêm/xóa/gộp, (C) động chỉ cần đổi con trỏ, và (D) «động không truy cập trực tiếp được» là phát biểu đúng."
       }
     },
     "lst-010": {
@@ -1155,11 +1156,11 @@
     },
     "sch-034": {
       "answer": 0,
-      "confidence": "low",
-      "needsReview": true,
+      "confidence": "high",
+      "needsReview": false,
       "explanation": {
-        "zh": "【掃描檔截字與假設 ⚠】原題 tr.522 遭裁切，原檔可見文字為「對於含 n 筆資料的二元樹,其搜尋一筆資料時,在最…次?」，四選項為時間複雜度 O(n)、O(log₂n)、O(n²)、O(n³)。AI 依教材第 9-4 節「最壞 O(n)；平均 O(log₂n)；最佳 O(1)」推斷截去字句為「最壞情況下時間複雜度為何（或最多需比較幾次）」。當二元搜尋樹退化為斜曲二元樹時，高度為 n，最壞情況需 O(n)，故選 (A)。(B) O(log₂n) 為平均情況；(C)(D) 超過節點總數。",
-        "vi": "[Lưu ý trang bị cắt mép ⚠ & Giả định] Chữ gốc đọc được ở tr.522 là «對於含 n 筆資料的二元樹,其搜尋一筆資料時,在最…次?» cùng 4 phương án độ phức tạp. AI khôi phục phần bị cắt là «trong trường hợp xấu nhất cần độ phức tạp thời gian là bao nhiêu» (khớp mục 9-4 trang 521: Xấu nhất `O(n)`, trung bình `O(log₂n)`, tốt nhất `O(1)`). Khi cây nhị phân lệch hẳn sang một bên, tìm kiếm xấu nhất phải duyệt hết `n` nút → **`O(n)`** → chọn (A). (B) `O(log₂n)` là trường hợp trung bình; (C), (D) vượt quá số nút."
+        "zh": "選 (A) O(n)：已對照原書第 522 頁，題意詢問含 n 筆資料的二元樹在最壞情況下搜尋一筆資料的時間複雜度。當二元搜尋樹退化為斜曲二元樹時高度為 n，最壞情況需比較 n 次，即 O(n)（教材第 9-4 節：最壞 O(n)、平均 O(log₂n)、最佳 O(1)）。(B) O(log₂n) 為平均情況；(C)(D) 超過總節點數。",
+        "vi": "Chọn (A) O(n): theo bản scan trang 522, đề hỏi độ phức tạp thời gian trong trường hợp xấu nhất khi tìm một dữ liệu trên cây nhị phân có n nút. Khi cây suy biến thành cây lệch một phía có chiều cao n, tìm kiếm xấu nhất cần O(n) (khớp mục 9-4 trang 521: xấu nhất O(n), trung bình O(log₂n), tốt nhất O(1)). (B) là trường hợp trung bình; (C), (D) vượt quá số nút."
       }
     },
     "sch-035": {
@@ -1172,11 +1173,11 @@
     },
     "sch-036": {
       "answer": 2,
-      "confidence": "low",
-      "needsReview": true,
+      "confidence": "high",
+      "needsReview": false,
       "explanation": {
-        "zh": "【掃描檔截字與假設 ⚠】原題 tr.522 頁面邊緣被截切，原檔可見陣列 `5, 7, 9, 2, 1, 4` 與問題「請問利用二元樹搜尋法找尋數值 9,必須比較多少次?」，括號內「(建立成二元搜尋樹)」為整理檔補註。AI 假設依教材第 9-4 節同數列範例（tr.521）由左至右依序插入建樹：5 為根 → 7 放 5 右子 → 9 放 7 右子 → 2 放 5 左子 → 1 放 2 左子 → 4 放 2 右子。搜尋 9：① 比 5 (9 > 5 往右) → ② 比 7 (9 > 7 往右) → ③ 比 9 (相等找到)。共比較 3 次，選 (C)。(A) 1 只比到根 5；(B) 2 只比到 7；(D) 4 過多。",
-        "vi": "[Lưu ý trang bị cắt mép ⚠ & Giả định] Chữ gốc đọc được gồm mảng `5, 7, 9, 2, 1, 4` và câu hỏi tìm `9` mất mấy lần so sánh; cụm «(建立成二元搜尋樹)» được bổ chú theo ngữ cảnh. AI giả định xây cây BST bằng cách chèn tuần tự từ trái sang phải đúng như ví dụ cùng mảng `5, 7, 9, 2, 1, 4` ở mục 9-4 (tr.521): gốc `5`, con phải `7`, con phải của `7` là `9`, con trái `2` (có con `1, 4`). Tìm `9`: ① so với `5` (`9 > 5` sang phải) → ② so với `7` (`9 > 7` sang phải) → ③ so với `9` (bằng nhau, tìm thấy). Tổng cộng **3 lần** so sánh → chọn (C)."
+        "zh": "選 (C) 3：已對照原書第 522 頁與第 9-4 節範例，將陣列 A = [5, 7, 9, 2, 1, 4] 依序建立成二元搜尋樹（5 為根；右子 7、7 的右子為 9；左子 2、2 的左右子為 1 與 4）。搜尋數值 9：① 比根 5（9 > 5 往右）→ ② 比 7（9 > 7 往右）→ ③ 比 9（相等找到）。共需比較 3 次。(A) 1 只比到 5；(B) 2 只比到 7；(D) 4 過多。",
+        "vi": "Chọn (C) 3: theo bản scan trang 522 và ví dụ mục 9-4 (tr.521), dựng cây tìm kiếm nhị phân (BST) tuần tự từ mảng `5, 7, 9, 2, 1, 4` ta có gốc `5`, con phải `7`, con phải của `7` là `9`, con trái `2` (con `1, 4`). Tìm giá trị `9`: ① so với `5` (`9 > 5` sang phải) → ② so với `7` (`9 > 7` sang phải) → ③ so với `9` (khớp, tìm thấy). Tổng cộng **3 lần** so sánh."
       }
     }
   },
