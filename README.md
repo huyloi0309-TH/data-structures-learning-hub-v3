@@ -2,7 +2,7 @@
 
 Trang web tĩnh (HTML/CSS/JS thuần, không framework, không bước build) giúp người mới học **Cấu trúc dữ liệu và Giải thuật** thông qua bài giảng trực quan, minh họa tương tác từng bước và ngân hàng **127 câu trắc nghiệm gốc** từ giáo trình *"Cấu trúc dữ liệu – dùng ngôn ngữ C"*.
 
-Toàn bộ giao diện song ngữ **繁體中文 + Tiếng Việt** (chuyển đổi tức thì giữa `中文 + Việt`, `中文`, `Việt` và lưu lựa chọn trong `localStorage`).
+Toàn bộ giao diện song ngữ **繁體中文 + Tiếng Việt** (chuyển đổi tức thì giữa `中文 + Việt`, `中文`, `Việt` và lưu lựa chọn trong `localStorage`), hỗ trợ **2 giao diện Sáng / Tối** (`tokens.css` + `theme-init.js`, tự nhận `prefers-color-scheme`) và bản in sạch (`print.css`).
 
 ## Tính năng chính
 
@@ -36,9 +36,11 @@ data-structures-learning-hub-v3/
 ├── playground/index.html       # Khu thực hành tự do tất cả mô phỏng
 ├── glossary/index.html         # Bảng thuật ngữ Trung – Việt – Anh
 ├── assets/
-│   ├── css/                    # base.css, layout.css, components.css, quiz.css, lesson.css, code-lab.css
-│   ├── data/                   # i18n.js, lessons.js, glossary.js, topics/*.js, quizzes/*.js, code/*.js
-│   └── js/                     # structures/ (thuần logic), visuals/, lesson/, pages/, shared/
+│   ├── css/                    # tokens.css, base.css, layout.css, components.css, print.css, quiz.css, lesson.css, code-lab.css, networks.css
+│   ├── data/                   # i18n.js, lessons.js, glossary.js, topics/*.js, quizzes/*.js, code/*.js, networks/*.js
+│   ├── img/                    # icons.svg (SVG sprite)
+│   └── js/                     # structures/ (thuần logic), visuals/, lesson/, pages/, shared/ (theme.js, c-highlight.js, ...)
+├── docs/                       # design-system.md, ui-audit.md, ui-review/ (before & after)
 └── tools/                      # Công cụ ngoại tuyến (extract, build, verify, test)
 ```
 
