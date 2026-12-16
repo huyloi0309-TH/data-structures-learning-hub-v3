@@ -11,7 +11,7 @@
 }
 
 .header-inner {
-  max-width: var(--container-max);
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0.5rem var(--space-3);
   display: flex;
