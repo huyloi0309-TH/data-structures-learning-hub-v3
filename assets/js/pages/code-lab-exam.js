@@ -3,6 +3,7 @@
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
 import { el, bi } from '../shared/dom.js';
+import { highlightC } from '../shared/c-highlight.js';
 import { modules } from '../../data/lessons.js';
 import { codeTopics } from '../../data/code/index.js';
 import { buildCodeExamPool, checkExercise } from '../structures/code-core.js';
@@ -126,7 +127,7 @@ function renderExam() {
       if (!hiddenMap.has(line.n)) {
         codeBox.append(el('div', { class: 'cl-line' },
           el('span', { class: 'cl-ln' }, String(line.n)),
-          el('span', { class: 'cl-code-text' }, line.code || ' ')
+          highlightC(el('span', { class: 'cl-code-text' }), line.code || ' ')
         ));
       } else {
         const slotIdx = hiddenMap.get(line.n);

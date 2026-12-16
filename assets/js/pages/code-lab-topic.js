@@ -3,6 +3,7 @@
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
 import { el, bi } from '../shared/dom.js';
+import { highlightC } from '../shared/c-highlight.js';
 import { codeTopics, codeTopicsBySlug } from '../../data/code/index.js';
 import { checkExercise } from '../structures/code-core.js';
 import { loadProgress, recordCodeExercise } from '../shared/progress.js';
@@ -45,7 +46,8 @@ function renderLearnMode() {
   const codeBox = el('div', { class: 'cl-code-wrap' });
   for (const line of topic.lines) {
     const isSel = line.n === selectedLine;
-    const btn = el('button', { type: 'button', class: 'cl-code-btn', 'aria-pressed': String(isSel) }, line.code || ' ');
+    const btn = el('button', { type: 'button', class: 'cl-code-btn', 'aria-pressed': String(isSel) });
+    highlightC(btn, line.code || ' ');
     btn.addEventListener('click', () => { selectedLine = line.n; render(); });
     codeBox.append(el('div', { class: `cl-line${isSel ? ' is-selected' : ''}` },
       el('span', { class: 'cl-ln' }, String(line.n)),
@@ -109,7 +111,7 @@ function renderFillMode(progress) {
     if (!hiddenMap.has(line.n)) {
       codeBox.append(el('div', { class: 'cl-line' },
         el('span', { class: 'cl-ln' }, String(line.n)),
-        el('span', { class: 'cl-code-text' }, line.code || ' ')
+        highlightC(el('span', { class: 'cl-code-text' }), line.code || ' ')
       ));
     } else {
       const slotIdx = hiddenMap.get(line.n);
@@ -247,7 +249,7 @@ function renderPaperMode(progress) {
     if (!hiddenMap.has(line.n)) {
       codeBox.append(el('div', { class: 'cl-line' },
         el('span', { class: 'cl-ln' }, String(line.n)),
-        el('span', { class: 'cl-code-text' }, line.code || ' ')
+        highlightC(el('span', { class: 'cl-code-text' }), line.code || ' ')
       ));
     } else {
       const slotIdx = hiddenMap.get(line.n);

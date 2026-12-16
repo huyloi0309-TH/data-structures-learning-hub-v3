@@ -3,6 +3,7 @@
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
 import { el, bi } from '../shared/dom.js';
+import { highlightC } from '../shared/c-highlight.js';
 import { modules, lessons, neighbors } from '../../data/lessons.js';
 import { codeTopicsBySlug } from '../../data/code/index.js';
 import { mountSimulation } from './sims.js';
@@ -16,9 +17,11 @@ function renderCodeCard(ex) {
       bi(a)
     ))
   );
+  const codeEl = el('code', {});
+  highlightC(codeEl, ex.code);
   return el('div', { class: 'code-card' },
     el('div', { class: 'code-card-head' }, bi(ex.title, true)),
-    el('pre', { class: 'code-pre' }, el('code', {}, ex.code)),
+    el('pre', { class: 'code-pre' }, codeEl),
     ex.annotations?.length ? ann : null
   );
 }

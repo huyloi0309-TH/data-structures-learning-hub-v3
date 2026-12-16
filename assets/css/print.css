@@ -1,0 +1,33 @@
+/* Clean print stylesheet for review and theory pages. */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --color-bg: var(--print-bg);
+    --color-surface: var(--print-bg);
+    --color-surface-alt: var(--print-surface-alt);
+    --color-text: var(--print-text);
+    --color-muted: var(--print-muted);
+    --color-border: var(--print-border);
+  }
+
+  body {
+    background: var(--print-bg);
+    color: var(--print-text);
+  }
+
+  .site-header,
+  .site-footer,
+  .net-toolbar,
+  .quiz-actions,
+  .btn,
+  .skip-link {
+    display: none !important;
+  }
+
+  .card,
+  .net-keypoints,
+  .net-concept {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

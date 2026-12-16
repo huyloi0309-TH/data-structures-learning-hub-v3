@@ -1,106 +1,167 @@
-/* Variables, reset, typography, and language switching rules. */
-:root {
-  --color-bg: #f1f4fb;
-  --color-surface: #ffffff;
-  --color-surface-alt: #eef1fb;
-  --color-text: #1a2233;
-  --color-muted: #475166;
-  --color-border: #d5dbea;
-  --color-primary: #4338ca;
-  --color-primary-dark: #3730a3;
-  --color-primary-soft: #e0e7ff;
-  --color-on-primary: #ffffff;
-  --color-on-primary-muted: #e0e7ff;
-  --color-on-primary-soft: rgba(255, 255, 255, 0.16);
-  --color-active: #15803d;      /* active / top / front element */
-  --color-highlight: #f59e0b;   /* highlighted / being compared */
-  --color-highlight-dark: #92400e;
-  --color-error: #b91c1c;       /* error / overflow / underflow */
-  --color-done: #7c3aed;        /* finished element */
-  --color-focus: #ea580c;
+/* Base reset, typography, bilingual hierarchy, and accessibility defaults. */
+@import url('tokens.css');
 
-  /* One accent color per module (used for borders and icon tiles). */
-  --mod-recursion: #7c3aed;
-  --mod-queue: #0891b2;
-  --mod-list: #16a34a;
-  --mod-tree: #d97706;
-  --mod-sorting: #db2777;
-  --mod-searching: #2563eb;
-  --net-accent: #0f766e;
-  --net-accent-dark: #115e59;
-  --net-accent-soft: #ccfbf1;
-
-  --gradient-hero: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
-  --shadow-sm: 0 1px 3px rgba(26, 34, 51, 0.1);
-  --shadow-md: 0 6px 18px rgba(26, 34, 51, 0.12);
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2.5rem;
-  --touch-size: 44px;           /* minimum height of buttons and links */
-
-  --font-body: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-code: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
-  --font-size-body: 1rem;       /* 16px */
-  --font-size-small: 0.875rem;
-  --font-size-h1: 2.4rem;
-  --font-size-h2: 1.6rem;
-  --font-size-h3: 1.2rem;
-  --line-height: 1.6;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --content-width: 960px;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
   color: var(--color-text);
   background: var(--color-bg);
+  transition: background-color var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { line-height: 1.3; margin: 0 0 var(--space-3); }
-h1 { font-size: var(--font-size-h1); }
-h2 { font-size: var(--font-size-h2); }
-h3 { font-size: var(--font-size-h3); }
-p, ul, ol { margin: 0 0 var(--space-3); }
-a { color: var(--color-primary); }
-code, pre { font-family: var(--font-code); }
+img, svg {
+  max-width: 100%;
+}
 
-:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--space-2);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+h1, .page-title {
+  font-size: clamp(1.55rem, 2.5vw, var(--text-3xl));
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.8vw, var(--text-xl));
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  z-index: 999;
+}
+
+.skip-link:focus {
+  left: var(--space-3);
+  top: var(--space-3);
 }
 
 .visually-hidden {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* Language switching: html[data-lang] is "both", "zh", or "vi". */
-.bi > .zh, .bi > .vi { display: block; }
-.bi > .vi { color: var(--color-muted); font-size: 0.92em; }
-.bi-inline > .zh, .bi-inline > .vi { display: inline; }
-html[data-lang="both"] .bi-inline > .vi::before { content: " · "; }
-html[data-lang="zh"] .vi { display: none; }
-html[data-lang="vi"] .zh { display: none; }
-html[data-lang="zh"] .bi-inline > .vi::before,
-html[data-lang="vi"] .bi-inline > .vi::before { content: none; }
-html[data-lang="vi"] .bi > .vi,
-html[data-lang="zh"] .bi > .zh { color: inherit; font-size: inherit; }
+/* Language switching & bilingual visual hierarchy */
+.bi {
+  display: block;
+}
 
-/* On colored backgrounds the second language keeps a readable color. */
-.main-nav a[aria-current="page"] .vi,
-.btn .vi,
-.lang-switch button[aria-pressed="true"] .vi,
-.hero-banner .vi { color: var(--color-on-primary-muted); }
-.btn-secondary .vi { color: var(--color-primary); }
-.btn-light .vi,
-.hero-banner .btn-light .vi { color: var(--color-primary-dark); }
+.bi > .zh,
+.bi > .vi {
+  display: block;
+}
+
+.bi:not(.bi-inline) > .zh {
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.bi:not(.bi-inline) > .vi {
+  font-size: 0.94em;
+  line-height: 1.6;
+  color: var(--color-muted);
+  margin-top: 0.2rem;
+}
+
+.bi-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.bi-inline > .zh,
+.bi-inline > .vi {
+  display: inline;
+}
+
+.bi-inline > .vi::before {
+  content: "· ";
+  opacity: 0.55;
+}
+
+html[data-lang="zh"] .bi > .vi,
+html[data-lang="zh"] [lang="vi"]:not(html) {
+  display: none !important;
+}
+
+html[data-lang="vi"] .bi > .zh,
+html[data-lang="vi"] [lang="zh-Hant"]:not(html) {
+  display: none !important;
+}
+
+html[data-lang="vi"] .bi-inline > .vi::before {
+  content: "";
+}
+
+/* Inline code & syntax highlighting tokens */
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border-radius: 5px;
+  background: var(--code-gutter);
+  color: var(--color-text);
+}
+
+.tok-kw { color: var(--code-kw); font-weight: 600; }
+.tok-type { color: var(--code-type); font-weight: 600; }
+.tok-str { color: var(--code-str); }
+.tok-num { color: var(--code-num); }
+.tok-cmt { color: var(--code-cmt); font-style: italic; }
+.tok-prep { color: var(--code-prep); font-weight: 600; }

@@ -201,10 +201,33 @@ export function mountQuiz(container, config) {
     const modMap = new Map([...modules.map(m => [m.id, m.title]), ...chapters.map(c => [c.id, c.title])]);
     const topicMap = new Map(lessons.map(l => [l.slug, l.title]));
 
-    const summaryStats = el('div', { class: 'quiz-stats-bar' },
-      el('div', { class: 'quiz-stat' }, el('strong', {}, `${result.correct}/${result.total}`), bi(t('quiz.score'), true)),
-      el('div', { class: 'quiz-stat' }, el('strong', {}, `${result.percent}%`), bi(t('quiz.accuracy'), true)),
-      el('div', { class: 'quiz-stat' }, el('strong', {}, formatTime(elapsedSec)), bi(t('quiz.elapsed'), true))
+    const r = 40;
+    const circ = 2 * Math.PI * r;
+    const offset = circ * (1 - (result.percent || 0) / 100);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const ring = document.createElementNS(svgNS, 'svg');
+    ring.setAttribute('class', 'score-ring');
+    ring.setAttribute('viewBox', '0 0 96 96');
+    ring.setAttribute('aria-hidden', 'true');
+    const c1 = document.createElementNS(svgNS, 'circle');
+    c1.setAttribute('class', 'score-ring-track');
+    c1.setAttribute('cx', '48'); c1.setAttribute('cy', '48'); c1.setAttribute('r', String(r));
+    const c2 = document.createElementNS(svgNS, 'circle');
+    c2.setAttribute('class', 'score-ring-fill');
+    c2.setAttribute('cx', '48'); c2.setAttribute('cy', '48'); c2.setAttribute('r', String(r));
+    c2.setAttribute('stroke-dasharray', circ.toFixed(1));
+    c2.setAttribute('stroke-dashoffset', offset.toFixed(1));
+    ring.append(c1, c2);
+
+    const summaryStats = el('div', { class: 'quiz-result-hero' },
+      el('div', { class: 'quiz-ring-wrap' },
+        ring,
+        el('span', { class: 'quiz-ring-label' }, `${result.percent}%`)),
+      el('div', { class: 'quiz-stats-bar', style: false },
+        el('div', { class: 'quiz-stat' }, el('strong', {}, `${result.correct}/${result.total}`), bi(t('quiz.score'), true)),
+        el('div', { class: 'quiz-stat' }, el('strong', {}, `${result.percent}%`), bi(t('quiz.accuracy'), true)),
+        el('div', { class: 'quiz-stat' }, el('strong', {}, formatTime(elapsedSec)), bi(t('quiz.elapsed'), true))
+      )
     );
 
     // Module / topic breakdown table
@@ -309,11 +332,18 @@ export function mountQuiz(container, config) {
     const optList = el('ul', { class: 'quiz-options' });
     q.displayOptions.forEach((opt, pos) => {
       let cls = 'quiz-option';
+      let stateTag = null;
       if (revealed) {
-        if (pos === q.correctPos) cls += ' is-correct';
-        else if (pos === chosen) cls += ' is-wrong';
+        if (pos === q.correctPos) {
+          cls += ' is-correct';
+          stateTag = el('span', { class: 'quiz-option-state' }, '✔ ', bi({ zh: '正確', vi: 'Đúng' }, true));
+        } else if (pos === chosen) {
+          cls += ' is-wrong';
+          stateTag = el('span', { class: 'quiz-option-state' }, '✘ ', bi({ zh: '錯誤', vi: 'Sai' }, true));
+        }
       } else if (pos === chosen) {
         cls += ' is-selected';
+        stateTag = el('span', { class: 'quiz-option-state' }, '● ', bi({ zh: '已選', vi: 'Đã chọn' }, true));
       }
       const btn = el('button', {
         type: 'button',
@@ -322,7 +352,8 @@ export function mountQuiz(container, config) {
         'aria-pressed': String(pos === chosen)
       },
         el('span', { class: 'quiz-option-key', 'aria-hidden': 'true' }, LETTERS[pos]),
-        bi(opt)
+        bi(opt),
+        stateTag
       );
       btn.addEventListener('click', () => selectOption(pos));
       optList.append(el('li', {}, btn));

@@ -8,8 +8,12 @@
 .lesson-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-2); }
 .lesson-section {
   background: var(--color-surface); border: 1px solid var(--color-border);
-  border-radius: var(--radius); padding: var(--space-4); box-shadow: var(--shadow-sm);
-  margin-bottom: var(--space-4); scroll-margin-top: var(--header-offset, 12rem);
+  border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-4); scroll-margin-top: 5rem;
+}
+.lesson-section > p,
+.lesson-section > .bi {
+  max-width: var(--prose-max);
 }
 .lesson-section h2 { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
 
@@ -19,7 +23,7 @@
 /* Code block + line annotations */
 .code-card { border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: var(--space-3); }
 .code-card-head { background: var(--color-surface-alt); padding: var(--space-2) var(--space-3); font-weight: 600; border-bottom: 1px solid var(--color-border); }
-.code-pre { margin: 0; padding: var(--space-3); background: var(--color-bg); overflow-x: auto; font-size: 0.92rem; line-height: 1.5; }
+.code-pre { margin: 0; padding: var(--space-3); background: var(--code-bg); color: var(--code-text); overflow-x: auto; font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.55; }
 .code-annotations { list-style: none; margin: 0; padding: var(--space-2) var(--space-3); display: grid; gap: var(--space-2); background: var(--color-surface); border-top: 1px solid var(--color-border); }
 .code-annotations li { display: flex; gap: var(--space-2); align-items: flex-start; }
 .code-marker {

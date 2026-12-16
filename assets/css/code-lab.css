@@ -14,8 +14,8 @@
 
 /* Code frame: horizontal scroll stays inside this box so 375px viewports never overflow. */
 .cl-code-wrap {
-  border: 2px solid var(--color-border); border-radius: var(--radius-sm);
-  background: var(--color-bg); overflow-x: auto; font-family: var(--font-code); font-size: 0.92rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  background: var(--code-bg); overflow-x: auto; font-family: var(--font-mono); font-size: 0.92rem;
 }
 .cl-line {
   display: flex; align-items: stretch; min-width: max-content; border-bottom: 1px solid var(--color-border);
@@ -23,7 +23,7 @@
 .cl-line:last-child { border-bottom: 0; }
 .cl-ln {
   flex: none; width: 2.8rem; padding: 0.35rem 0.5rem; text-align: right;
-  color: var(--color-muted); background: var(--color-surface-alt); border-right: 1px solid var(--color-border);
+  color: var(--color-muted); background: var(--code-gutter); border-right: 1px solid var(--color-border);
   user-select: none;
 }
 .cl-code-btn {
@@ -39,8 +39,8 @@
 }
 
 /* Blank slot inside code */
-.cl-line.is-blank { background: var(--color-surface); }
-.cl-line.is-blank .cl-ln { background: var(--color-highlight); color: var(--color-text); font-weight: 700; }
+.cl-line.is-blank { background: var(--color-highlight-soft); }
+.cl-line.is-blank .cl-ln { background: var(--color-highlight-soft); color: var(--color-highlight-dark); font-weight: 700; }
 .cl-slot-wrap {
   flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
   padding: 0.35rem 0.75rem; min-width: 18rem;

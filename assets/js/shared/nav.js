@@ -1,18 +1,20 @@
 // Shared header, footer, and page start-up. Every page calls initPage() once.
-import { el, bi } from './dom.js';
+import { el, bi, icon } from './dom.js';
 import { t, applyLang, applyI18n, createSwitcher } from './lang.js';
+import { createThemeToggle } from './theme.js';
 
 // The project root, found from this file's own location (works on any sub-path).
 const ROOT = new URL('../../../', import.meta.url);
+const ICONS_URL = new URL('../../img/icons.svg', import.meta.url).href;
 
 const LINKS = [
-  { key: 'nav.home', path: 'index.html' },
-  { key: 'nav.modules', path: 'modules/index.html' },
-  { key: 'nav.codelab', path: 'code-lab/index.html' },
-  { key: 'nav.playground', path: 'playground/index.html' },
-  { key: 'nav.practice', path: 'quiz/index.html' },
-  { key: 'nav.glossary', path: 'glossary/index.html' },
-  { key: 'nav.networks', path: 'networks/index.html' }
+  { key: 'nav.home', path: 'index.html', ic: 'home' },
+  { key: 'nav.modules', path: 'modules/index.html', ic: 'book' },
+  { key: 'nav.codelab', path: 'code-lab/index.html', ic: 'code' },
+  { key: 'nav.playground', path: 'playground/index.html', ic: 'play' },
+  { key: 'nav.practice', path: 'quiz/index.html', ic: 'check' },
+  { key: 'nav.glossary', path: 'glossary/index.html', ic: 'glossary' },
+  { key: 'nav.networks', path: 'networks/index.html', ic: 'network' }
 ];
 
 /** Build an absolute URL string for a project-relative path. */
@@ -22,40 +24,88 @@ export function projectUrl(path) {
 
 function isCurrent(path) {
   const target = new URL(path, ROOT).pathname;
-  const here = location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname;
-  return target === here;
+  const current = location.pathname;
+  return current === target || (path === 'index.html' && current.endsWith('/'));
 }
 
-function buildHeader() {
-  const list = el('ul');
-  for (const link of LINKS) {
-    const a = el('a', { href: projectUrl(link.path) }, bi(t(link.key), true));
-    if (isCurrent(link.path)) a.setAttribute('aria-current', 'page');
-    list.append(el('li', {}, a));
-  }
-  const brand = el('a', { class: 'brand', href: projectUrl('index.html') },
-    el('span', { class: 'brand-logo', 'aria-hidden': 'true' }, '{ }'), bi(t('site.title')));
-  const nav = el('nav', { class: 'main-nav', 'aria-label': '主選單 / Menu chính' }, list);
-  return el('div', { class: 'header-inner' }, brand, nav, createSwitcher());
-}
-
-function buildFooter() {
-  return el('div', { class: 'footer-inner' }, bi(t('footer.text')));
-}
-
-/** Keep --header-offset slightly larger than the sticky header height. */
-function syncHeaderOffset() {
+function renderHeader() {
   const header = document.getElementById('site-header');
   if (!header) return;
-  document.documentElement.style.setProperty('--header-offset', `${header.offsetHeight + 16}px`);
+  const brand = el('a', { class: 'brand', href: projectUrl('index.html') },
+    el('span', { class: 'brand-mark', 'aria-hidden': 'true' }, '{ }'),
+    el('span', { class: 'brand-text' }, bi(t('site.title'), true)));
+
+  const nav = el('nav', { class: 'nav', id: 'primary-nav', 'aria-label': '主選單 / Điều hướng chính' });
+  for (const item of LINKS) {
+    const attrs = { href: projectUrl(item.path), class: 'nav-link' };
+    if (isCurrent(item.path)) attrs['aria-current'] = 'page';
+    nav.append(el('a', attrs, icon(item.ic, 'icon nav-icon'), bi(t(item.key), true)));
+  }
+
+  const menuBtn = el('button', {
+    type: 'button',
+    class: 'nav-toggle',
+    'aria-expanded': 'false',
+    'aria-controls': 'primary-nav',
+    'aria-label': '選單 / Menu'
+  }, icon('menu'));
+
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    const use = menuBtn.querySelector('use');
+    if (use) use.setAttribute('href', `${ICONS_URL}#i-${open ? 'close' : 'menu'}`);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      nav.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      const use = menuBtn.querySelector('use');
+      if (use) use.setAttribute('href', `${ICONS_URL}#i-menu`);
+      menuBtn.focus();
+    }
+  });
+
+  const controls = el('div', { class: 'header-controls' },
+    createSwitcher(),
+    createThemeToggle(ICONS_URL),
+    menuBtn
+  );
+
+  header.replaceChildren(el('div', { class: 'header-inner' }, brand, nav, controls));
 }
 
-/** Render header and footer, apply the saved language, fill data-i18n text. */
+function renderFooter() {
+  const footer = document.getElementById('site-footer');
+  if (!footer) return;
+  footer.replaceChildren(el('div', { class: 'footer-inner' }, bi(t('site.footer'))));
+}
+
+function initReveal() {
+  if (typeof IntersectionObserver === 'undefined') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const targets = document.querySelectorAll('.card, .lesson-section, .net-concept');
+  if (!targets.length) return;
+  const io = new IntersectionObserver(entries => {
+    for (const ent of entries) {
+      if (ent.isIntersecting) {
+        ent.target.classList.add('is-visible');
+        io.unobserve(ent.target);
+      }
+    }
+  }, { threshold: 0.05 });
+  targets.forEach(t => {
+    t.classList.add('reveal');
+    io.observe(t);
+  });
+}
+
+/** Call once per page after its DOM exists. */
 export function initPage() {
-  document.getElementById('site-header')?.replaceChildren(buildHeader());
-  document.getElementById('site-footer')?.replaceChildren(buildFooter());
+  renderHeader();
+  renderFooter();
   applyI18n();
   applyLang();
-  syncHeaderOffset();
-  window.addEventListener('resize', syncHeaderOffset);
+  initReveal();
 }
