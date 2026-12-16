@@ -36,7 +36,10 @@ All colors, typography, spacing, radii, shadows, and motion timings are defined 
 
 ## 2. Shared Components
 
-- **Theme Switcher (`theme-init.js` + `theme.js`)**: Sets `data-theme` in `<head>` before first paint (zero FOUC), defaults to `prefers-color-scheme`, persists in `localStorage` (`ds-hub-theme-v1`).
+- **Theme Switcher (`theme-init.js` + `theme.js`)**: Sets `data-theme` in `<head>` before first paint (zero FOUC), defaults to `prefers-color-scheme`, persists in `localStorage` (`dshub-theme`), updates `<meta name="theme-color">`, paired with SVG favicon (`assets/img/favicon.svg`).
+- **Language Switcher (`lang.js` + `dom.js` + `i18n.js`)**: 4-mode segmented control (`中+越`, `中文`, `Việt`, `EN`), with `EN` translating all UI chrome while preserving source-accurate `zh`/`vi` quiz & textbook content.
+- **Lesson Reading Bar & Sticky TOC (`lesson/renderer.js` + `lesson.css`)**: Top 3px scroll progress bar, wide-screen sticky 6-section outline (`>= 1060px`), and accent left-bordered Definition callouts.
+- **Code Lab Frame & Segmented Modes (`code-lab-topic.js` + `code-lab.css`)**: Compact topic header, pill segmented mode tabs, and `.cl-code-head` bar with filename + Copy button.
 - **SVG Icon Sprite (`assets/img/icons.svg`)**: 18 thin-stroke icons (`#i-home`, `#i-book`, `#i-code`, `#i-play`, `#i-check`, `#i-glossary`, `#i-network`, `#i-sun`, `#i-moon`, `#i-menu`, `#i-close`, `#i-alert`, `#i-recursion`, `#i-queue`, `#i-list`, `#i-tree`, `#i-sorting`, `#i-searching`).
 - **C Syntax Highlighter (`assets/js/shared/c-highlight.js`)**: Pure DOM tokenizer for keywords, types, preprocessor directives, strings, numbers, and comments.
 - **Print Stylesheet (`assets/css/print.css`)**: Clean black-on-white output hiding navigation, buttons, and toolbars.
