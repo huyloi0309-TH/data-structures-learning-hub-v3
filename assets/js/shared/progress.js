@@ -1,7 +1,11 @@
 // LocalStorage persistence for quiz progress, wrong/flagged questions, and exam history.
 // Every storage operation is wrapped in try/catch so private-browsing modes never crash.
 
-const KEY = 'dshub-quiz-progress-v1';
+const KEYS = {
+  ds: 'dshub-quiz-progress-v1',
+  net: 'net:quiz-progress-v1'
+};
+const storageKey = subject => KEYS[subject] || KEYS.ds;
 
 const EMPTY = () => ({
   answered: {},    // { [questionId]: { correct: boolean, lastAt: number } }
@@ -13,9 +17,9 @@ const EMPTY = () => ({
   codeLab: { completed: {}, attempts: {}, history: [], bestPercent: 0 }
 });
 
-export function loadProgress() {
+export function loadProgress(subject = 'ds') {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(storageKey(subject));
     if (!raw) return EMPTY();
     const parsed = JSON.parse(raw);
     const cl = parsed.codeLab && typeof parsed.codeLab === 'object' ? parsed.codeLab : {};
@@ -62,61 +66,61 @@ export function clearCodeProgress() {
   return state;
 }
 
-/** Mark a lesson slug as visited in localStorage. */
-export function markLessonVisited(slug) {
-  const state = loadProgress();
+/** Mark a lesson slug or chapter id as visited in localStorage. */
+export function markLessonVisited(slug, subject = 'ds') {
+  const state = loadProgress(subject);
   if (!state.visitedLessons.includes(slug)) {
     state.visitedLessons.push(slug);
-    saveProgress(state);
+    saveProgress(state, subject);
   }
   return state;
 }
 
-export function saveProgress(state) {
+export function saveProgress(state, subject = 'ds') {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(storageKey(subject), JSON.stringify(state));
     return true;
   } catch {
     return false;
   }
 }
 
-export function clearProgress() {
+export function clearProgress(subject = 'ds') {
   const fresh = EMPTY();
-  try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+  try { localStorage.removeItem(storageKey(subject)); } catch { /* ignore */ }
   return fresh;
 }
 
 /** Record a single answered question (used immediately in Practice mode or on Exam submit). */
-export function recordAnswer(questionId, isCorrect) {
-  const state = loadProgress();
+export function recordAnswer(questionId, isCorrect, subject = 'ds') {
+  const state = loadProgress(subject);
   state.answered[questionId] = { correct: Boolean(isCorrect), lastAt: Date.now() };
   const wrongSet = new Set(state.wrongIds);
   if (isCorrect) wrongSet.delete(questionId);
   else wrongSet.add(questionId);
   state.wrongIds = [...wrongSet];
-  saveProgress(state);
+  saveProgress(state, subject);
   return state;
 }
 
 /** Toggle bookmark flag on a question id. Returns updated boolean flagged state. */
-export function toggleFlag(questionId) {
-  const state = loadProgress();
+export function toggleFlag(questionId, subject = 'ds') {
+  const state = loadProgress(subject);
   const set = new Set(state.flaggedIds);
   const nowFlagged = !set.has(questionId);
   if (nowFlagged) set.add(questionId);
   else set.delete(questionId);
   state.flaggedIds = [...set];
-  saveProgress(state);
+  saveProgress(state, subject);
   return nowFlagged;
 }
 
 /** Save a completed attempt summary and update bestPercent. */
-export function recordAttempt(entry) {
-  const state = loadProgress();
+export function recordAttempt(entry, subject = 'ds') {
+  const state = loadProgress(subject);
   state.history.unshift({ ...entry, date: Date.now() });
   if (state.history.length > 30) state.history.length = 30;
   if (entry.percent > state.bestPercent) state.bestPercent = entry.percent;
-  saveProgress(state);
+  saveProgress(state, subject);
   return state;
 }

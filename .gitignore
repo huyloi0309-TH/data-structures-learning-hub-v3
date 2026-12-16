@@ -1,4 +1,5 @@
 ﻿tools/generated/tmp/
+sources/
 node_modules/
 *.log
 Thumbs.db

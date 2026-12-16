@@ -33,20 +33,23 @@ export function buildSessionQuestions(questions, opts = {}) {
   return pool.map(q => {
     const tagged = q.options.map((opt, origIndex) => ({ ...opt, origIndex }));
     const displayOptions = shuffleOptions ? shuffle(tagged, rng) : tagged;
-    const correctPos = displayOptions.findIndex(o => o.origIndex === q.answer);
+    const correctPos = typeof q.answer === 'string'
+      ? displayOptions.findIndex(o => o.key === q.answer)
+      : displayOptions.findIndex(o => o.origIndex === q.answer);
     if (correctPos < 0) throw new Error(`Question ${q.id}: invalid answer index ${q.answer}`);
     return { ...q, displayOptions, correctPos };
   });
 }
 
-/** Filter questions by scope: 'all-book', 'module', 'topic', 'wrong', 'flagged'. */
+/** Filter questions by scope: 'all-book', 'module', 'topic', 'chapter', 'wrong', 'flagged'. */
 export function filterQuestions(allQuestions, lessons, scope = {}) {
   const { type = 'all-book', value = '', includeAi = false, wrongIds = [], flaggedIds = [] } = scope;
   const topicToModule = new Map(lessons.map(l => [l.slug, l.module]));
-  const base = includeAi ? allQuestions : allQuestions.filter(q => q.source === 'book');
-  if (type === 'all-book') return allQuestions.filter(q => q.source === 'book');
+  const base = includeAi ? allQuestions : allQuestions.filter(q => q.source !== 'ai');
+  if (type === 'all-book') return allQuestions.filter(q => q.source !== 'ai');
   if (type === 'module') return base.filter(q => topicToModule.get(q.topic) === value);
   if (type === 'topic') return base.filter(q => q.topic === value);
+  if (type === 'chapter') return base.filter(q => q.chapter === value);
   if (type === 'wrong') {
     const set = new Set(wrongIds);
     return allQuestions.filter(q => set.has(q.id));
@@ -83,14 +86,15 @@ export function gradeSession(sessionQuestions, choices, lessons = []) {
         correctOption: q.displayOptions[q.correctPos]
       });
     }
-    const mod = topicToModule.get(q.topic) || 'other';
+    const mod = topicToModule.get(q.topic) || q.chapter || 'other';
     byModule[mod] = byModule[mod] || { total: 0, correct: 0 };
     byModule[mod].total++;
     if (isCorrect) byModule[mod].correct++;
 
-    byTopic[q.topic] = byTopic[q.topic] || { total: 0, correct: 0 };
-    byTopic[q.topic].total++;
-    if (isCorrect) byTopic[q.topic].correct++;
+    const topicKey = q.topic || q.chapter || 'other';
+    byTopic[topicKey] = byTopic[topicKey] || { total: 0, correct: 0 };
+    byTopic[topicKey].total++;
+    if (isCorrect) byTopic[topicKey].correct++;
   }
 
   const total = sessionQuestions.length;

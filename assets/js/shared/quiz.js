@@ -6,9 +6,13 @@ import { projectUrl } from './nav.js';
 import { LETTERS, buildSessionQuestions, gradeSession, formatTime } from '../structures/quiz-core.js';
 import { loadProgress, recordAnswer, toggleFlag, recordAttempt } from './progress.js';
 
-/** Build a link or "coming soon" badge for a question's theory lesson. */
-function theoryControl(topicSlug, lessons) {
-  const lesson = lessons.find(l => l.slug === topicSlug);
+/** Build a link or "coming soon" badge for a question's theory lesson or chapter. */
+function theoryControl(q, lessons, subject) {
+  if (subject === 'net' && q.chapter) {
+    return el('a', { class: 'btn btn-secondary', href: projectUrl(`networks/chapter.html#${q.chapter}`) },
+      bi(t('quiz.viewTheory'), true));
+  }
+  const lesson = lessons.find(l => l.slug === q.topic);
   if (!lesson) return null;
   if (lesson.status === 'done') {
     return el('a', { class: 'btn btn-secondary', href: projectUrl(`lessons/${lesson.slug}.html`) },
@@ -18,17 +22,48 @@ function theoryControl(topicSlug, lessons) {
 }
 
 /** Build the status badges shown on every question (AI note, review warning, supplement). */
-function questionBadges(q) {
-  const wrap = el('div', { class: 'quiz-badges' },
-    el('span', { class: 'badge badge-ai' }, bi(t('quiz.aiNote'), true)),
-    q.page ? el('span', { class: 'badge' }, `${q.id} · tr.${q.page}`) : el('span', { class: 'badge' }, q.id)
-  );
+function questionBadges(q, subject) {
+  const wrap = el('div', { class: 'quiz-badges' });
+  if (subject !== 'net') {
+    wrap.append(el('span', { class: 'badge badge-ai' }, bi(t('quiz.aiNote'), true)));
+  }
+  wrap.append(q.page ? el('span', { class: 'badge' }, `${q.id} · tr.${q.page}`) : el('span', { class: 'badge' }, q.id));
   if (q.source === 'ai') {
     wrap.append(el('span', { class: 'badge badge-supp' }, bi(t('quiz.aiSupplement'), true)));
   }
   if (q.confidence === 'low' || q.needsReview) {
     wrap.append(el('span', { class: 'badge badge-warn' }, '⚠ ', bi(t('quiz.reviewWarn'), true)));
   }
+  return wrap;
+}
+
+/** Render explanation block: supports DS single explanation and Network per-option analysis. */
+function renderExplanation(q) {
+  const wrap = el('div', { class: 'quiz-explanation' });
+  if (q.needsReview && q.reviewNote) {
+    const srcText = q.sourceAnswer && q.sourceAnswer !== q.answer
+      ? { zh: `原書解答表：${q.sourceAnswer}。`, vi: `Đáp án theo bảng của sách: ${q.sourceAnswer}. ` }
+      : null;
+    wrap.append(el('div', { class: 'notice' },
+      srcText ? [bi(srcText, true), ' '] : '',
+      bi(q.reviewNote)));
+  }
+  if (q.optionAnalysis) {
+    const list = el('ul', { class: 'quiz-analysis-list' });
+    q.displayOptions.forEach((opt, pos) => {
+      const text = q.optionAnalysis[opt.key];
+      if (!text) return;
+      const isOk = pos === q.correctPos;
+      list.append(el('li', { class: isOk ? 'is-ok' : 'is-bad' },
+        el('strong', {}, `${isOk ? '✔' : '✘'} (${LETTERS[pos]}) `),
+        bi(text)));
+    });
+    wrap.append(list);
+    if (q.tip) wrap.append(el('p', { class: 'quiz-tip' }, '💡 ', bi(q.tip)));
+    if (q.theoryLink) wrap.append(el('p', { class: 'quiz-theory-ref' }, '📖 ', bi(q.theoryLink)));
+    return wrap;
+  }
+  if (q.explanation) wrap.append(bi(q.explanation));
   return wrap;
 }
 
@@ -49,6 +84,8 @@ export function mountQuiz(container, config) {
     questions,
     lessons = [],
     modules = [],
+    chapters = [],
+    subject = 'ds',
     mode = 'practice',
     shuffleQuestions = true,
     shuffleOptions = true,
@@ -106,7 +143,7 @@ export function mountQuiz(container, config) {
     choices.set(q.id, pos);
     if (mode === 'practice') {
       const ok = pos === q.correctPos;
-      recordAnswer(q.id, ok);
+      recordAnswer(q.id, ok, subject);
       announce(ok ? t('quiz.correct') : t('quiz.wrong'));
     }
     render();
@@ -121,7 +158,7 @@ export function mountQuiz(container, config) {
     const result = gradeSession(session, choices, lessons);
     if (mode === 'exam') {
       for (const q of session) {
-        if (choices.has(q.id)) recordAnswer(q.id, choices.get(q.id) === q.correctPos);
+        if (choices.has(q.id)) recordAnswer(q.id, choices.get(q.id) === q.correctPos, subject);
       }
     }
     recordAttempt({
@@ -131,7 +168,7 @@ export function mountQuiz(container, config) {
       total: result.total,
       percent: result.percent,
       seconds: elapsedSec
-    });
+    }, subject);
     renderResult(result, elapsedSec);
   }
 
@@ -141,6 +178,7 @@ export function mountQuiz(container, config) {
     const key = e.key.toUpperCase();
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, A: 0, B: 1, C: 2, D: 3 };
     if (key in map) {
+      if (map[key] >= session[index].displayOptions.length) return;
       e.preventDefault();
       selectOption(map[key]);
     } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
@@ -160,7 +198,7 @@ export function mountQuiz(container, config) {
   }
 
   function renderResult(result, elapsedSec) {
-    const modMap = new Map(modules.map(m => [m.id, m.title]));
+    const modMap = new Map([...modules.map(m => [m.id, m.title]), ...chapters.map(c => [c.id, c.title])]);
     const topicMap = new Map(lessons.map(l => [l.slug, l.title]));
 
     const summaryStats = el('div', { class: 'quiz-stats-bar' },
@@ -199,15 +237,15 @@ export function mountQuiz(container, config) {
           ? [el('strong', {}, `(${LETTERS[item.chosenPos]}) `), bi(item.chosenOption, true)]
           : [bi(t('quiz.unanswered'), true)];
         const correctText = [el('strong', {}, `(${LETTERS[item.correctPos]}) `), bi(item.correctOption, true)];
-        const topicTitle = topicMap.get(q.topic);
+        const topicTitle = topicMap.get(q.topic) || modMap.get(q.chapter);
         const card = el('article', { class: 'quiz-wrong-item' },
-          questionBadges(q),
+          questionBadges(q, subject),
           el('div', { class: 'quiz-stem' }, bi(q.question)),
           q.code ? el('pre', { class: 'quiz-code' }, el('code', {}, q.code)) : null,
           el('p', {}, el('strong', {}, bi(t('quiz.yourAnswer'), true), ': '), ...chosenText),
           el('p', {}, el('strong', {}, bi(t('quiz.correctAnswer'), true), ': '), ...correctText),
-          el('div', { class: 'quiz-explanation' }, el('strong', {}, bi(t('quiz.explanation'), true), ': '), bi(q.explanation)),
-          topicTitle ? el('div', { class: 'quiz-actions' }, theoryControl(q.topic, lessons)) : null
+          renderExplanation(q),
+          topicTitle ? el('div', { class: 'quiz-actions' }, theoryControl(q, lessons, subject)) : null
         );
         wrongSection.append(card);
       }
@@ -250,7 +288,7 @@ export function mountQuiz(container, config) {
     const q = session[index];
     const chosen = choices.has(q.id) ? choices.get(q.id) : null;
     const revealed = mode === 'practice' && chosen !== null;
-    const progressState = loadProgress();
+    const progressState = loadProgress(subject);
     const isFlagged = progressState.flaggedIds.includes(q.id);
 
     // Top bar: counter, timer (exam), flag button
@@ -259,7 +297,7 @@ export function mountQuiz(container, config) {
       class: `btn btn-secondary btn-flag${isFlagged ? ' is-flagged' : ''}`,
       'aria-pressed': String(isFlagged)
     }, isFlagged ? '★ ' : '☆ ', bi(t(isFlagged ? 'quiz.flagged' : 'quiz.flag'), true));
-    flagBtn.addEventListener('click', () => { toggleFlag(q.id); render(); });
+    flagBtn.addEventListener('click', () => { toggleFlag(q.id, subject); render(); });
 
     const topBar = el('div', { class: 'quiz-topbar' },
       el('strong', {}, `${index + 1} / ${session.length}`),
@@ -298,8 +336,8 @@ export function mountQuiz(container, config) {
         el('div', { class: 'quiz-feedback-title' },
           bi(t(ok ? 'quiz.correct' : 'quiz.wrong'), true),
           ok ? '' : [' — ', bi(t('quiz.correctAnswer'), true), `: (${LETTERS[q.correctPos]})`]),
-        el('div', { class: 'quiz-explanation' }, bi(q.explanation)),
-        compact ? null : el('div', { class: 'quiz-actions' }, theoryControl(q.topic, lessons))
+        renderExplanation(q),
+        compact ? null : el('div', { class: 'quiz-actions' }, theoryControl(q, lessons, subject))
       );
     }
 
@@ -354,7 +392,7 @@ export function mountQuiz(container, config) {
     }
 
     const card = el('article', { class: 'card' },
-      questionBadges(q),
+      questionBadges(q, subject),
       el('div', { class: 'quiz-stem' }, bi(q.question)),
       q.code ? el('pre', { class: 'quiz-code' }, el('code', {}, q.code)) : null,
       optList,
