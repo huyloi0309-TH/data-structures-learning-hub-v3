@@ -4,6 +4,7 @@ import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
 import { el, bi } from '../shared/dom.js';
 import { modules, lessons, neighbors } from '../../data/lessons.js';
+import { codeTopicsBySlug } from '../../data/code/index.js';
 import { mountSimulation } from './sims.js';
 import { mountQuiz } from '../shared/quiz.js';
 import { markLessonVisited } from '../shared/progress.js';
@@ -137,10 +138,14 @@ export async function renderLesson(slug) {
 
   // 6. Practice & Knowledge Check (mini-quiz using shared quiz.js)
   const quizHost = el('div', {});
+  const codeAction = codeTopicsBySlug[slug]
+    ? el('a', { class: 'btn btn-primary', href: projectUrl(`code-lab/topic.html?topic=${slug}`) }, bi(t('codelab.practiceBtn'), true))
+    : el('span', { class: 'badge badge-soon' }, bi(t('codelab.soon'), true));
   const secQuiz = el('section', { class: 'lesson-section', id: 'sec-quiz' },
     el('h2', {}, bi(t('lesson.sec.quiz'), true)),
     el('div', { class: 'quiz-actions' },
-      el('a', { class: 'btn btn-secondary', href: projectUrl(`quiz/index.html?topic=${slug}&mode=practice`) }, bi(t('lesson.doTopicQuiz'), true))
+      el('a', { class: 'btn btn-secondary', href: projectUrl(`quiz/index.html?topic=${slug}&mode=practice`) }, bi(t('lesson.doTopicQuiz'), true)),
+      codeAction
     ),
     quizHost
   );

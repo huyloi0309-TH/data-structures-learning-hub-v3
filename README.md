@@ -8,6 +8,7 @@ Toàn bộ giao diện song ngữ **繁體中文 + Tiếng Việt** (chuyển đ
 
 - **6 chương · 24 bài học (`lessons/*.html`):** Đệ quy (6), Hàng đợi (2), Danh sách (4), Cây (3), Sắp xếp (5), Tìm kiếm (4). Mỗi bài gồm: Định nghĩa, Đặc điểm, Minh họa tương tác từng bước (`Back / Next / Auto / Reset`, phím `← / → / Space`), Code C có chú thích từng dòng, Bảng so sánh, Độ phức tạp, Ứng dụng thực tế và Quiz nhỏ cuối bài.
 - **Luyện tập & Thi thử (`quiz/index.html`):** Đủ 127 câu gốc có đáp án và lời giải song ngữ (kèm 2 câu bổ sung tách riêng), lọc theo chương / chủ đề / câu sai / câu đánh dấu, 2 chế độ Luyện tập & Thi thử đếm ngược, trộn câu và trộn A–D giữ đúng đáp án, phím tắt `1–4 / A–D / ← / → / Enter`, lưu tiến độ `localStorage`.
+- **Chuyên khu Code Lab (`code-lab/index.html`):** 18 chủ đề code C đầy đủ với **90 bài tập điền 1–3 dòng thiếu** (3 chế độ: Học code từng dòng, Điền dòng thiếu + tự chấm biến thể tương đương, Viết tay trên giấy) và trang Thi thử Code Lab (`code-lab/exam.html`).
 - **Thực hành tự do (`playground/index.html`):** Gom toàn bộ 24 mô phỏng trực quan vào một chỗ.
 - **Thuật ngữ (`glossary/index.html`):** Tra cứu tức thì thuật ngữ Trung – Việt – Anh.
 
@@ -29,11 +30,12 @@ data-structures-learning-hub-v3/
 ├── modules/index.html          # Danh sách 6 chương, 24 bài học
 ├── lessons/<slug>.html         # 24 trang bài học (sinh từ _template.html)
 ├── quiz/index.html             # Hệ thống Luyện tập & Thi thử 127 câu
+├── code-lab/                   # Code Lab: index.html, topic.html, exam.html
 ├── playground/index.html       # Khu thực hành tự do tất cả mô phỏng
 ├── glossary/index.html         # Bảng thuật ngữ Trung – Việt – Anh
 ├── assets/
-│   ├── css/                    # base.css, layout.css, components.css, quiz.css, lesson.css
-│   ├── data/                   # i18n.js, lessons.js, glossary.js, topics/*.js, quizzes/*.js
+│   ├── css/                    # base.css, layout.css, components.css, quiz.css, lesson.css, code-lab.css
+│   ├── data/                   # i18n.js, lessons.js, glossary.js, topics/*.js, quizzes/*.js, code/*.js
 │   └── js/                     # structures/ (thuần logic), visuals/, lesson/, pages/, shared/
 └── tools/                      # Công cụ ngoại tuyến (extract, build, verify, test)
 ```
@@ -42,8 +44,11 @@ data-structures-learning-hub-v3/
 
 1. **Thêm / sửa câu hỏi:** chỉnh sửa `tools/answers.json` (và `tools/topic-map.json`), sau đó chạy `python tools/build-data.py` để tự động tái tạo `assets/data/quizzes/*.js` và `assets/data/quizzes/index.js`.
 2. **Thêm bài học mới:** khai báo trong `tools/topic-map.json`, tạo file dữ liệu lý thuyết ở `assets/data/topics/<slug>.js`, đăng ký mô phỏng trong `assets/js/lesson/sims.js` (nếu là kiểu mới), rồi chạy `python tools/build-data.py`.
-3. **Kiểm tra trước khi commit:**
+3. **Thêm chủ đề / bài tập Code Lab mới:** tạo file `assets/data/code/<slug>.js` (gồm `lines` với chú thích song ngữ và ít nhất 5 `exercises` đủ `level` 1–3, ghi rõ `source: "book"` hoặc `"ai"`), đăng ký vào `assets/data/code/index.js` và thêm hàm kiểm thử vào `tools/verify-code.mjs`.
+4. **Kiểm tra trước khi commit:**
    ```bash
+   node tools/verify-code.mjs
+   node tools/test-codelab.mjs
    node tools/check-data.mjs
    node tools/check-links.mjs
    node tools/test-quiz.mjs

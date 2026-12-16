@@ -19,7 +19,7 @@ export const codeTopic = {
   exercises: [
     {
       id: 'fact-ex1', level: 1, hidden: [2],
-      answers: [['if (n <= 1) return 1;', 'if (n == 1) return 1;', 'if (n <= 1) { return 1; }', 'if (n == 1 || n == 0) return 1;']],
+      answers: [['if (n <= 1) return 1;', 'if (n == 0 || n == 1) return 1;', 'if (n <= 1) { return 1; }', 'if (n == 1 || n == 0) return 1;']],
       hint: { zh: '寫出階乘遞迴的終止條件（n 為 1 或 ≤ 1）。', vi: 'Viết điều kiện dừng của đệ quy giai thừa khi n <= 1 hoặc n == 1.' },
       explanation: { zh: '階乘必須設定 n <= 1（或 n == 1）作為終止條件，否則會無限呼叫負數。', vi: 'Hàm cần mốc dừng `if (n <= 1) return 1;` để không gọi vô hạn xuống số âm.' },
       commonMistakes: [{ zh: '漏寫 return 或寫成 n = 1（賦值而非比較）。', vi: 'Quên return hoặc viết nhầm `n = 1` thay vì `n == 1`.' }]
@@ -34,7 +34,7 @@ export const codeTopic = {
     {
       id: 'fact-ex3', level: 2, hidden: [2, 3],
       answers: [
-        ['if (n <= 1) return 1;', 'if (n == 1) return 1;', 'if (n <= 1) { return 1; }'],
+        ['if (n <= 1) return 1;', 'if (n == 0 || n == 1) return 1;', 'if (n <= 1) { return 1; }'],
         ['else return n * fact(n - 1);', 'return n * fact(n - 1);']
       ],
       hint: { zh: '補齊遞迴函數的兩個核心：終止條件與自我呼叫。', vi: 'Điền đủ 2 phần lõi: điều kiện dừng và lời gọi đệ quy.' },
@@ -54,7 +54,7 @@ export const codeTopic = {
     {
       id: 'fact-ex5', level: 3, hidden: [2, 3, 7],
       answers: [
-        ['if (n <= 1) return 1;', 'if (n == 1) return 1;'],
+        ['if (n <= 1) return 1;', 'if (n == 0 || n == 1) return 1;'],
         ['else return n * fact(n - 1);', 'return n * fact(n - 1);'],
         ['for (int i = n; i >= 1; i--) Result *= i;', 'for (int i = n; i >= 1; i--) Result = Result * i;', 'for (int i = 1; i <= n; i++) Result *= i;']
       ],

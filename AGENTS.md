@@ -83,7 +83,9 @@ data-structures-learning-hub-v3/
 │       ├── lessons.js        # lesson registry (generated from tools/topic-map.json)
 │       ├── glossary.js       # glossary terms
 │       ├── topics/           # one theory file per topic (recursion.js)
-│       └── quizzes/          # one quiz file per topic (recursion-quiz.js)
+│       ├── quizzes/          # one quiz file per topic (recursion-quiz.js)
+│       └── code/             # Code Lab C topics & exercises (factorial.js, index.js)
+├── code-lab/                 # Code Lab (index.html, topic.html, exam.html)
 └── tools/                    # offline scripts, never loaded by the website
     ├── source/               # the original .docx
     ├── extract-docx.py       # docx → tools/generated/ (raw.txt, questions.json, topics.json)
@@ -91,7 +93,9 @@ data-structures-learning-hub-v3/
     ├── topic-map.json        # question → topic mapping (by source page)
     ├── answers.json          # AI-made answers and explanations
     ├── verify-answers.mjs    # checks computed answers by simulation
-    ├── check-data.mjs        # validates registry, quizzes, bilingual fields
+    ├── verify-code.mjs       # compiles Code Lab C topics & variants with GCC
+    ├── test-codelab.mjs      # unit tests for Code Lab matching & exam pool
+    ├── check-data.mjs        # validates registry, quizzes, Code Lab, bilingual fields
     ├── check-links.mjs       # validates paths and rule violations
     └── data-issues.md        # errors and doubts found in the source
 ```
@@ -136,6 +140,7 @@ Update this table whenever a lesson is finished. The website reads `assets/data/
 | Sorting (5 lessons) | Done |
 | Searching (4 lessons) | Done |
 | Full mock exam, glossary, playground (M4) | Done |
+| Code Lab (18 C topics, 90 exercises, exam) | Done |
 
 Statuses: `Not started` → `Planned` → `In progress` → `Done`. A lesson is `Done` only after the checklist in section 11 passes.
 

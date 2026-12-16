@@ -24,7 +24,7 @@ export const codeTopic = {
     },
     {
       id: 'seq-ex2', level: 1, hidden: [3],
-      answers: [['if (list[i] == key)', 'if (list[i] == key) {', 'if(list[i]==key)']],
+      answers: [['if (list[i] == key)', 'if(list[i]==key)']],
       hint: { zh: '比對陣列第 i 項是否等於搜尋鍵值 key。', vi: 'So sánh `list[i]` với `key` bằng toán tử `==`.' },
       explanation: { zh: '注意使用雙等號 `==` 做相等比較。', vi: 'Dùng `==` để so sánh bằng, không dùng `=`.' },
       commonMistakes: [{ zh: '寫成 `list[i] = key`（賦值永遠為真，除非 key==0）。', vi: 'Viết nhầm `=` thay vì `==`.' }]
@@ -40,7 +40,7 @@ export const codeTopic = {
       id: 'seq-ex4', level: 2, hidden: [3, 4],
       answers: [
         ['if (list[i] == key)'],
-        ['return i + 1;', 'return i;']
+        ['return i + 1;', 'return (i + 1);']
       ],
       hint: { zh: '補齊比對條件與找到後的立即回傳。', vi: 'Điền điều kiện so sánh và lệnh `return` khi tìm thấy.' },
       explanation: { zh: '找到後立即 return 提早結束，不必掃完剩餘資料。', vi: 'Tìm thấy thì `return` ngay để dừng hàm.' },

@@ -4,6 +4,7 @@ import { applyLang, t } from '../shared/lang.js';
 import { el, bi } from '../shared/dom.js';
 import { modules, lessons, lessonsOf } from '../../data/lessons.js';
 import { bookQuestions } from '../../data/quizzes/index.js';
+import { codeTopics } from '../../data/code/index.js';
 import { loadProgress } from '../shared/progress.js';
 
 const progress = loadProgress();
@@ -42,4 +43,13 @@ document.getElementById('stats').replaceChildren(
   stat(`${totalQuizDone}/${bookQuestions.length}`, 'home.stat.questions'));
 document.getElementById('roadmap').replaceChildren(...modules.map(roadmapItem));
 document.getElementById('start-link').href = projectUrl('modules/index.html');
+document.getElementById('codelab-hero-link').href = projectUrl('code-lab/index.html');
+document.getElementById('codelab-card-link').href = projectUrl('code-lab/index.html');
+const totalCodeEx = codeTopics.reduce((s, tp) => s + tp.exercises.length, 0);
+const doneCodeEx = codeTopics.reduce((s, tp) =>
+  s + tp.exercises.filter(ex => progress.codeLab?.exercises?.[ex.id]?.passed).length, 0);
+document.getElementById('codelab-home-meta').replaceChildren(bi({
+  zh: `${codeTopics.length} 個主題 · 已完成 ${doneCodeEx}/${totalCodeEx} 題練習`,
+  vi: `${codeTopics.length} chủ đề · Đã hoàn thành ${doneCodeEx}/${totalCodeEx} bài tập`
+}, true));
 applyLang();

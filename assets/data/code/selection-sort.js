@@ -19,7 +19,7 @@ export const codeTopic = {
   exercises: [
     {
       id: 'sel-ex1', level: 1, hidden: [3],
-      answers: [['int Min = i;', 'Min = i;']],
+      answers: [['int Min = i;', 'int Min=i;']],
       hint: { zh: '每輪開始時，先把最小值索引 Min 設為哪裡？', vi: 'Đầu mỗi vòng, khởi tạo chỉ số `Min` bằng vị trí nào?' },
       explanation: { zh: '設 Min = i 作為本輪未排序區間的初始比較基準。', vi: 'Đặt `Min = i` làm mốc nhỏ nhất ban đầu của đoạn chưa sắp.' },
       commonMistakes: [{ zh: '設成 `Min = 0` 會重複選到已排好的前段最小值。', vi: 'Đặt `Min = 0` sẽ chọn nhầm phần tử đã cố định ở đầu.' }]
