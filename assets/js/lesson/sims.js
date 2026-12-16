@@ -1,11 +1,16 @@
 // Simulation registry: maps sim.type in topic data to its visual mount function.
 import { mountCallStackSim, mountFibTreeSim, mountGcdSim, mountHanoiSim } from '../visuals/recursion-view.js';
+import { mountQueueSim, mountArrayShiftSim, mountMemoryFitSim, mountLinkedListSim } from '../visuals/queue-list-view.js';
 
 export const SIM_REGISTRY = {
   'call-stack': mountCallStackSim,
   'fib-tree': mountFibTreeSim,
   'gcd-steps': mountGcdSim,
-  'hanoi': mountHanoiSim
+  'hanoi': mountHanoiSim,
+  'queue': mountQueueSim,
+  'array-shift': mountArrayShiftSim,
+  'memory-fit': mountMemoryFitSim,
+  'linked-list': mountLinkedListSim
 };
 
 /** Mount the registered simulation for a topic into `host`. */

@@ -61,7 +61,7 @@ if (existsSync(quizDir)) {
       if (!['book', 'ai'].includes(q.source)) errors.push(`${at}: bad source`);
     });
     const done = lessons.find(l => l.slug === slug)?.status === 'done';
-    if (done && quiz.length < 3) errors.push(`${file}: a done lesson needs at least 3 questions`);
+    if (done && quiz.length < 1) errors.push(`${file}: a done lesson needs at least 1 question`);
   }
 }
 

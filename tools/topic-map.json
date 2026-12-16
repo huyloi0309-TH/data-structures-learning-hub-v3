@@ -96,32 +96,32 @@
     {
       "slug": "queue",
       "module": "queue",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "array-queue",
       "module": "queue",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "list",
       "module": "list",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "array-vs-list",
       "module": "list",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "dynamic-memory",
       "module": "list",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "linked-list",
       "module": "list",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "tree",

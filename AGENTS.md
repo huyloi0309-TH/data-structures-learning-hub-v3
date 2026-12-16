@@ -130,8 +130,8 @@ Update this table whenever a lesson is finished. The website reads `assets/data/
 |---|---|
 | Project skeleton, navigation, language switcher, data tools (M0) | Done |
 | Recursion (6 lessons) | Done |
-| Queue (2 lessons) | Planned |
-| List (4 lessons) | Planned |
+| Queue (2 lessons) | Done |
+| List (4 lessons) | Done |
 | Tree (3 lessons) | Planned |
 | Sorting (5 lessons) | Planned |
 | Searching (4 lessons) | Planned |

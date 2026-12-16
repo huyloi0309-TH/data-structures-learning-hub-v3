@@ -172,7 +172,7 @@ export const lessons = [
       238,
       248
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "array-queue",
@@ -186,7 +186,7 @@ export const lessons = [
       248,
       258
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "list",
@@ -200,7 +200,7 @@ export const lessons = [
       262,
       264
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "array-vs-list",
@@ -214,7 +214,7 @@ export const lessons = [
       265,
       266
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "dynamic-memory",
@@ -228,7 +228,7 @@ export const lessons = [
       268,
       275
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "linked-list",
@@ -242,7 +242,7 @@ export const lessons = [
       275,
       275
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "tree",
