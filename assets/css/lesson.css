@@ -9,7 +9,7 @@
 .lesson-section {
   background: var(--color-surface); border: 1px solid var(--color-border);
   border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-sm);
-  margin-bottom: var(--space-4); scroll-margin-top: 5rem;
+  margin-bottom: var(--space-4); scroll-margin-top: 5rem; min-width: 0;
 }
 .lesson-section > p,
 .lesson-section > .bi {
@@ -46,7 +46,7 @@
 /* Interactive visual simulator & step engine */
 .sim-box {
   border: 2px solid var(--color-border); border-radius: var(--radius);
-  padding: var(--space-3); background: var(--color-bg); display: grid; gap: var(--space-3);
+  padding: var(--space-3); background: var(--color-bg); display: grid; gap: var(--space-3); min-width: 0;
 }
 .sim-controls-row {
   display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;
@@ -77,7 +77,7 @@
 .sim-engine-bar {
   display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between;
 }
-.sim-step-badge { font-family: var(--font-code); font-weight: 700; color: var(--color-primary-dark); }
+.sim-step-badge { font-family: var(--font-code); font-weight: 700; color: var(--color-primary); }
 
 /* Call stack view */
 .stack-layout { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; }

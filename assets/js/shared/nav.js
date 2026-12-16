@@ -82,11 +82,15 @@ function renderFooter() {
   footer.replaceChildren(el('div', { class: 'footer-inner' }, bi(t('footer.text'))));
 }
 
-function initReveal() {
-  if (typeof IntersectionObserver === 'undefined') return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const targets = document.querySelectorAll('.card, .lesson-section, .net-concept');
+export function refreshReveal() {
+  const targets = document.querySelectorAll('.hero, .card, .lesson-section, .net-concept, .reveal');
   if (!targets.length) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof IntersectionObserver === 'undefined') {
+    targets.forEach(t => t.classList.add('is-visible'));
+    return;
+  }
+  const vh = window.innerHeight || 800;
   const io = new IntersectionObserver(entries => {
     for (const ent of entries) {
       if (ent.isIntersecting) {
@@ -94,11 +98,20 @@ function initReveal() {
         io.unobserve(ent.target);
       }
     }
-  }, { threshold: 0.05 });
+  }, { threshold: 0.02 });
   targets.forEach(t => {
     t.classList.add('reveal');
-    io.observe(t);
+    if (t.getBoundingClientRect().top < vh * 0.98) {
+      t.classList.add('is-visible');
+    } else {
+      io.observe(t);
+    }
   });
+}
+
+function initReveal() {
+  refreshReveal();
+  queueMicrotask(refreshReveal);
 }
 
 /** Call once per page after its DOM exists. */

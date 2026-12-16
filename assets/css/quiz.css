@@ -1,5 +1,5 @@
 /* Quiz page, question card, option buttons, exam navigator, and result review. */
-.quiz-shell { display: grid; gap: var(--space-4); }
+.quiz-shell { display: grid; gap: var(--space-4); min-width: 0; }
 
 .quiz-stats-bar {
   display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -47,7 +47,8 @@
 .quiz-stem { font-size: 1.1rem; font-weight: 600; margin-bottom: var(--space-3); }
 .quiz-code {
   background: var(--color-surface-alt); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
-  padding: var(--space-3); overflow-x: auto; margin: 0 0 var(--space-3); font-size: 0.95rem; white-space: pre;
+  padding: var(--space-3); overflow-x: auto; max-width: 100%; box-sizing: border-box;
+  margin: 0 0 var(--space-3); font-size: 0.95rem; white-space: pre;
 }
 
 .quiz-options { display: grid; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
