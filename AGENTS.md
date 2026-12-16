@@ -132,7 +132,7 @@ Update this table whenever a lesson is finished. The website reads `assets/data/
 | Recursion (6 lessons) | Done |
 | Queue (2 lessons) | Done |
 | List (4 lessons) | Done |
-| Tree (3 lessons) | Planned |
+| Tree (3 lessons) | Done |
 | Sorting (5 lessons) | Planned |
 | Searching (4 lessons) | Planned |
 | Full mock exam, glossary, playground (M4) | Planned |

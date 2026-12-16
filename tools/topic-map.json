@@ -126,17 +126,17 @@
     {
       "slug": "tree",
       "module": "tree",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "tree-representation",
       "module": "tree",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "binary-tree",
       "module": "tree",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "sorting-overview",

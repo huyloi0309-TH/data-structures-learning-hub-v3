@@ -256,7 +256,7 @@ export const lessons = [
       284,
       290
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "tree-representation",
@@ -270,7 +270,7 @@ export const lessons = [
       290,
       293
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "binary-tree",
@@ -284,7 +284,7 @@ export const lessons = [
       294,
       298
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "sorting-overview",
