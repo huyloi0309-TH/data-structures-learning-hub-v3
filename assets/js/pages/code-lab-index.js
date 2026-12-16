@@ -1,7 +1,7 @@
 // Code Lab Index Page: lists all 6 chapters, Code Lab topics, progress bars, Exam CTA, and inline reset.
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
-import { el, bi } from '../shared/dom.js';
+import { el, bi, icon } from '../shared/dom.js';
 import { modules } from '../../data/lessons.js';
 import { codeTopics } from '../../data/code/index.js';
 import { loadProgress, clearCodeProgress } from '../shared/progress.js';
@@ -61,7 +61,7 @@ function render() {
 
     return el('section', { class: 'card module-card', 'data-module': m.id },
       el('div', { class: 'module-head' },
-        el('span', { class: 'module-icon', 'aria-hidden': 'true' }, m.icon),
+        el('span', { class: 'module-icon', 'aria-hidden': 'true' }, icon(m.id, 'icon icon-lg')),
         el('h2', {}, bi(m.title, true))),
       list
     );

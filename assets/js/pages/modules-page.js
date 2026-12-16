@@ -2,7 +2,7 @@
 // showing real learner progress (visited lessons & quiz questions answered/correct) from localStorage.
 import { initPage, projectUrl } from '../shared/nav.js';
 import { applyLang, t } from '../shared/lang.js';
-import { el, bi } from '../shared/dom.js';
+import { el, bi, icon } from '../shared/dom.js';
 import { modules, lessonsOf } from '../../data/lessons.js';
 import { bookQuestions } from '../../data/quizzes/index.js';
 import { loadProgress } from '../shared/progress.js';
@@ -46,7 +46,7 @@ function moduleCard(module, base) {
   const items = lessonsOf(module.id);
   return el('section', { class: 'card module-card', id: `m-${module.id}`, 'data-module': module.id, 'aria-labelledby': `h-${module.id}` },
     el('div', { class: 'module-head' },
-      el('span', { class: 'module-icon', 'aria-hidden': 'true' }, module.icon),
+      el('span', { class: 'module-icon', 'aria-hidden': 'true' }, icon(module.id, 'icon icon-lg')),
       el('h2', { id: `h-${module.id}` }, bi(module.title, true))),
     el('div', {}, bi(module.blurb)),
     moduleProgress(module, items),
@@ -58,7 +58,7 @@ function moduleCard(module, base) {
 
 function jumpLinks() {
   return modules.map(m => el('li', { 'data-module': m.id },
-    el('a', { href: `#m-${m.id}` }, el('span', { 'aria-hidden': 'true' }, m.icon), bi(m.title, true))));
+    el('a', { href: `#m-${m.id}` }, el('span', { 'aria-hidden': 'true' }, icon(m.id, 'icon')), bi(m.title, true))));
 }
 
 initPage();

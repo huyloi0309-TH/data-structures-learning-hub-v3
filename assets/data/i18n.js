@@ -25,6 +25,13 @@ export const ui = {
   'home.stat.modules': { zh: '個單元', vi: 'chương' },
   'home.stat.lessons': { zh: '堂課', vi: 'bài học' },
   'home.stat.questions': { zh: '道試題', vi: 'câu trắc nghiệm' },
+  'home.stat.codelab': { zh: '道程式題', vi: 'bài Code Lab' },
+  'home.stat.network': { zh: '網路試題', vi: 'câu Mạng MT' },
+  'home.subjects': { zh: '三大專區', vi: 'Ba chuyên khu' },
+  'home.dsDesc': {
+    zh: '24 堂互動圖解課程與 127 題教材原題測驗，涵蓋遞迴、佇列、串列、樹、排序與搜尋。',
+    vi: '24 bài học minh họa tương tác và 127 câu trắc nghiệm từ giáo trình: Đệ quy, Hàng đợi, Danh sách, Cây, Sắp xếp, Tìm kiếm.'
+  },
   'home.lead': {
     zh: '從零開始,用圖解、動畫和練習題,看懂資料結構與基本演算法。',
     vi: 'Bắt đầu từ con số 0, hiểu cấu trúc dữ liệu và thuật toán cơ bản qua sơ đồ, hoạt ảnh và bài tập.'

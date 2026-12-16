@@ -3,27 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>資料結構學習站 · Trang học Cấu trúc dữ liệu</title>
+  <title>資料結構與網路學習站 · Trung tâm Học Cấu trúc Dữ liệu &amp; Mạng</title>
+  <script src="assets/js/shared/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/networks.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip" data-i18n-inline>跳到主要內容 · Bỏ qua, đến nội dung chính</a>
   <header class="site-header" id="site-header"></header>
   <main class="page" id="main">
-    <section class="hero-banner">
+    <section class="hero reveal">
+      <div class="hero-eyebrow" aria-hidden="true">
+        <span lang="zh-Hant">繁體中文</span>
+        <span>×</span>
+        <span lang="vi">Tiếng Việt</span>
+      </div>
       <h1 data-i18n="home.title">資料結構學習站</h1>
-      <p data-i18n="home.lead"></p>
+      <p class="hero-lead" data-i18n="home.lead"></p>
       <div class="hero-actions">
-        <a class="btn btn-light" id="start-link" href="modules/index.html" data-i18n="home.start" data-i18n-inline>查看所有課程</a>
-        <a class="btn btn-light" id="codelab-hero-link" href="code-lab/index.html" data-i18n="nav.codelab" data-i18n-inline>程式碼實戰</a>
+        <a class="btn" id="start-link" href="modules/index.html" data-i18n="home.start" data-i18n-inline>查看所有課程</a>
+        <a class="btn btn-secondary" id="codelab-hero-link" href="code-lab/index.html" data-i18n="nav.codelab" data-i18n-inline>程式碼實戰</a>
+        <a class="btn btn-secondary" id="net-hero-link" href="networks/index.html" data-i18n="nav.networks" data-i18n-inline>計算機網路</a>
       </div>
       <ul class="stats" id="stats"></ul>
     </section>
 
-    <section class="stack" aria-labelledby="flow-title">
+    <section class="stack">
+      <div id="continue-slot"></div>
+
+      <div>
+        <h2 id="subjects-title" data-i18n="home.subjects" data-i18n-inline>三大專區 · Ba chuyên khu</h2>
+        <div class="grid">
+          <article class="card module-card reveal" data-module="ds">
+            <a class="module-link" id="ds-card-link" href="modules/index.html">
+              <div class="module-head">
+                <span class="module-icon" aria-hidden="true">
+                  <svg class="icon icon-lg"><use href="assets/img/icons.svg#book"></use></svg>
+                </span>
+                <h3 data-i18n="nav.modules" data-i18n-inline>課程模組</h3>
+              </div>
+              <p data-i18n="home.dsDesc"></p>
+              <p class="lesson-pages" id="ds-home-meta"></p>
+            </a>
+          </article>
+
+          <article class="card module-card reveal" data-module="codelab">
+            <a class="module-link" id="codelab-card-link" href="code-lab/index.html">
+              <div class="module-head">
+                <span class="module-icon" aria-hidden="true">
+                  <svg class="icon icon-lg"><use href="assets/img/icons.svg#code"></use></svg>
+                </span>
+                <h3 data-i18n="codelab.homeCardTitle" data-i18n-inline>程式碼實戰區（Code Lab）</h3>
+              </div>
+              <p data-i18n="codelab.homeCardDesc"></p>
+              <p class="lesson-pages" id="codelab-home-meta"></p>
+            </a>
+          </article>
+
+          <article class="card module-card net-home-card reveal">
+            <a class="module-link" id="net-card-link" href="networks/index.html">
+              <div class="module-head">
+                <span class="module-icon" aria-hidden="true">
+                  <svg class="icon icon-lg"><use href="assets/img/icons.svg#network"></use></svg>
+                </span>
+                <h3 data-i18n="net.homeCardTitle" data-i18n-inline>計算機網路</h3>
+              </div>
+              <p data-i18n="net.homeCardDesc"></p>
+              <p class="lesson-pages" id="net-home-meta"></p>
+            </a>
+          </article>
+        </div>
+      </div>
+
       <div>
         <h2 id="flow-title" data-i18n="home.flow" data-i18n-inline>學習流程</h2>
         <ol class="flow">
@@ -39,28 +94,6 @@
         <h2 id="roadmap-title" data-i18n="home.roadmap" data-i18n-inline>學習路線</h2>
         <div class="grid" id="roadmap"></div>
       </div>
-
-      <article class="card module-card">
-        <a class="module-link" id="codelab-card-link" href="code-lab/index.html">
-          <div class="module-head">
-            <span class="module-icon" aria-hidden="true">⌨</span>
-            <h2 data-i18n="codelab.homeCardTitle" data-i18n-inline>程式碼實戰區（Code Lab）</h2>
-          </div>
-          <p data-i18n="codelab.homeCardDesc"></p>
-          <p class="lesson-pages" id="codelab-home-meta"></p>
-        </a>
-      </article>
-
-      <article class="card module-card net-home-card">
-        <a class="module-link" id="net-card-link" href="networks/index.html">
-          <div class="module-head">
-            <span class="module-icon" aria-hidden="true">🌐</span>
-            <h2 data-i18n="net.homeCardTitle" data-i18n-inline>計算機網路</h2>
-          </div>
-          <p data-i18n="net.homeCardDesc"></p>
-          <p class="lesson-pages" id="net-home-meta"></p>
-        </a>
-      </article>
 
       <div>
         <h2 id="goals-title" data-i18n="home.goals" data-i18n-inline>學習目標</h2>
