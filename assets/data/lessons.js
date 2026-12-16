@@ -88,7 +88,7 @@ export const lessons = [
       210,
       211
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "recursive-function",
@@ -102,7 +102,7 @@ export const lessons = [
       211,
       217
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "factorial",
@@ -116,7 +116,7 @@ export const lessons = [
       212,
       219
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "fibonacci",
@@ -130,7 +130,7 @@ export const lessons = [
       221,
       224
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "gcd",
@@ -144,7 +144,7 @@ export const lessons = [
       224,
       226
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "tower-of-hanoi",
@@ -158,7 +158,7 @@ export const lessons = [
       227,
       228
     ],
-    "status": "planned"
+    "status": "done"
   },
   {
     "slug": "queue",

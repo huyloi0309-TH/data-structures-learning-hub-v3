@@ -7,6 +7,7 @@ const EMPTY = () => ({
   answered: {},    // { [questionId]: { correct: boolean, lastAt: number } }
   wrongIds: [],    // question ids most recently missed
   flaggedIds: [],  // bookmarked question ids
+  visitedLessons: [], // lesson slugs the learner has opened
   history: [],     // last 30 completed attempts { date, mode, scopeLabel, score, total, percent, seconds }
   bestPercent: 0
 });
@@ -20,12 +21,23 @@ export function loadProgress() {
       answered: parsed.answered && typeof parsed.answered === 'object' ? parsed.answered : {},
       wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
       flaggedIds: Array.isArray(parsed.flaggedIds) ? parsed.flaggedIds : [],
+      visitedLessons: Array.isArray(parsed.visitedLessons) ? parsed.visitedLessons : [],
       history: Array.isArray(parsed.history) ? parsed.history : [],
       bestPercent: typeof parsed.bestPercent === 'number' ? parsed.bestPercent : 0
     };
   } catch {
     return EMPTY();
   }
+}
+
+/** Mark a lesson slug as visited in localStorage. */
+export function markLessonVisited(slug) {
+  const state = loadProgress();
+  if (!state.visitedLessons.includes(slug)) {
+    state.visitedLessons.push(slug);
+    saveProgress(state);
+  }
+  return state;
 }
 
 export function saveProgress(state) {

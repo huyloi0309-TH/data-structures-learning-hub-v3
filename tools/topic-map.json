@@ -66,32 +66,32 @@
     {
       "slug": "recursion",
       "module": "recursion",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "recursive-function",
       "module": "recursion",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "factorial",
       "module": "recursion",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "fibonacci",
       "module": "recursion",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "gcd",
       "module": "recursion",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "tower-of-hanoi",
       "module": "recursion",
-      "status": "planned"
+      "status": "done"
     },
     {
       "slug": "queue",

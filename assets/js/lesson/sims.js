@@ -1,0 +1,19 @@
+// Simulation registry: maps sim.type in topic data to its visual mount function.
+import { mountCallStackSim, mountFibTreeSim, mountGcdSim, mountHanoiSim } from '../visuals/recursion-view.js';
+
+export const SIM_REGISTRY = {
+  'call-stack': mountCallStackSim,
+  'fib-tree': mountFibTreeSim,
+  'gcd-steps': mountGcdSim,
+  'hanoi': mountHanoiSim
+};
+
+/** Mount the registered simulation for a topic into `host`. */
+export function mountSimulation(host, simConfig) {
+  const fn = SIM_REGISTRY[simConfig?.type];
+  if (!fn) {
+    host.textContent = `Simulator "${simConfig?.type}" is not registered.`;
+    return { destroy() {} };
+  }
+  return fn(host, simConfig);
+}

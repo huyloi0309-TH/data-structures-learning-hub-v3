@@ -132,5 +132,47 @@ export const ui = {
   'quiz.shortcuts': {
     zh: '鍵盤快捷鍵：1–4 或 A–D 選答案 · Enter / → 下一題 · ← 上一題',
     vi: 'Phím tắt: 1–4 hoặc A–D chọn đáp án · Enter / → câu tiếp · ← câu trước'
-  }
+  },
+
+  'lesson.sec.definition': { zh: '一、概念定義與核心特色', vi: '1. Định nghĩa & Đặc điểm cốt lõi' },
+  'lesson.sec.visual': { zh: '二、視覺圖解與互動模擬', vi: '2. Minh họa trực quan & Tương tác từng bước' },
+  'lesson.sec.code': { zh: '三、範例程式碼與逐行註解', vi: '3. Code mẫu & Chú thích từng dòng' },
+  'lesson.sec.comparison': { zh: '四、重點比較與複雜度分析', vi: '4. Bảng so sánh & Độ phức tạp' },
+  'lesson.sec.apps': { zh: '五、真實世界應用', vi: '5. Ứng dụng thực tế' },
+  'lesson.sec.quiz': { zh: '六、隨堂測驗與複習', vi: '6. Quiz nhỏ cuối bài' },
+  'lesson.incomplete': { zh: '內容不完整（教材缺頁）', vi: 'Nội dung chưa đầy đủ (thiếu trang scan)' },
+  'lesson.doTopicQuiz': { zh: '前往本主題完整練習', vi: 'Làm quiz chủ đề này' },
+  'lesson.openPlayground': { zh: '在遊樂場自由實驗', vi: 'Mở trong Thực hành tự do' },
+  'lesson.prev': { zh: '上一課', vi: 'Bài trước' },
+  'lesson.next': { zh: '下一課', vi: 'Bài tiếp theo' },
+  'lesson.backModules': { zh: '返回課程列表', vi: 'Về danh sách bài học' },
+  'lesson.complexity.op': { zh: '操作 / 演算法', vi: 'Thao tác / Thuật toán' },
+  'lesson.complexity.time': { zh: '時間複雜度', vi: 'Thời gian' },
+  'lesson.complexity.space': { zh: '空間複雜度', vi: 'Không gian' },
+  'lesson.complexity.note': { zh: '說明', vi: 'Ghi chú' },
+
+  'sim.reset': { zh: '重置', vi: 'Đặt lại' },
+  'sim.back': { zh: '上一步', vi: 'Lùi' },
+  'sim.next': { zh: '下一步', vi: 'Tiếp' },
+  'sim.play': { zh: '自動播放', vi: 'Tự động' },
+  'sim.pause': { zh: '暫停', vi: 'Tạm dừng' },
+  'sim.run': { zh: '執行模擬', vi: 'Chạy mô phỏng' },
+  'sim.random': { zh: '隨機資料', vi: 'Ngẫu nhiên' },
+  'sim.speed': { zh: '速度', vi: 'Tốc độ' },
+  'sim.shortcuts': { zh: '快捷鍵：← 上一步 · → 下一步 · 空白鍵 播放/暫停', vi: 'Phím tắt: ← Lùi · → Tiếp · Space Chạy/Dừng' },
+
+  'playground.title': { zh: '互動遊樂場', vi: 'Thực hành tự do (Playground)' },
+  'playground.lead': {
+    zh: '集中體驗全部 6 個單元的視覺化模擬器，自由輸入資料並逐步觀察內部變化。',
+    vi: 'Trải nghiệm tập trung toàn bộ mô phỏng trực quan của 6 chương, tự nhập dữ liệu và chạy từng bước.'
+  },
+  'playground.choose': { zh: '選擇要實驗的結構或演算法', vi: 'Chọn cấu trúc hoặc thuật toán muốn thử' },
+
+  'glossary.title': { zh: '中越英雙語詞彙表', vi: 'Bảng thuật ngữ Trung – Việt – Anh' },
+  'glossary.lead': {
+    zh: '支援以繁體中文、越南文或英文即時搜尋資料結構與演算法專有名詞。',
+    vi: 'Tìm kiếm nhanh thuật ngữ Cấu trúc dữ liệu & Giải thuật bằng cả 3 ngôn ngữ Trung, Việt, Anh.'
+  },
+  'glossary.search': { zh: '搜尋詞彙（中文 / Việt / English）', vi: 'Tìm thuật ngữ (Trung / Việt / Anh)' },
+  'glossary.empty': { zh: '找不到符合的詞彙。', vi: 'Không tìm thấy thuật ngữ phù hợp.' }
 };

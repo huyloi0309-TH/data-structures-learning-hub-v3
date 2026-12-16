@@ -129,8 +129,20 @@ def main():
     modules, lessons = build_registry(topic_map, topics)
     write_registry(modules, lessons)
     quiz_files, quiz_questions = build_quizzes(topic_map, raw_questions, answers_data)
+
+    # Generate lesson HTML stubs for every lesson marked status == "done"
+    template_path = ROOT / "lessons" / "_template.html"
+    stubs = 0
+    if template_path.exists():
+        tpl = template_path.read_text(encoding="utf-8")
+        for l in lessons:
+            if l["status"] == "done":
+                out = ROOT / "lessons" / f"{l['slug']}.html"
+                out.write_text(tpl.replace("{{slug}}", l["slug"]), encoding="utf-8")
+                stubs += 1
+
     print(f"wrote assets/data/lessons.js: {len(modules)} modules, {len(lessons)} lessons")
-    print(f"wrote {quiz_files} quiz files ({quiz_questions} questions)")
+    print(f"wrote {quiz_files} quiz files ({quiz_questions} questions), {stubs} lesson stubs")
 
 
 if __name__ == "__main__":
