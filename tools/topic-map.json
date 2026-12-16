@@ -1,44 +1,188 @@
 {
   "_comment": "Hand-edited map. 'lessons' fixes the learning order and status (planned | in-progress | done). 'questions' maps a question id to a lesson slug. build-data.py reads this file.",
   "modules": [
-    { "id": "recursion", "icon": "🔁", "zh": "遞迴", "vi": "Đệ quy",
-      "blurb": { "zh": "函數呼叫自己,把大問題拆成小問題。", "vi": "Hàm tự gọi chính nó để chia bài toán lớn thành bài toán nhỏ." } },
-    { "id": "queue", "icon": "🚶", "zh": "佇列", "vi": "Hàng đợi",
-      "blurb": { "zh": "先進先出 (FIFO) 的線性結構。", "vi": "Cấu trúc tuyến tính vào trước ra trước (FIFO)." } },
-    { "id": "list", "icon": "📋", "zh": "串列", "vi": "Danh sách",
-      "blurb": { "zh": "陣列與鏈結串列:兩種存放一串資料的方式。", "vi": "Mảng và danh sách liên kết: hai cách lưu một dãy dữ liệu." } },
-    { "id": "tree", "icon": "🌳", "zh": "樹狀結構", "vi": "Cây",
-      "blurb": { "zh": "用階層關係組織資料,二元樹是最常見的樹。", "vi": "Tổ chức dữ liệu theo cấp bậc; cây nhị phân là loại phổ biến nhất." } },
-    { "id": "sorting", "icon": "↕️", "zh": "排序", "vi": "Sắp xếp",
-      "blurb": { "zh": "把資料依大小排好順序的四種基本方法。", "vi": "Bốn cách cơ bản để sắp xếp dữ liệu theo thứ tự." } },
-    { "id": "searching", "icon": "🔍", "zh": "搜尋", "vi": "Tìm kiếm",
-      "blurb": { "zh": "在資料中找出目標值的方法。", "vi": "Các cách tìm một giá trị trong dữ liệu." } }
+    {
+      "id": "recursion",
+      "icon": "🔁",
+      "zh": "遞迴",
+      "vi": "Đệ quy",
+      "blurb": {
+        "zh": "函數呼叫自己,把大問題拆成小問題。",
+        "vi": "Hàm tự gọi chính nó để chia bài toán lớn thành bài toán nhỏ."
+      }
+    },
+    {
+      "id": "queue",
+      "icon": "🚶",
+      "zh": "佇列",
+      "vi": "Hàng đợi",
+      "blurb": {
+        "zh": "先進先出 (FIFO) 的線性結構。",
+        "vi": "Cấu trúc tuyến tính vào trước ra trước (FIFO)."
+      }
+    },
+    {
+      "id": "list",
+      "icon": "📋",
+      "zh": "串列",
+      "vi": "Danh sách",
+      "blurb": {
+        "zh": "陣列與鏈結串列:兩種存放一串資料的方式。",
+        "vi": "Mảng và danh sách liên kết: hai cách lưu một dãy dữ liệu."
+      }
+    },
+    {
+      "id": "tree",
+      "icon": "🌳",
+      "zh": "樹狀結構",
+      "vi": "Cây",
+      "blurb": {
+        "zh": "用階層關係組織資料,二元樹是最常見的樹。",
+        "vi": "Tổ chức dữ liệu theo cấp bậc; cây nhị phân là loại phổ biến nhất."
+      }
+    },
+    {
+      "id": "sorting",
+      "icon": "↕️",
+      "zh": "排序",
+      "vi": "Sắp xếp",
+      "blurb": {
+        "zh": "把資料依大小排好順序的四種基本方法。",
+        "vi": "Bốn cách cơ bản để sắp xếp dữ liệu theo thứ tự."
+      }
+    },
+    {
+      "id": "searching",
+      "icon": "🔍",
+      "zh": "搜尋",
+      "vi": "Tìm kiếm",
+      "blurb": {
+        "zh": "在資料中找出目標值的方法。",
+        "vi": "Các cách tìm một giá trị trong dữ liệu."
+      }
+    }
   ],
   "lessons": [
-    { "slug": "recursion", "module": "recursion", "status": "planned" },
-    { "slug": "recursive-function", "module": "recursion", "status": "planned" },
-    { "slug": "factorial", "module": "recursion", "status": "planned" },
-    { "slug": "fibonacci", "module": "recursion", "status": "planned" },
-    { "slug": "gcd", "module": "recursion", "status": "planned" },
-    { "slug": "tower-of-hanoi", "module": "recursion", "status": "planned" },
-    { "slug": "queue", "module": "queue", "status": "planned" },
-    { "slug": "array-queue", "module": "queue", "status": "planned" },
-    { "slug": "list", "module": "list", "status": "planned" },
-    { "slug": "array-vs-list", "module": "list", "status": "planned" },
-    { "slug": "dynamic-memory", "module": "list", "status": "planned" },
-    { "slug": "linked-list", "module": "list", "status": "planned" },
-    { "slug": "tree", "module": "tree", "status": "planned" },
-    { "slug": "tree-representation", "module": "tree", "status": "planned" },
-    { "slug": "binary-tree", "module": "tree", "status": "planned" },
-    { "slug": "sorting-overview", "module": "sorting", "status": "planned" },
-    { "slug": "bubble-sort", "module": "sorting", "status": "planned" },
-    { "slug": "selection-sort", "module": "sorting", "status": "planned" },
-    { "slug": "insertion-sort", "module": "sorting", "status": "planned" },
-    { "slug": "quick-sort", "module": "sorting", "status": "planned" },
-    { "slug": "searching-overview", "module": "searching", "status": "planned" },
-    { "slug": "sequential-search", "module": "searching", "status": "planned" },
-    { "slug": "binary-search", "module": "searching", "status": "planned" },
-    { "slug": "binary-tree-search", "module": "searching", "status": "planned" }
+    {
+      "slug": "recursion",
+      "module": "recursion",
+      "status": "planned"
+    },
+    {
+      "slug": "recursive-function",
+      "module": "recursion",
+      "status": "planned"
+    },
+    {
+      "slug": "factorial",
+      "module": "recursion",
+      "status": "planned"
+    },
+    {
+      "slug": "fibonacci",
+      "module": "recursion",
+      "status": "planned"
+    },
+    {
+      "slug": "gcd",
+      "module": "recursion",
+      "status": "planned"
+    },
+    {
+      "slug": "tower-of-hanoi",
+      "module": "recursion",
+      "status": "planned"
+    },
+    {
+      "slug": "queue",
+      "module": "queue",
+      "status": "planned"
+    },
+    {
+      "slug": "array-queue",
+      "module": "queue",
+      "status": "planned"
+    },
+    {
+      "slug": "list",
+      "module": "list",
+      "status": "planned"
+    },
+    {
+      "slug": "array-vs-list",
+      "module": "list",
+      "status": "planned"
+    },
+    {
+      "slug": "dynamic-memory",
+      "module": "list",
+      "status": "planned"
+    },
+    {
+      "slug": "linked-list",
+      "module": "list",
+      "status": "planned"
+    },
+    {
+      "slug": "tree",
+      "module": "tree",
+      "status": "planned"
+    },
+    {
+      "slug": "tree-representation",
+      "module": "tree",
+      "status": "planned"
+    },
+    {
+      "slug": "binary-tree",
+      "module": "tree",
+      "status": "planned"
+    },
+    {
+      "slug": "sorting-overview",
+      "module": "sorting",
+      "status": "planned"
+    },
+    {
+      "slug": "bubble-sort",
+      "module": "sorting",
+      "status": "planned"
+    },
+    {
+      "slug": "selection-sort",
+      "module": "sorting",
+      "status": "planned"
+    },
+    {
+      "slug": "insertion-sort",
+      "module": "sorting",
+      "status": "planned"
+    },
+    {
+      "slug": "quick-sort",
+      "module": "sorting",
+      "status": "planned"
+    },
+    {
+      "slug": "searching-overview",
+      "module": "searching",
+      "status": "planned"
+    },
+    {
+      "slug": "sequential-search",
+      "module": "searching",
+      "status": "planned"
+    },
+    {
+      "slug": "binary-search",
+      "module": "searching",
+      "status": "planned"
+    },
+    {
+      "slug": "binary-tree-search",
+      "module": "searching",
+      "status": "planned"
+    }
   ],
   "questions": {
     "rec-001": "recursion",
@@ -75,6 +219,98 @@
     "que-013": "array-queue",
     "que-014": "array-queue",
     "que-015": "array-queue",
-    "que-016": "array-queue"
+    "que-016": "array-queue",
+    "lst-001": "list",
+    "lst-002": "array-vs-list",
+    "lst-003": "array-vs-list",
+    "lst-004": "array-vs-list",
+    "lst-005": "array-vs-list",
+    "lst-006": "linked-list",
+    "lst-007": "linked-list",
+    "lst-008": "array-vs-list",
+    "lst-009": "dynamic-memory",
+    "lst-010": "dynamic-memory",
+    "lst-011": "dynamic-memory",
+    "lst-012": "dynamic-memory",
+    "lst-013": "dynamic-memory",
+    "tre-001": "tree",
+    "tre-002": "tree",
+    "tre-003": "tree",
+    "tre-004": "tree",
+    "tre-005": "tree",
+    "tre-006": "tree",
+    "tre-007": "tree-representation",
+    "tre-008": "tree-representation",
+    "tre-009": "tree-representation",
+    "tre-010": "tree-representation",
+    "tre-011": "tree-representation",
+    "tre-012": "binary-tree",
+    "tre-013": "binary-tree",
+    "tre-014": "binary-tree",
+    "tre-015": "tree",
+    "tre-016": "binary-tree",
+    "tre-017": "binary-tree",
+    "tre-018": "binary-tree",
+    "tre-019": "binary-tree",
+    "tre-020": "binary-tree",
+    "tre-021": "binary-tree",
+    "srt-001": "sorting-overview",
+    "srt-002": "sorting-overview",
+    "srt-003": "sorting-overview",
+    "srt-004": "sorting-overview",
+    "srt-005": "quick-sort",
+    "srt-006": "sorting-overview",
+    "srt-007": "sorting-overview",
+    "srt-008": "sorting-overview",
+    "srt-009": "quick-sort",
+    "srt-010": "quick-sort",
+    "srt-011": "bubble-sort",
+    "srt-012": "bubble-sort",
+    "srt-013": "bubble-sort",
+    "srt-014": "bubble-sort",
+    "srt-015": "sorting-overview",
+    "srt-016": "selection-sort",
+    "srt-017": "selection-sort",
+    "srt-018": "selection-sort",
+    "srt-019": "selection-sort",
+    "srt-020": "selection-sort",
+    "srt-021": "insertion-sort",
+    "srt-022": "insertion-sort",
+    "sch-001": "searching-overview",
+    "sch-002": "searching-overview",
+    "sch-003": "searching-overview",
+    "sch-004": "searching-overview",
+    "sch-005": "sequential-search",
+    "sch-006": "sequential-search",
+    "sch-007": "sequential-search",
+    "sch-008": "sequential-search",
+    "sch-009": "searching-overview",
+    "sch-010": "sequential-search",
+    "sch-011": "sequential-search",
+    "sch-012": "sequential-search",
+    "sch-013": "sequential-search",
+    "sch-014": "sequential-search",
+    "sch-015": "sequential-search",
+    "sch-016": "binary-search",
+    "sch-017": "binary-search",
+    "sch-018": "binary-search",
+    "sch-019": "binary-search",
+    "sch-020": "binary-search",
+    "sch-021": "binary-search",
+    "sch-022": "binary-search",
+    "sch-023": "binary-search",
+    "sch-024": "binary-search",
+    "sch-025": "binary-search",
+    "sch-026": "binary-search",
+    "sch-027": "binary-search",
+    "sch-028": "binary-search",
+    "sch-029": "binary-search",
+    "sch-030": "binary-search",
+    "sch-031": "binary-search",
+    "sch-032": "binary-search",
+    "sch-033": "binary-tree-search",
+    "sch-034": "binary-tree-search",
+    "sch-035": "binary-tree-search",
+    "sch-036": "binary-tree-search"
   }
 }

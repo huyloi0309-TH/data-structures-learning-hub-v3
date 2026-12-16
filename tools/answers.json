@@ -355,6 +355,829 @@
         "zh": "依教材第 4-2 節（tr.248–258）：剛建立空佇列時 Front = Rear = −1，而一般判斷為空的通式是 Front = Rear（當所有已加入元素皆被刪除後兩指標再次相等）。四個選項中僅 (D) Front = Rear = −1 表達佇列為空的條件，故選 (D)。其餘選項：(A) top = N−1 為堆疊滿；(B) top = −1 為堆疊空；(C) Rear = N−1 為佇列滿。",
         "vi": "Theo mục 4-2 giáo trình (tr.248–258), hàng đợi mảng khởi tạo rỗng với `Front = Rear = −1` (và tổng quát là `Front == Rear` sau khi xóa hết phần tử đã thêm). Trong 4 phương án chỉ có (D) `Front = Rear = −1` là điều kiện rỗng của hàng đợi → chọn (D). Các phương án sai: (A) `top = N−1` là Ngăn xếp đầy; (B) `top = −1` là Ngăn xếp rỗng; (C) `Rear = N−1` là Hàng đợi đầy."
       }
+    },
+    "lst-001": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "捷運旅客可於任意車門自由上下車、增減人員，不像佇列只能尾進頭出或堆疊只能同端進出，屬於一般的「串列結構 (List)」，故選 (A)。其餘選項：(B) 佇列限 FIFO；(C) 堆疊限 LIFO；(D) 樹狀為階層關係。",
+        "vi": "Hành khách lên xuống tàu điện ngầm có thể ra/vào ở nhiều cửa khác nhau (thêm/xóa linh hoạt tại nhiều vị trí), không bị gò bó một đầu như Ngăn xếp hay hai đầu cố định như Hàng đợi, nên thuộc cấu trúc Danh sách (List) → chọn (A). Các phương án sai: (B) Hàng đợi chỉ vào cuối ra đầu (FIFO); (C) Ngăn xếp chỉ vào/ra cùng một đầu (LIFO); (D) Cây là cấu trúc phân cấp."
+      }
+    },
+    "lst-002": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "陣列資料存於連續記憶體，插入或刪除元素時須搬移後方大量元素，並非「只需移動小量資料」，因此 (D) 錯誤。其餘敘述皆正確：(A) 陣列可依索引 O(1) 隨機存取；(B) 結構簡單；(C) 鏈結串列每節點需額外指標（Link）空間。",
+        "vi": "Mảng lưu dữ liệu liên tiếp trong bộ nhớ, nên khi thêm hoặc xóa phần tử ở giữa phải dịch chuyển hàng loạt phần tử phía sau, KHÔNG phải chỉ dịch chuyển ít dữ liệu → (D) SAI. Các phương án đúng: (A) Mảng truy cập ngẫu nhiên O(1); (B) Cấu trúc đơn giản; (C) Danh sách liên kết tốn thêm bộ nhớ cho trường con trỏ (Link)."
+      }
+    },
+    "lst-003": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "鏈結串列無法透過索引直接計算位址，想讀取第 k 個元素必須從頭節點逐一走訪，時間為 O(n)，不如陣列的 O(1) 隨機讀取，故選 (C)。其餘選項：(A) 與 (B) 在已知節點位置時鏈結串列只需更改指標，不須大量搬移資料，反而優於陣列；(D) 因而錯誤。",
+        "vi": "Danh sách liên kết không có chỉ số truy cập trực tiếp mà phải duyệt tuần tự từ đầu (O(n)), nên kém hiệu quả hơn mảng (O(1)) ở thao tác đọc ngẫu nhiên một phần tử bất kỳ → chọn (C). Các phương án sai: (A), (B) chèn và xóa giữa danh sách liên kết chỉ cần đổi con trỏ nên hiệu quả hơn mảng; do đó (D) sai."
+      }
+    },
+    "lst-004": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "鏈結串列插入或刪除節點只需調整指標、不必像陣列一樣大量搬移資料，因此速度比陣列快而非較慢，故 (D) 不正確。其餘皆正確：(A) 陣列支援隨機存取；(B) 靜態陣列宣告後大小固定；(C) 陣列可用二分搜尋等高速搜尋法，搜尋速度比鏈結串列快。",
+        "vi": "Chèn hoặc xóa phần tử trên danh sách liên kết chỉ cần cập nhật con trỏ, không phải dời dữ liệu như mảng nên nhanh hơn mảng, không phải chậm hơn → (D) KHÔNG đúng. Các phương án đúng: (A) Mảng truy cập ngẫu nhiên; (B) Mảng tĩnh có kích thước cố định; (C) Mảng tìm kiếm nhanh hơn (hỗ trợ tìm nhị phân)."
+      }
+    },
+    "lst-005": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "對已排序數列，陣列可用二分搜尋在 O(log n) 找到目標，而鏈結串列無法隨機存取中間節點，搜尋只能 O(n) 循序掃描，故「做搜尋時鏈結串列較快」為錯誤敘述，選 (C)。其餘正確：(A)(B) 鏈結串列插入/刪除不需搬移元素；(D) 陣列找第 k 大只需 O(1) 直接索引。",
+        "vi": "Trên dãy đã sắp xếp, mảng có thể dùng tìm kiếm nhị phân O(log n), còn danh sách liên kết phải duyệt tuần tự O(n), nên nói danh sách liên kết tìm kiếm nhanh hơn là SAI → chọn (C). Các phương án đúng: (A), (B) thêm/xóa trên danh sách liên kết không phải dịch chuyển phần tử; (D) tìm phần tử lớn thứ k trên mảng đã sắp chỉ cần truy cập trực tiếp O(1)."
+      }
+    },
+    "lst-006": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "鏈結串列加入與刪除節點時只需改變指標連結，不需要大量移動資料（需大量移動資料的是陣列），故 (D) 不正確。其餘皆為鏈結串列特性：(A) 節點可分散於非連續記憶體；(B) 每個節點多存指標欄位較耗空間；(C) 隨機存取能力弱於陣列。",
+        "vi": "Danh sách liên kết thêm/xóa phần tử chỉ cần đổi con trỏ, KHÔNG cần dịch chuyển nhiều dữ liệu → (D) KHÔNG đúng. Các phương án đúng: (A) Không cần vùng nhớ liên tục; (B) Tốn thêm bộ nhớ cho con trỏ so với mảng; (C) Truy cập ngẫu nhiên kém hơn mảng."
+      }
+    },
+    "lst-007": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "「可靠度低」（一旦某個指標損毀就會遺失後續串列資料）是鏈結串列的「缺點」而非優點，故選 (D)。其餘三項皆為教材第 5-1 節列舉的優點：(A) 分裂、合併容易；(B) 加入/刪除元素容易；(C) 可使用非連續記憶體空間。",
+        "vi": "Độ tin cậy thấp (nếu một con trỏ bị đứt/lỗi sẽ mất dấu toàn bộ đoạn danh sách phía sau) là NHƯỢC điểm chứ không phải ưu điểm của danh sách liên kết → chọn (D). Ba phương án (A), (B), (C) đều là ưu điểm nêu ở mục 5-1 giáo trình."
+      }
+    },
+    "lst-008": {
+      "answer": 2,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Chèn một dữ liệu vào giữa",
+        "B": "Xóa một dữ liệu khỏi danh sách",
+        "C": "Đọc ngẫu nhiên một phần tử bất kỳ",
+        "D": "Tất cả các thao tác trên đều kém hơn mảng"
+      },
+      "explanation": {
+        "zh": "本題與第 3 題相同（教材 tr.265 與 tr.268 重複收錄）。鏈結串列缺乏索引隨機存取能力，讀取任意位置元素需從頭逐節點走訪，效率不如陣列，故選 (C)。(A)(B) 插入與刪除反而是鏈結串列的優勢；(D) 錯誤。",
+        "vi": "Câu này lặp lại nội dung câu 3 (giáo trình tr.265 & tr.268). Danh sách liên kết phải duyệt từ đầu để tới vị trí bất kỳ nên kém mảng ở thao tác đọc ngẫu nhiên → chọn (C). (A), (B) chèn và xóa là điểm mạnh của danh sách liên kết; (D) sai."
+      }
+    },
+    "lst-009": {
+      "answer": 1,
+      "confidence": "medium",
+      "explanation": {
+        "zh": "依教材第 5-3 節觀點，相較於靜態資料結構（如陣列），動態資料結構（如鏈結串列）每個節點必須額外存放指標（Link）欄位，因此「靜態比較浪費記憶體空間」與第 10 題教材敘述相矛盾，故 (B) 有誤。（註：另一角度靜態陣列若預留過大未用滿也會浪費空間，但比對本頁第 10、11 題皆明確指出 A、C、D 正確，唯有 B 與教材相悖。）",
+        "vi": "Đối chiếu trực tiếp với câu 10 và câu 11 cùng trang 273: cả (A) cấu trúc tĩnh phải dịch nhiều dữ liệu khi thêm/xóa/gộp, (C) cấu trúc động chỉ cần đổi con trỏ, và (D) cấu trúc động không truy cập trực tiếp được đều là các khẳng định đúng theo giáo trình. Riêng (B) sai vì trong bộ câu hỏi của sách, cấu trúc động mới tốn thêm bộ nhớ cho trường con trỏ (xem câu 10B, 11A) → chọn (B)."
+      }
+    },
+    "lst-010": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "靜態資料結構（如陣列）存放在連續空間，加入、刪除與合併時必須搬移大量資料，故 (A) 正確。其餘選項錯誤：(B) 需要額外指標的是動態結構（鏈結串列）；(C) 只改指標即可的是動態結構；(D) 靜態陣列可直接（隨機）存取。",
+        "vi": "Cấu trúc dữ liệu tĩnh (như mảng) lưu liên tiếp nên khi thêm, xóa hoặc gộp phải dịch chuyển nhiều dữ liệu → (A) đúng. Các phương án sai: (B) và (C) là đặc điểm của cấu trúc động (dùng con trỏ); (D) cấu trúc tĩnh có thể truy cập trực tiếp qua chỉ số."
+      }
+    },
+    "lst-011": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "動態資料結構（以鏈結串列為代表）在加入、刪除及合併時不需搬移元素，只要改變指標即可，故 (D) 正確。其餘錯誤：(A) 因每節點多出指標欄，並非較省空間；(B) 動態鏈結結構無法直接隨機存取；(C) 無法隨機取中點，故不適合二分搜尋。",
+        "vi": "Cấu trúc dữ liệu động (như danh sách liên kết) chỉ cần đổi con trỏ khi thêm, xóa hoặc gộp → (D) đúng. Các phương án sai: (A) tốn thêm bộ nhớ cho con trỏ; (B) không truy cập trực tiếp theo chỉ số được; (C) không nhảy thẳng tới phần tử giữa nên không áp dụng tìm nhị phân chuẩn."
+      }
+    },
+    "lst-012": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "動態記憶體配置的三種策略中，「最不適法（Worst Fit）」會搜尋整個可用空間串列並挑選「最大的一塊」來配置，期盼切完剩下的區塊仍足夠大可供後續使用，故選 (A)。其餘選項：(B) 最適法（Best Fit）找「能容納且最小」的區塊；(C) 先適法（First Fit）找第一個足夠大的區塊；(D) 錯。",
+        "vi": "Trong quản lý bộ nhớ động, thuật toán **Worst Fit (最不適法)** duyệt toàn bộ danh sách vùng trống và chọn **khối lớn nhất** để cấp phát (nhằm để lại phần dư còn đủ lớn) → chọn (A). Các phương án sai: (B) Best Fit chọn khối nhỏ nhất nhưng đủ chứa; (C) First Fit chọn khối đầu tiên đủ chứa; (D) sai."
+      }
+    },
+    "lst-013": {
+      "answer": 1,
+      "confidence": "medium",
+      "viOptions": {
+        "A": "Worst fit (最不適法)",
+        "B": "Best fit (最適法)",
+        "C": "First fit (先適法)",
+        "D": "Tất cả đều đúng"
+      },
+      "explanation": {
+        "zh": "依台灣資料結構教材標準題庫，「最適法（Best Fit）」挑選最接近需求大小的可用區塊，單次配置留下的閒置浪費最少、記憶體利用率最高，故選 (B)。（註：實務上 Best Fit 可能產生較多細小碎片，但依教材分類標準答最適法。）其餘選項：(A) 最不適法專挑最大塊；(C) 先適法著重搜尋速度而非空間最佳利用；(D) 錯。",
+        "vi": "Theo chuẩn giáo trình Cấu trúc dữ liệu Đài Loan, **Best Fit (最適法)** chọn khối trống vừa khít nhất với nhu cầu nên hạn chế cắt nhỏ các khối lớn và đạt hiệu quả sử dụng bộ nhớ cao nhất → chọn (B). (Lưu ý: về mặt thực tế Best Fit có thể sinh nhiều mảnh vụn nhỏ, nhưng đáp án chuẩn của sách là Best Fit). Các phương án sai: (A) Worst Fit chọn khối lớn nhất; (C) First Fit ưu tiên tốc độ tìm nhanh; (D) sai."
+      }
+    },
+    "tre-001": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "樹狀結構是非空有限節點集合，其中至少有一個位於最頂端的特定節點稱為「根（Root）」，故選 (C)。其餘選項：(A) 頂點（Vertex）常用於圖形（Graph）；(B) 主節點與 (D) 頭（Head，常用於串列）均非樹的標準定義名稱。",
+        "vi": "Theo định nghĩa mục 6-1, cây không được rỗng và phải có ít nhất một nút đặc biệt nằm trên cùng gọi là **Gốc (Root)** → chọn (C). Các phương án sai: (A) Đỉnh dùng cho đồ thị; (B) Nút chính không phải thuật ngữ chuẩn; (D) Đầu (Head) dùng cho danh sách liên kết."
+      }
+    },
+    "tre-002": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "樹的定義規定：除去根節點後，其餘節點可劃分為 T₁, T₂, …, Tₙ 等數個「互斥（Disjoint，互不相交）」的子樹，確保樹中不會出現迴圈或共用節點，故選 (D)。其餘選項：(A) 交集、(B) 聯集、(C) 差集皆非子樹間的集合關係。",
+        "vi": "Ngoài nút gốc, phần còn lại của cây chia thành các cây con T₁, T₂, …, Tₙ là các tập **rời nhau (互斥 / disjoint)** để không có nút chung hay chu trình → chọn (D). Các phương án (A) Giao, (B) Hợp, (C) Hiệu đều là phép toán tập hợp, không phải quan hệ giữa các cây con."
+      }
+    },
+    "tre-003": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "沒有任何子節點、即分支度（Degree）為 0 的節點稱為「樹葉（Leaf / 終端節點 Terminal Node）」，故選 (B)。其餘選項：(A) 樹根是最頂端節點；(C) 路徑是節點間的邊序列；(D) 二元樹是分支度 ≤ 2 的樹。",
+        "vi": "Nút không có nút con nào (bậc Degree = 0) được gọi là **nút lá (樹葉 / Leaf / Terminal Node)** → chọn (B). Các phương án sai: (A) Gốc là nút trên cùng; (C) Đường đi là chuỗi cạnh nối giữa các nút; (D) Cây nhị phân là loại cây có bậc tối đa 2."
+      }
+    },
+    "tre-004": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "對照教材圖 6-1（tr.289 專有術語表）：根節點 A 位於第 1 階層（Level 1），B 是 A 的子節點位於第 2 階層，E 與 F 是 B 的子節點位於第 3 階層，整棵樹高度為 4。因此「E 節點的階度為 1」明顯錯誤，選 (B)。其餘 (A)(C)(D) 均與圖 6-1 一致。",
+        "vi": "Đối chiếu bảng thuật ngữ Hình 6-1 (tr.289): nút gốc `A` ở mức 1, con `B` ở mức 2, con của `B` là `E` và `F` nên `E` phải ở mức 3 (không thể ở mức 1), chiều cao cây là 4. Vậy phát biểu (B) «Nút E ở mức 1» là KHÔNG đúng → chọn (B). Các phương án (A), (C), (D) đều đúng theo Hình 6-1."
+      }
+    },
+    "tre-005": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依題示邊關係建立樹：A 有子節點 B、C；B→D→H（僅 H 無子節點，1 片葉）；C 有子節點 E、F、G（三者皆無子節點，3 片葉）。總樹葉節點為 {H, E, F, G} 共 4 個，選 (A)。其餘選項 3、9、11 與實際節點數不符（全樹總計 8 個節點）。",
+        "vi": "Dựng cây theo mô tả: `A` có con `B, C`; nhánh `B → D → H` kết thúc tại lá `H` (1 lá); nhánh `C` có 3 con `E, F, G` đều không có con tiếp (3 lá). Tập nút lá là `{H, E, F, G}` gồm **4 nút lá** → chọn (A). Các phương án (B) 3, (C) 9, (D) 11 đều sai (cả cây chỉ có 8 nút)."
+      }
+    },
+    "tre-006": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "從根節點到所有葉節點中最長路徑的階層數（或長度），定義為樹的「高度（Height / 深度 Depth）」，故選 (A)。其餘選項：(B) 階層（Level）指單一節點所在層數；(C) 根節點是最上層節點；(D) 葉節點是無子節點的終端節點。",
+        "vi": "Đường đi dài nhất từ nút gốc đến các nút lá gọi là **Chiều cao (高度 / Height)** của cây → chọn (A). Các phương án sai: (B) Mức (Level) chỉ tầng của một nút riêng lẻ; (C) Nút gốc là nút đầu tiên; (D) Nút lá là nút bậc 0."
+      }
+    },
+    "tre-007": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 6-2 節（tr.290–293）：若直接用鏈結串列表示分支度為 k 的樹，每個節點都須固定配置 k 個 Link 欄位，其中大量葉節點與空分支的 Link 皆指向 Null，造成極大比例的「浪費空間」，故選 (A)。其餘 (B)(C)(D) 均非此表示法在教材中的核心結論。",
+        "vi": "Theo mục 6-2 giáo trình (tr.290–293), biểu diễn cây bậc k trực tiếp bằng Linked List buộc mỗi nút phải cấp sẵn k trường con trỏ Link; phần lớn con trỏ ở các nút lá và nhánh trống đều trỏ Null nên **rất tốn không gian** → chọn (A). Các phương án (B), (C), (D) không đúng với đặc điểm này."
+      }
+    },
+    "tre-008": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "樹有 n 個節點、每個節點必須預留 k 個 Link 欄位（對應樹的分支度 k），因此總共必須配置 n × k 個 Link 空間，選 (C)。其餘選項：(A) n² 不正確；(B) n−1 是「實際有使用」的 Link 數；(D) n×k−(n−1) 是「被浪費（Null）」的 Link 數。",
+        "vi": "Cây có n nút và mỗi nút đều có k trường con trỏ (theo bậc k của cây), nên tổng số không gian Link cần cấp là **`n × k`** → chọn (C). Các phương án sai: (A) `n²` sai; (B) `n − 1` là số Link thực sự được dùng; (D) `n×k − (n−1)` là số Link bị lãng phí (Null)."
+      }
+    },
+    "tre-009": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "總 Link 數為 n×k；除根節點外每個節點各被 1 個指標指到，故實際有使用的 Link 數為 n−1。相減即得浪費（指向 Null）的 Link 數為 n×k − (n−1)，選 (D)。其餘選項：(B) n−1 是有使用的 Link 數；(C) n×k 是總 Link 數；(A) n² 錯誤。",
+        "vi": "Tổng số Link là `n × k`. Một cây có n nút chỉ có đúng `n − 1` cạnh nối nên chỉ dùng `n − 1` Link. Do đó số Link lãng phí (trỏ Null) là **`n×k − (n−1)`** → chọn (D). (B) là số Link có dùng, (C) là tổng Link, (A) sai."
+      }
+    },
+    "tre-010": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "浪費比例 = 浪費 Link 數 / 總 Link 數 = [n×k − (n−1)] / (n×k) = 1 − (n−1)/(n×k) ≈ 1 − 1/k = (k−1)/k，故選 (D)。其餘選項 (A) n²、(B) n−1、(C) n×k 均為個數而非介於 0 與 1 之間的比例。",
+        "vi": "Tỉ lệ Link lãng phí = `[n×k − (n−1)] / (n×k) = (k − 1)/k + 1/(n×k) ≈ (k − 1)/k` → chọn (D). Các phương án (A), (B), (C) là số lượng chứ không phải tỉ lệ."
+      }
+    },
+    "tre-011": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "將 k = 2 代入浪費比例公式 (k−1)/k = (2−1)/2 = 1/2（即二元樹鏈結表示法約有一半的指標為 Null，是所有 k ≥ 2 中浪費最低者），故選 (B)。其餘選項：(C) 2/3 對應 k=3；(D) 3/4 對應 k=4；(A) 1 錯誤。",
+        "vi": "Thay `k = 2` vào công thức tỉ lệ lãng phí `(k − 1)/k` ta được `(2 − 1)/2 = 1/2` (khoảng 50% con trỏ là Null) → chọn (B). (C) 2/3 ứng với k=3; (D) 3/4 ứng với k=4; (A) 1 là sai."
+      }
+    },
+    "tre-012": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "二元樹第 i 階度（根為第 1 階）最多有 2^(i−1) 個節點。將 i = 4 代入得 2^(4−1) = 2³ = 8 個，故選 (B)。其餘選項：(A) 7 是高度 3 的總節點上限；(C) 15 是高度 4 的總節點上限；(D) 16 是第 5 階度的上限。",
+        "vi": "Ở mức thứ i (gốc ở mức 1) của cây nhị phân có tối đa `2^(i−1)` nút. Với `i = 4`: `2^(4−1) = 2³ = 8` nút → chọn (B). (A) 7 là tổng nút tối đa của cây cao 3; (C) 15 là tổng nút tối đa của cây cao 4; (D) 16 là tối đa ở mức 5."
+      }
+    },
+    "tre-013": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "高度為 h 的二元樹（根為高度 1）最多共有 2^h − 1 個節點。代入 h = 4 得 2⁴ − 1 = 16 − 1 = 15 個（1 + 2 + 4 + 8 = 15），故選 (A)。其餘選項：(B) 16 忘了減 1；(C) 31 是高度 5 的上限；(D) 32 錯誤。",
+        "vi": "Cây nhị phân chiều cao `h` có tối đa `2^h − 1` nút. Với `h = 4`: `2⁴ − 1 = 15` nút (1 + 2 + 4 + 8 = 15) → chọn (A). (B) 16 quên trừ 1; (C) 31 là cây cao 5; (D) 32 sai."
+      }
+    },
+    "tre-014": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "高度為 h 的二元樹最多容納 2^h − 1 個節點。h = 4 最多只裝 2⁴−1 = 15 個（裝不下 25 個）；h = 5 最多裝 2⁵−1 = 31 個（≥ 25），因此最小深度為 ⌊log₂(25)⌋ + 1 = 4 + 1 = 5，選 (B)。(A) 4 裝不下；(C) 6 非最小；(D) 3 最多只裝 7 個。",
+        "vi": "Cây nhị phân sâu `h` chứa tối đa `2^h − 1` nút. Với `h = 4` chỉ chứa tối đa 15 nút (< 25); với `h = 5` chứa tối đa `2⁵ − 1 = 31` nút (≥ 25). Công thức: `⌊log₂(25)⌋ + 1 = 5` → chọn (B). (A) 4 và (D) 3 không đủ chứa; (C) 6 không phải nhỏ nhất."
+      }
+    },
+    "tre-015": {
+      "answer": 2,
+      "confidence": "low",
+      "needsReview": true,
+      "explanation": {
+        "zh": "【題目爭議與假設】依教材第 6-1、6-3 節標準定義，本題四個選項：(A) 有樹根、(B) 終點節點分支度為 0、(C) 高度 h 二元樹最多 2^h−1 個節點、(D) n 節點有 n−1 條連線——在以「根為高度 1」的慣例下竟然「全部都正確」，屬於原題印刷或定義混用問題。唯一會出錯的合理解釋是：部分考題採用「根節點高度為 0」的定義，此時高度 h 的二元樹最多有 2^(h+1) − 1 個節點，使得 (C) 2^h−1 成為錯誤敘述（且本題題幹問「樹狀結構」而 (C) 卻突然限縮在二元樹）。故暫選 (C) 並標記 low / needsReview 提醒留意。",
+        "vi": "[Lưu ý nghi vấn đề gốc] Đối chiếu đúng giáo trình mục 6-1 và 6-3 (quy ước gốc ở mức 1), cả 4 phát biểu (A), (B), (C), (D) đều đúng! Đây là lỗi đề gốc trộn quy ước chiều cao. Cách giải thích hợp lý duy nhất để chọn 1 câu sai là: nếu tính chiều cao cây từ gốc = 0 thì cây nhị phân cao `h` có tối đa `2^(h+1) − 1` nút chứ không phải `2^h − 1` (đồng thời đề hỏi về «cây tổng quát» trong khi (C) lại ghi công thức cây nhị phân). Tạm chọn (C), đặt `confidence: low` và `needsReview: true` để người học lưu ý."
+      }
+    },
+    "tre-016": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "n 個節點能排出的不同二元樹個數為卡塔蘭數（Catalan Number）：b(n) = C(2n, n) / (n + 1)。代入 n = 4：C(8, 4) / 5 = 70 / 5 = 14 種，故選 (B)。其餘選項 (A) 10、(C) 20、(D) 24 皆計算錯誤。",
+        "vi": "Số cây nhị phân khác nhau tạo từ `n` nút tính bằng số Catalan: `b(n) = C(2n, n) / (n + 1)`. Với `n = 4`: `C(8, 4) / 5 = 70 / 5 = 14` cây → chọn (B). Các phương án (A) 10, (C) 20, (D) 24 đều sai."
+      }
+    },
+    "tre-017": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "高度 h 的二元樹最多有 2^h − 1 個節點。當 h = 8 時最多 2⁸ − 1 = 255 個（小於 300）；當 h = 9 時最多 2⁹ − 1 = 511 個（≥ 300）。故最小高度為 ⌊log₂(300)⌋ + 1 = 8 + 1 = 9，選 (C)。(A) 2、(B) 5 遠不足 300；(D) 12 非最小高度。",
+        "vi": "Cây cao 8 chỉ chứa tối đa `2⁸ − 1 = 255` nút (< 300); cây cao 9 chứa tối đa `2⁹ − 1 = 511` nút (≥ 300). Vậy chiều cao nhỏ nhất là `⌊log₂(300)⌋ + 1 = 9` → chọn (C). (A) 2 và (B) 5 không đủ; (D) 12 chưa phải nhỏ nhất."
+      }
+    },
+    "tre-018": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 6-3 節性質，深度（高度）為 K 的二元樹每層排滿時（滿二元樹）共有 1 + 2 + 4 + … + 2^(K−1) = 2^K − 1 個節點，故選 (D)。其餘選項：(A) 1 僅為 K=1；(B) K 是斜曲二元樹的最少節點數；(C) K−1 錯誤。",
+        "vi": "Cây nhị phân có độ sâu `K` chứa nhiều nhất `1 + 2 + … + 2^(K−1) = 2^K − 1` nút → chọn (D). (A) 1 chỉ đúng khi K=1; (B) `K` là số nút tối thiểu (cây lệch); (C) `K − 1` sai."
+      }
+    },
+    "tre-019": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "高度為 h 的二元樹（如完全向左傾斜的斜曲二元樹）每層只需放 1 個節點，最少只要「h 個」節點，而非「h+1 個」，故 (A) 為非。其餘三項皆為教材第 6-3 節正確性質：(B) 第 i 層最多 2^(i−1) 個；(C) 總節點最多 2^h − 1 個；(D) 葉節點數 n₀ = n₂ + 1。",
+        "vi": "Cây nhị phân chiều cao `h` (khi lệch hoàn toàn về một phía) mỗi tầng chỉ cần 1 nút, nên có ít nhất **`h` nút** chứ không phải `h + 1` nút → (A) là phát biểu SAI. Các phương án (B), (C), (D) đều là 3 tính chất đúng trong mục 6-3."
+      }
+    },
+    "tre-020": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "設總節點數 n = n₀ + n₁ + n₂，總邊數 E = n − 1 = n₁ + 2n₂，兩式消去 n₁ 得 n₀ = n₂ + 1（葉節點個數恆比分支度為 2 的節點多 1 個），故選 (C)。其餘 (A)(B)(D) 均與證明結果不符。",
+        "vi": "Ta có tổng số nút `n = n₀ + n₁ + n₂` và tổng số cạnh `E = n − 1 = n₁ + 2n₂`. Khử `n₁` suy ra **`n₀ = n₂ + 1`** (số nút lá luôn nhiều hơn số nút bậc 2 đúng 1 nút) → chọn (C). Các phương án (A), (B), (D) đều sai hệ số hoặc ngược vế."
+      }
+    },
+    "tre-021": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "非空二元樹的終端節點數 a（即 n₀）與分支度 2 之節點數 b（即 n₂）應滿足 a = b + 1，而非 b = a + 1，故 (D) 不正確。其餘皆正確：(A) 二元樹允許為空集合；(B) 每個節點分支度必為 0、1 或 2；(C) 一般二元樹未必滿足 AVL 平衡條件。",
+        "vi": "Trong cây nhị phân không rỗng có `a` nút lá (`n₀`) và `b` nút bậc 2 (`n₂`), hệ thức đúng là `a = b + 1`, ngược với `b = a + 1` → (D) KHÔNG đúng. Các phương án (A), (B), (C) đều đúng."
+      }
+    },
+    "srt-001": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "當資料量過大無法一次載入主記憶體，必須借助硬碟等輔助記憶體分批處理的排序稱為「外部排序（External Sort）」，故選 (A)。其餘選項：(B) 內部排序全程在主記憶體進行；(C) 快速排序與 (D) 插入排序皆屬內部排序演算法。",
+        "vi": "Khi dữ liệu quá lớn không nạp hết vào bộ nhớ chính mà phải dùng bộ nhớ phụ (ổ cứng) để sắp xếp, gọi là **Sắp xếp ngoài (External Sort)** → chọn (A). (B) Sắp xếp trong chạy toàn bộ trên RAM; (C), (D) là các thuật toán sắp xếp trong cụ thể."
+      }
+    },
+    "srt-002": {
+      "answer": 3,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Sắp xếp đặt ngoài",
+        "B": "Sắp xếp đặt giữa",
+        "C": "Sắp xếp ngoài",
+        "D": "Sắp xếp trong"
+      },
+      "explanation": {
+        "zh": "資料量小、能全部載入主記憶體（RAM）內完成的排序稱為「內部排序（Internal Sort）」，故選 (D)。其餘選項：(C) 外部排序需使用輔助記憶體；(A) 外置排序與 (B) 中置排序皆非標準分類名稱。",
+        "vi": "Phương pháp nạp toàn bộ dữ liệu vào bộ nhớ chính (RAM) để sắp xếp gọi là **Sắp xếp trong (Internal Sort)** → chọn (D). (C) Sắp xếp ngoài dùng bộ nhớ phụ; (A), (B) không phải tên phân loại chuẩn."
+      }
+    },
+    "srt-003": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "鍵值相同的資料在排序後仍維持與排序前相同的先後相對位置，此性質稱為「穩定排序（Stable Sort）」，選 (D)。其餘選項：(C) 不穩定排序會改變相同鍵值的相對次序；(A) 同步、(B) 即時皆非排序分類。",
+        "vi": "Thuật toán giữ nguyên vị trí tương đối giữa các phần tử có cùng khóa trước và sau khi sắp xếp gọi là **Sắp xếp ổn định (Stable Sort)** → chọn (D). (C) Không ổn định là ngược lại; (A), (B) là phương án nhiễu."
+      }
+    },
+    "srt-004": {
+      "answer": 2,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Sắp xếp đồng bộ",
+        "B": "Sắp xếp thời gian thực",
+        "C": "Sắp xếp không ổn định",
+        "D": "Sắp xếp ổn định"
+      },
+      "explanation": {
+        "zh": "排序前兩個同鍵值元素順序是 `3` 在前、`3*` 在後；排序後變為 `3*` 在前、`3` 在後，相同鍵值的相對位置發生對調，因此為「不穩定排序（Unstable Sort）」，選 (C)。其餘選項：(D) 穩定排序應為 `1, 3, 3*, 5, 10, 19`；(A)(B) 非排序分類。",
+        "vi": "Trước khi sắp xếp `3` đứng trước `3*`, nhưng sau khi sắp xếp `3*` lại đứng trước `3` — thứ tự tương đối của hai phần tử cùng khóa đã bị đảo ngược → đây là **Sắp xếp không ổn định (Unstable Sort)** → chọn (C). Nếu ổn định (D) thì kết quả phải là `1, 3, 3*, 5, 10, 19`."
+      }
+    },
+    "srt-005": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "對照教材表 8-1：快速排序（Quick Sort）平均時間複雜度為 O(n log₂n)，且常數因子小，實務上平均速度最快，選 (D)。其餘三者：(A) 氣泡、(B) 選擇、(C) 插入排序的平均時間複雜度皆為 O(n²)。",
+        "vi": "Theo Bảng 8-1 giáo trình, **Sắp xếp nhanh (Quick Sort)** có độ phức tạp trung bình `O(n log₂n)` và tốc độ thực tế nhanh nhất → chọn (D). Ba thuật toán còn lại (A) Nổi bọt, (B) Chọn, (C) Chèn đều có độ phức tạp trung bình `O(n²)`."
+      }
+    },
+    "srt-006": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "排序最基本的兩個步驟是「比較（Comparison）」與「交換／移動（Swapping / Moving）」，而不是「比較與搜尋」，故 (D) 錯誤。其餘皆正確：(A) 排序即依特定順序排列；(B) 分內部與外部排序；(C) 氣泡排序因 O(n²) 僅適合少量資料。",
+        "vi": "Hai thao tác cơ bản nhất của sắp xếp là **so sánh** và **hoán đổi / dịch chuyển** dữ liệu, không phải «so sánh và tìm kiếm» → (D) SAI. Các phát biểu (A), (B), (C) đều chính xác."
+      }
+    },
+    "srt-007": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 8-1 節（tr.429）：內部與外部排序採用不同演算法的最主要原因是「資料量太大，無法一次全部放入主記憶體（RAM）中」，必須分批自外部儲存體讀寫合併，故選 (D)。(A) 存取較慢是連帶影響但非根本分類主因；(B) 編碼相同；(C) 早期外存磁帶多為循序存取。",
+        "vi": "Theo mục 8-1 giáo trình (tr.429), nguyên nhân chính khiến sắp xếp trong và sắp xếp ngoài phải dùng phương pháp khác nhau là **dữ liệu quá lớn, không thể nạp toàn bộ cùng lúc vào bộ nhớ chính (RAM)** → chọn (D). (A) chỉ là hệ quả đi kèm; (B) không đổi cách mã hóa; (C) sai."
+      }
+    },
+    "srt-008": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "對照教材表 8-1（tr.430）：堆積排序法（Heap Sort）在交換堆頂與末元素並重整堆積時會打亂相同鍵值的相對次序，屬於「不穩定（Unstable）」排序，故 (B) 為非。其餘皆與表 8-1 一致：(A) 插入排序穩定；(C) 合併排序穩定；(D) 選擇排序不穩定。",
+        "vi": "Theo Bảng 8-1 giáo trình (tr.430), **Sắp xếp vun đống (Heap Sort)** là thuật toán **KHÔNG ổn định** (Unstable), vì bước đổi chỗ gốc heap với phần tử cuối làm đảo vị trí tương đối các khóa bằng nhau → (B) SAI. Các phương án (A) Chèn ổn định, (C) Trộn ổn định, (D) Chọn không ổn định đều đúng."
+      }
+    },
+    "srt-009": {
+      "answer": 3,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Sắp xếp chọn",
+        "B": "Sắp xếp chèn",
+        "C": "Sắp xếp nổi bọt",
+        "D": "Sắp xếp nhanh"
+      },
+      "explanation": {
+        "zh": "在四種內部排序法中，快速排序（Quick Sort）平均時間複雜度為 O(n log₂n)，遠快於選擇、插入與氣泡排序的 O(n²)，故選 (D)。",
+        "vi": "Trong 4 phương pháp trên, **Sắp xếp nhanh (Quick Sort)** có thời gian trung bình `O(n log₂n)`, nhanh hơn hẳn so với `O(n²)` của Chọn (A), Chèn (B) và Nổi bọt (C) → chọn (D)."
+      }
+    },
+    "srt-010": {
+      "answer": 1,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Sắp xếp chèn cần O(n²) trong trường hợp xấu nhất",
+        "B": "Sắp xếp nhanh cần O(n log n) trong trường hợp xấu nhất",
+        "C": "Sắp xếp trộn cần O(n log n) trong trường hợp xấu nhất",
+        "D": "Sắp xếp nổi bọt cần O(n²) trong trường hợp xấu nhất"
+      },
+      "explanation": {
+        "zh": "快速排序（Quick Sort）當資料已排序且每次基準值（Pivot）都挑到最大或最小值時，分區極度不均，最壞情況時間複雜度會退化為 O(n²) 而非 O(n log n)，故 (B) 錯誤。其餘 (A) 插入 O(n²)、(C) 合併 O(n log n)、(D) 氣泡 O(n²) 均正確。",
+        "vi": "Sắp xếp nhanh (Quick Sort) khi chọn phải pivot cực trị (ví dụ mảng đã có thứ tự sẵn) sẽ suy biến thành **`O(n²)`** ở trường hợp xấu nhất chứ không phải `O(n log n)` → (B) SAI. Các phương án (A), (C), (D) đều đúng theo Bảng 8-1."
+      }
+    },
+    "srt-011": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "氣泡排序法共有 n−1 輪外迴圈，總比較次數為 (n−1) + (n−2) + … + 1 = n(n−1)/2，因此時間複雜度（效率）為 O(n²)，選 (D)。(A) O(1)、(B) O(n)、(C) O(n log n) 均不符。",
+        "vi": "Sắp xếp nổi bọt chạy `n − 1` vòng, tổng số lần so sánh là `n(n − 1)/2`, nên độ phức tạp thời gian là **`O(n²)`** → chọn (D). Các phương án (A), (B), (C) đều sai."
+      }
+    },
+    "srt-012": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 8-2 節氣泡排序（由左至右掃描、由小到大）：從頭比較相鄰元素 `21` 與 `19`，因 21 > 19 立即執行「第一次交換」，陣列成為 `19, 21, 37, 5, 2`，故選 (A)。其餘選項：(B)(C) 皆非第一次交換後的結果；(D) 是把最小數 2 移到開頭而非氣泡首輪交換。",
+        "vi": "Theo thuật toán nổi bọt tăng dần (quét từ trái sang phải, mục 8-2): cặp đầu tiên là `21` và `19`, do `21 > 19` nên lập tức hoán đổi ở lần đầu tiên, thu được **`19, 21, 37, 5, 2`** → chọn (A). Các phương án (B), (C), (D) đều sai vị trí."
+      }
+    },
+    "srt-013": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "遞減氣泡排序（由左至右掃描，若左 < 右則交換），追蹤第一次循環（Pass 1）：\n初始 `30, 50, 20, 60, 40`\n① 比 (30, 50)：30 < 50 交換 → `50, 30, 20, 60, 40`\n② 比 (30, 20)：不換\n③ 比 (20, 60)：20 < 60 交換 → `50, 30, 60, 20, 40`\n④ 比 (20, 40)：20 < 40 交換 → `50, 30, 60, 40, 20`（最小值 20 沉到最右端）。故選 (B)。其餘 (A)(C)(D) 均與模擬結果不符。",
+        "vi": "Mô phỏng vòng lặp đầu tiên (Pass 1) của nổi bọt giảm dần (quét trái → phải, nếu trái < phải thì đổi):\nBan đầu `30, 50, 20, 60, 40`\n① So (30, 50): đổi → `50, 30, 20, 60, 40`\n② So (30, 20): giữ nguyên\n③ So (20, 60): đổi → `50, 30, 60, 20, 40`\n④ So (20, 40): đổi → **`50, 30, 60, 40, 20`** (số nhỏ nhất 20 nổi về cuối). Chọn (B). Các phương án (A), (C), (D) đều sai."
+      }
+    },
+    "srt-014": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "氣泡排序由外層迴圈控制回合數（n−1 次）、內層迴圈控制相鄰元素比較，只需「2 層」巢狀迴圈即可排序任意數量 n（包含 10 個）的資料，故選 (B)。(A) 1 層不足以完成排序；(C) 10 與 (D) 9 是資料筆數或回合數，不是迴圈層數。",
+        "vi": "Sắp xếp nổi bọt gồm 1 vòng lặp ngoài kiểm soát số lượt (`n − 1`) và 1 vòng lặp trong so sánh cặp kề nhau, tức luôn chỉ cần **2 tầng** vòng lặp lồng nhau bất kể có bao nhiêu phần tử → chọn (B). (A) 1 tầng không đủ; (C) 10 và (D) 9 là số phần tử/số lượt chứ không phải số tầng lồng."
+      }
+    },
+    "srt-015": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "對照教材表 8-1：氣泡排序法（Bubble Sort）平均時間複雜度為 O(n²)，不為 O(n log n)，故選 (C)。其餘三者：(A) 堆積排序、(B) 快速排序、(D) 合併排序在平均情況下皆為 O(n log n)。",
+        "vi": "Theo Bảng 8-1, **Sắp xếp nổi bọt (Bubble Sort)** có độ phức tạp trung bình `O(n²)`, KHÔNG phải `O(n log n)` → chọn (C). Cả (A) Heap, (B) Nhanh và (D) Trộn đều có trung bình `O(n log n)`."
+      }
+    },
+    "srt-016": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "選擇排序法對 n = 5 筆資料的比較次數固定為 n(n−1)/2：第 1 輪比 4 次、第 2 輪比 3 次、第 3 輪比 2 次、第 4 輪比 1 次，總計 4 + 3 + 2 + 1 = 10 次，故選 (C)。(A) 8、(B) 9、(D) 11 均與公式不符。",
+        "vi": "Sắp xếp chọn với `n = 5` phần tử luôn thực hiện số lần so sánh cố định bằng `n(n − 1)/2 = 4 + 3 + 2 + 1 = 10` lần (không phụ thuộc dữ liệu vào) → chọn (C). Các phương án (A) 8, (B) 9, (D) 11 đều sai."
+      }
+    },
+    "srt-017": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "選擇排序法（由大到小）逐步模擬：初始 `22, 35, 62, 15, 47`\n• 第 1 次循環：在索引 0..4 中找最大值 62（索引 2），與索引 0 的 22 交換 → `62, 35, 22, 15, 47`\n• 第 2 次循環：在索引 1..4 中找最大值 47（索引 4），與索引 1 的 35 交換 → `62, 47, 22, 15, 35`。\n故選 (C)。(A)(B) 誤動了 22、15、35 的相對位置；(D) 未把最大值放前面。",
+        "vi": "Mô phỏng sắp xếp chọn giảm dần trên `22, 35, 62, 15, 47`:\n• Vòng 1: Tìm max là `62` (vị trí 2), đổi chỗ với phần tử đầu `22` → `62, 35, 22, 15, 47`.\n• Vòng 2: Tìm max trong phần còn lại `[35, 22, 15, 47]` là `47` (vị trí 4), đổi chỗ với `35` → **`62, 47, 22, 15, 35`**.\nChọn (C). Các phương án (A), (B), (D) đều sai vị trí sau đổi chỗ."
+      }
+    },
+    "srt-018": {
+      "answer": 3,
+      "confidence": "high",
+      "viOptions": {
+        "A": "7 lần",
+        "B": "1 lần",
+        "C": "8 lần",
+        "D": "9 lần"
+      },
+      "explanation": {
+        "zh": "選擇排序法排列 n 筆資料需進行 n − 1 次排序循環（前 n−1 個就定位後，最後 1 個自然已在正確位置）。n = 10 時為 10 − 1 = 9 次，故選 (D)。(A) 7、(B) 1、(C) 8 均不足。",
+        "vi": "Sắp xếp chọn với `n` phần tử luôn cần `n − 1` vòng lặp (khi `n − 1` phần tử đã đúng chỗ thì phần tử cuối tự động đúng chỗ). Với `n = 10` cần `10 − 1 = 9` vòng → chọn (D). (A) 7, (B) 1, (C) 8 đều thiếu."
+      }
+    },
+    "srt-019": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "同第 18 題原理，n = 30 個攤位以選擇排序法排列，需要 n − 1 = 30 − 1 = 29 次排序循環，選 (D)。(A) 30 多算了最後 1 筆；(B) 28 少 1 輪；(C) 31 錯誤。",
+        "vi": "Tương tự câu 18, sắp xếp chọn `n = 30` gian hàng cần `n − 1 = 30 − 1 = 29` vòng lặp → chọn (D). (A) 30, (B) 28, (C) 31 đều sai."
+      }
+    },
+    "srt-020": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "選擇排序法（由大到小）逐步追蹤：初始 `24, 57, 48, 37, 12, 92, 86, 34`\n• Pass 1：找最大值 92（索引 5）與索引 0 的 24 交換 → `92, 57, 48, 37, 12, 24, 86, 34`\n• Pass 2：在索引 1..7 找最大值 86（索引 6）與索引 1 的 57 交換 → `92, 86, 48, 37, 12, 24, 57, 34`。\n故選 (B)。其餘選項：(A)(D) 把 57 誤留在索引 2；(C) 已完全排好，不是 Pass 2。",
+        "vi": "Mô phỏng sắp xếp chọn giảm dần trên `24, 57, 48, 37, 12, 92, 86, 34`:\n• Pass 1: Max là `92` (vị trí 5), đổi chỗ với `24` (vị trí 0) → `92, 57, 48, 37, 12, 24, 86, 34`.\n• Pass 2: Max của phần còn lại là `86` (vị trí 6), đổi chỗ với `57` (vị trí 1) → **`92, 86, 48, 37, 12, 24, 57, 34`**.\nChọn (B). (A), (D) đặt sai vị trí số 57; (C) là kết quả cuối cùng chứ không phải Pass 2."
+      }
+    },
+    "srt-021": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 8-4 節生活舉例（tr.444）：玩撲克牌時左手拿已排好的牌，右手每次摸一張新牌並插入左手牌堆中的適當位置，這正是「插入排序法（Insertion Sort）」的運作方式，選 (C)。其餘 (A) 選擇、(B) 快速、(D) 合併均非此比喻。",
+        "vi": "Theo ví dụ đời thường mục 8-4 giáo trình (tr.444): khi chơi bài tây, tay trái cầm các lá đã xếp thứ tự, mỗi lần rút một lá mới rồi chèn vào đúng chỗ — đó chính là ý tưởng của **Sắp xếp chèn (Insertion Sort)** → chọn (C). Các phương án (A), (B), (D) không đúng."
+      }
+    },
+    "srt-022": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "每次從未排序集合依序取出一筆資料，與已排序集合比較並插入適當位置以維持已排序狀態，這正是「插入排序法（Insertion Sort）」的定義，選 (A)。其餘選項：(B) 合併排序是將兩個已排序子陣列合併；(C) 快速排序依基準值分割；(D) 氣泡排序相鄰兩兩交換。",
+        "vi": "Lần lượt lấy từng phần tử chưa sắp, so sánh rồi chèn vào đúng vị trí trong phần đã sắp xếp là định nghĩa chính xác của **Sắp xếp chèn (Insertion Sort)** → chọn (A). (B) Trộn gộp hai dãy đã sắp; (C) Nhanh phân hoạch theo pivot; (D) Nổi bọt đổi chỗ phần tử kề nhau."
+      }
+    },
+    "sch-001": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 9-1 節（tr.502–503），資料結構中探討的四種標準搜尋法為循序搜尋、二分搜尋、二元樹搜尋與雜湊搜尋，並不包含「資料庫搜尋」，故選 (D)。(A)(B)(C) 皆為本章重點搜尋演算法。",
+        "vi": "Theo mục 9-1 giáo trình (tr.502–503), bốn phương pháp tìm kiếm trong môn Cấu trúc dữ liệu là tuần tự, nhị phân, cây nhị phân và băm — KHÔNG có «Tìm kiếm cơ sở dữ liệu» → chọn (D). (A), (B), (C) đều là các thuật toán tìm kiếm chuẩn."
+      }
+    },
+    "sch-002": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "資料量小、能一次完整載入主記憶體（RAM）中搜尋的動作稱為「內部搜尋（Internal Search）」，選 (B)。其餘選項：(D) 外部搜尋用於資料量太大須借重輔助記憶體者；(A)(C) 則是具體的搜尋演算法名稱。",
+        "vi": "Khi dữ liệu ít, nạp toàn bộ một lần vào bộ nhớ chính để tìm gọi là **Tìm kiếm trong (Internal Search)** → chọn (B). (D) Tìm kiếm ngoài dùng cho dữ liệu lớn trên ổ cứng; (A), (C) là tên thuật toán cụ thể."
+      }
+    },
+    "sch-003": {
+      "answer": 3,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Tìm kiếm tuần tự",
+        "B": "Tìm kiếm trong",
+        "C": "Tìm kiếm cây nhị phân",
+        "D": "Tìm kiếm ngoài"
+      },
+      "explanation": {
+        "zh": "資料量過大無法一次載入主記憶體、需借助外部輔助記憶體分批搜尋的動作稱為「外部搜尋（External Search）」，選 (D)。(B) 內部搜尋全在主記憶體；(A)(C) 是具體演算法。",
+        "vi": "Dữ liệu quá lớn không nạp hết vào RAM mà phải nhờ bộ nhớ phụ xử lý theo lô gọi là **Tìm kiếm ngoài (External Search)** → chọn (D). (B) Tìm kiếm trong chạy hoàn toàn trên RAM; (A), (C) là tên thuật toán cụ thể."
+      }
+    },
+    "sch-004": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "(A) 正確定義排序；(B) 正確定義搜尋；(C) 排序後的資料可啟用二分搜尋等高效率處理，三者皆正確，故選 (D) 以上皆是。",
+        "vi": "Cả 3 phát biểu đều đúng: (A) định nghĩa sắp xếp, (B) định nghĩa tìm kiếm, (C) dữ liệu đã sắp xếp giúp các thao tác tìm kiếm/xử lý sau đó nhanh hơn nhiều → chọn (D) Tất cả đều đúng."
+      }
+    },
+    "sch-005": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "循序搜尋法從頭逐筆比對，最壞情況（目標在最後一筆或不存在）需要比對全部 N 筆，故 1000 筆資料最多要搜尋 1000 次，選 (D)。(A) 1 是最佳情況；(B) 10 是二分搜尋的上限；(C) 11 錯誤。",
+        "vi": "Tìm kiếm tuần tự duyệt từ đầu đến cuối; trường hợp xấu nhất (ở cuối mảng hoặc không có) phải so sánh đủ `N = 1000` lần → chọn (D). (A) 1 là tốt nhất; (B) 10 là tối đa của tìm nhị phân; (C) 11 sai."
+      }
+    },
+    "sch-006": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "循序搜尋法搜尋一筆「已知存在」於 N 筆資料中的項目，平均比較次數公式為 (N + 1) / 2。代入 N = 15：(15 + 1) / 2 = 8 次，故選 (A)。(B) 7 漏了 +1；(C) 15 是最壞情況；(D) 2 錯誤。",
+        "vi": "Số lần so sánh trung bình của tìm tuần tự (khi phần tử chắc chắn tồn tại trong `N` phần tử) là `(N + 1) / 2`. Với `N = 15`: `(15 + 1) / 2 = 8` lần → chọn (A). (B) 7 quên cộng 1; (C) 15 là xấu nhất; (D) 2 sai."
+      }
+    },
+    "sch-007": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "不論資料是否已排序，只要目標剛好位在第 1 個位置，循序搜尋法最少只需要比較「1 次」即可找到，選 (D)。(B) 31 是最壞次數；(C) 5 接近 log₂31；(A) 32 錯誤。",
+        "vi": "Dù dữ liệu đã sắp xếp hay chưa, nếu phần tử cần tìm nằm ngay vị trí đầu tiên thì tìm tuần tự chỉ cần ít nhất **1 lần** so sánh → chọn (D). (B) 31 là trường hợp xấu nhất; (C) 5 là tối đa của tìm nhị phân; (A) 32 sai."
+      }
+    },
+    "sch-008": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "循序搜尋法的最佳情況（最快次數）永遠是目標在第一筆，只需比較 1 次（O(1)），與資料總數 500,000 無關，選 (A)。(B)(C)(D) 均大於 1。",
+        "vi": "Trường hợp tốt nhất (nhanh nhất) của tìm kiếm tuần tự luôn là tìm thấy ngay ở phần tử đầu tiên: **1 lần** so sánh, bất kể có 500.000 dữ liệu → chọn (A)."
+      }
+    },
+    "sch-009": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "循序搜尋法平均時間複雜度為 O(n)，慢於二分搜尋 O(log₂n)、平均二元樹搜尋 O(log₂n) 與均勻分佈下的內插搜尋 O(log log n)，故最慢的是 (A) 循序搜尋法。",
+        "vi": "**Tìm kiếm tuần tự** có độ phức tạp trung bình `O(n)`, chậm nhất so với Tìm nhị phân `O(log₂n)` (B), Cây nhị phân trung bình `O(log₂n)` (C) và Nội suy (D) → chọn (A)."
+      }
+    },
+    "sch-010": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "循序搜尋法（Sequential Search）因從頭到尾呈線性掃描，又稱為「線性搜尋法（Linear Search）」，選 (A)。(B) 二分、(C) 二元樹、(D) 費氏皆為不同的搜尋演算法。",
+        "vi": "Tìm kiếm tuần tự (Sequential Search) duyệt thẳng từng phần tử từ đầu đến cuối nên còn gọi là **Tìm kiếm tuyến tính (Linear Search)** → chọn (A). (B), (C), (D) là các thuật toán khác."
+      }
+    },
+    "sch-011": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "將發票「逐張比對」直到對中或檢查完所有發票，完全符合「循序搜尋（Sequential Search）」的動作，選 (C)。(A) 二分、(B) 費氏、(D) 內插皆要求資料事先排序並跳躍切分。",
+        "vi": "Kiểm tra hóa đơn bằng cách so từng tờ một từ đầu đến cuối chính là **Tìm kiếm tuần tự (Sequential Search)** → chọn (C). Các phương pháp (A), (B), (D) đều đòi hỏi dữ liệu đã sắp xếp và nhảy đoạn."
+      }
+    },
+    "sch-012": {
+      "answer": 0,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Tìm kiếm tuần tự",
+        "B": "Tìm kiếm nhị phân",
+        "C": "Tìm kiếm Fibonacci",
+        "D": "Tìm kiếm nội suy"
+      },
+      "explanation": {
+        "zh": "書架上的課本通常未依書名嚴格排序且數量不多，直接從頭到尾掃描即可找到，因此最適合「循序搜尋法」，選 (A)。(B)(C)(D) 均必須在資料已完整排序的前提下才能使用。",
+        "vi": "Sách trên giá thường số lượng ít và không sắp xếp nghiêm ngặt theo thứ tự từ điển, nên phù hợp nhất là quét từng cuốn bằng **Tìm kiếm tuần tự** → chọn (A). Ba phương pháp (B), (C), (D) đều bắt buộc dữ liệu phải sắp xếp sẵn."
+      }
+    },
+    "sch-013": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依循序搜尋平均比較次數公式 (N + 1) / 2，代入 N = 45：(45 + 1) / 2 = 23 次，故選 (B)。(A) 1 是最佳情況；(C) 45 是最壞情況；(D) 46 錯誤。",
+        "vi": "Áp dụng công thức trung bình của tìm tuần tự `(N + 1) / 2` với `N = 45`: `(45 + 1) / 2 = 23` lần → chọn (B). (A) 1 là tốt nhất; (C) 45 là xấu nhất; (D) 46 sai."
+      }
+    },
+    "sch-014": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "循序搜尋法最大的優點之一就是「資料無須事先排序」，因此「欲使用循序搜尋法,必須先將資料排序」明顯錯誤，選 (C)。其餘皆與教材表 9-1 一致：(A) 循序平均 (N+1)/2；(B) 二分最多 ⌊log₂N⌋+1；(D) 二分必須先排序。",
+        "vi": "Tìm kiếm tuần tự KHÔNG cần sắp xếp dữ liệu trước, nên phát biểu (C) «Dùng tuần tự phải sắp xếp trước» là KHÔNG đúng → chọn (C). Các phát biểu (A), (B), (D) đều đúng theo bảng so sánh mục 9-3."
+      }
+    },
+    "sch-015": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "線性搜尋複雜度為 O(n)，二分搜尋為 O(log₂n)；當資料愈多時線性搜尋反而比二分搜尋「慢得多」，因此 (A) 不是優點且敘述錯誤，選 (A)。其餘三項皆為線性搜尋優點：(B) 資料極少時線性法因常數小可能較快；(C) 無須事先排序；(D) 程式極簡。",
+        "vi": "Dữ liệu càng nhiều thì tìm tuyến tính `O(n)` càng chậm hơn rất nhiều so với tìm nhị phân `O(log₂n)`, nên (A) KHÔNG phải ưu điểm (và sai bản chất) → chọn (A). Các phương án (B), (C), (D) đều là ưu điểm của tìm tuyến tính."
+      }
+    },
+    "sch-016": {
+      "answer": 1,
+      "confidence": "high",
+      "viOptions": {
+        "A": "1 lần",
+        "B": "2 lần",
+        "C": "3 lần",
+        "D": "4 lần"
+      },
+      "explanation": {
+        "zh": "陣列 A[0..4] = [5, 13, 29, 33, 42]，目標 key = 33，依教材 M = ⌊(L+H)/2⌋ 逐步模擬：\n• 第 1 次：L=0, H=4 → M=2，A[2]=29；因 33 > 29，設 L = 3。\n• 第 2 次：L=3, H=4 → M=⌊7/2⌋=3，A[3]=33；33 == 33 找到！\n共比較 2 次，選 (B)。(A) 1 次只看到 29；(C)(D) 偏多。",
+        "vi": "Mô phỏng tìm nhị phân số `33` trên `A[0..4] = [5, 13, 29, 33, 42]` với `M = ⌊(L+H)/2⌋`:\n• Lần 1: `L=0, H=4 ⇒ M=2`, `A[2]=29`. Do `33 > 29` nên `L = 3`.\n• Lần 2: `L=3, H=4 ⇒ M=⌊7/2⌋=3`, `A[3]=33 == 33` ⇒ tìm thấy!\nTổng cộng **2 lần** so sánh → chọn (B)."
+      }
+    },
+    "sch-017": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "鍵值 {1..15}（索引 0..14，共 15 筆），目標 15，以 M = ⌊(L+H)/2⌋ 模擬：\n• 第 1 次：L=0, H=14 → M=7 (值 8)，15 > 8 → L=8\n• 第 2 次：L=8, H=14 → M=11 (值 12)，15 > 12 → L=12\n• 第 3 次：L=12, H=14 → M=13 (值 14)，15 > 14 → L=14\n• 第 4 次：L=14, H=14 → M=14 (值 15)，找到！\n共 4 次比較（正好等於 ⌊log₂15⌋ + 1 = 4），選 (C)。",
+        "vi": "Mô phỏng tìm `15` trong `{1..15}` (`L=0, H=14`):\n• Lần 1: `M=7` (giá trị `8`), `15 > 8 ⇒ L=8`\n• Lần 2: `M=11` (giá trị `12`), `15 > 12 ⇒ L=12`\n• Lần 3: `M=13` (giá trị `14`), `15 > 14 ⇒ L=14`\n• Lần 4: `M=14` (giá trị `15`) ⇒ tìm thấy!\nTổng cộng **4 lần** so sánh → chọn (C)."
+      }
+    },
+    "sch-018": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "二分搜尋法每次先計算並比對目前區間的「中間元素（Middle）」，再決定往前半段或後半段縮小範圍，故從中間元素開始，選 (A)。(B)(D) 是排序方向；(C) 任意元素無法保證折半縮小。",
+        "vi": "Tìm kiếm nhị phân luôn bắt đầu bằng việc so sánh khóa tìm kiếm với **phần tử ở giữa (Middle)** của dãy để loại bỏ một nửa không gian tìm kiếm → chọn (A). (B), (D) là chiều sắp xếp; (C) sai."
+      }
+    },
+    "sch-019": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "套用教材第 9-3 節公式：N 筆資料二分搜尋最多比較 ⌊log₂N⌋ + 1 次。當 N = 1000，因 2⁹ = 512 ≤ 1000 < 1024 = 2¹⁰，故 ⌊log₂1000⌋ + 1 = 9 + 1 = 10 次（教材表 9-1 亦直接舉 1000 筆為 10 次），選 (B)。(A) 1 為最佳；(C) 20 過大；(D) 1000 是循序搜尋。",
+        "vi": "Áp dụng công thức tối đa của tìm nhị phân: `⌊log₂(1000)⌋ + 1 = 9 + 1 = 10` lần (vì `2⁹ = 512 ≤ 1000 < 1024 = 2¹⁰`, khớp trực tiếp bảng so sánh mục 9-3) → chọn (B). (A) 1 là tốt nhất; (C) 20 sai; (D) 1000 là tìm tuần tự."
+      }
+    },
+    "sch-020": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "二分搜尋法必須依據中間元素大小判斷目標在左半或右半，前提是「資料必須先經過排序」，選 (A)。其餘選項：(B) 允許重複鍵值；(C) 正負數混合亦可；(D) 浮點數或字串只要可比較大小即可，不限整數。",
+        "vi": "Điều kiện tiên quyết để dùng tìm kiếm nhị phân là **dữ liệu phải được sắp xếp trước** → chọn (A). Các phương án (B) không trùng lặp, (C) toàn dương/âm, (D) chỉ số nguyên đều không bắt buộc."
+      }
+    },
+    "sch-021": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "二分搜尋法要求數列必須為嚴格遞增或遞減（已排序）。檢驗四組：(A) 6 後面是 2，未排序；(B) −3 > −7 但後面 −7 < 10，未排序；(C) −1 > −2 > −3 後又變大成 0, 1, 2, 3，未排序；(D) −6 < −5 < 0 < 1 < 8 < 10 < 60，完整遞增排序！故選 (D)。",
+        "vi": "Tìm nhị phân yêu cầu dãy đã sắp xếp tăng dần hoặc giảm dần. Kiểm tra từng dãy: (A) `6 > 2` (lộn xộn); (B) `-3 > -7` nhưng `-7 < 10` (lộn xộn); (C) `-1 > -2 > -3` rồi lại tăng lên `0, 1, 2, 3` (lộn xộn); **(D) `-6, -5, 0, 1, 8, 10, 60`** tăng dần hoàn chỉnh → chọn (D)."
+      }
+    },
+    "sch-022": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "每次比對把搜尋空間折半，N 筆資料最多只需比對 ⌊log₂N⌋ + 1 次（教材第 9-3 節公式），故選 (D)。(A) N 為循序搜尋上限；(B) N/2 接近循序平均；(C) N/4 錯誤。",
+        "vi": "Mỗi bước chia đôi phạm vi tìm kiếm nên với `N` phần tử đã sắp xếp, số lần so sánh tối đa là **`⌊log₂N⌋ + 1`** → chọn (D). (A) N là tối đa của tìm tuần tự; (B), (C) sai."
+      }
+    },
+    "sch-023": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 9-3 節比較表（tr.516）：二分搜尋法的平均搜尋次數公式明確記為 (⌊log₂N⌋ + 2) / 2，故選 (D)。（註：漸近複雜度為 O(log₂n)，但四個選項中 (D) 精準對應教材原表公式。）(A) n 為循序最壞；(B) (n+1)/2 為循序平均；(C) log₂n 僅為近似值。",
+        "vi": "Khớp nguyên văn bảng so sánh mục 9-3 giáo trình (tr.516): số lần tìm trung bình của tìm kiếm nhị phân là **`(⌊log₂N⌋ + 2) / 2`** → chọn (D). (A) `n` là xấu nhất của tuần tự; (B) `(n+1)/2` là trung bình của tuần tự; (C) `log₂n` chỉ là xấp xỉ tiệm cận."
+      }
+    },
+    "sch-024": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "若目標不在數列中，搜尋區間會不斷縮小直到 Low > High（區間為空）即停止並回傳失敗（−1），絕不會「持續不斷搜尋」，故 (C) 錯誤。其餘 (A)(B)(D) 皆正確描述二分搜尋特性。",
+        "vi": "Nếu dữ liệu không tồn tại trong dãy, phạm vi tìm sẽ thu hẹp dần cho đến khi `Low > High` rồi dừng và trả về `-1` (thất bại), KHÔNG bao giờ tìm mãi → (C) SAI. Các phát biểu (A), (B), (D) đều đúng."
+      }
+    },
+    "sch-025": {
+      "answer": 0,
+      "confidence": "high",
+      "viOptions": {
+        "A": "Tìm kiếm nhị phân",
+        "B": "Tìm kiếm tuần tự",
+        "C": "Tìm kiếm Fibonacci",
+        "D": "Tìm kiếm nội suy"
+      },
+      "explanation": {
+        "zh": "先找數列中央位置，再依大小判斷位於前半段或後半段的折半策略正是「二分搜尋法（Binary Search）」，選 (A)。(B) 循序從頭逐筆找；(C) 費氏依費氏數列分割；(D) 內插依數值比例估算位置。",
+        "vi": "Tìm phần tử ở vị trí giữa dãy rồi xét xem khóa nằm ở nửa trước hay nửa sau là định nghĩa của **Tìm kiếm nhị phân (Binary Search)** → chọn (A). (B) duyệt từng phần tử; (C) chia theo số Fibonacci; (D) ước lượng vị trí theo tỉ lệ giá trị."
+      }
+    },
+    "sch-026": {
+      "answer": 0,
+      "confidence": "high",
+      "viOptions": {
+        "A": "8 lần",
+        "B": "12 lần",
+        "C": "72 lần",
+        "D": "144 lần"
+      },
+      "explanation": {
+        "zh": "套用上限公式 ⌊log₂N⌋ + 1：當 N = 144，因 2⁷ = 128 ≤ 144 < 256 = 2⁸，故 ⌊log₂144⌋ + 1 = 7 + 1 = 8 次，選 (A)。(B) 12 為 √144（干擾項）；(C) 72 為 144/2；(D) 144 為循序搜尋上限。",
+        "vi": "Áp dụng công thức `⌊log₂(144)⌋ + 1`: do `2⁷ = 128 ≤ 144 < 256 = 2⁸`, suy ra `7 + 1 = 8` lần → chọn (A). (B) 12 là √144; (C) 72 là 144/2; (D) 144 là tìm tuần tự."
+      }
+    },
+    "sch-027": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 9-3 節範例（tr.516）：N = 1024 = 2¹⁰，最多比較 ⌊log₂1024⌋ + 1 = 10 + 1 = 11 次（完整涵蓋至第 1024 筆邊界），故選 (D)。（註：部分考題以 ⌈log₂1024⌉ = 10 作答，但本教材明確寫出 1024 → 10 + 1 = 11 次。）(A) 2048、(B) 1024 顯誤。",
+        "vi": "Khớp đúng ví dụ trang 516 mục 9-3 giáo trình: với `N = 1024 = 2¹⁰`, số lần so sánh tối đa theo công thức `⌊log₂N⌋ + 1` là `10 + 1 = 11` lần → chọn (D). (A) 2048, (B) 1024 sai; (C) 10 quên cộng 1 theo công thức chuẩn của sách."
+      }
+    },
+    "sch-028": {
+      "answer": 2,
+      "confidence": "high",
+      "viOptions": {
+        "A": "3 lần",
+        "B": "1 lần",
+        "C": "4 lần",
+        "D": "9 lần"
+      },
+      "explanation": {
+        "zh": "N = 9，因 2³ = 8 ≤ 9 < 16 = 2⁴，最壞情況比較次數為 ⌊log₂9⌋ + 1 = 3 + 1 = 4 次（例如搜尋一個比全部元素都大的值：9→4→2→1 共 4 次），選 (C)。(A) 3 次最多只檢完 7 筆；(B) 1 為最佳；(D) 9 是循序搜尋。",
+        "vi": "Với mảng `N = 9` phần tử, `⌊log₂(9)⌋ + 1 = 3 + 1 = 4` lần (ví dụ tìm giá trị lớn hơn mọi phần tử trong mảng phải qua 4 bước thu hẹp khoảng 9 → 4 → 2 → 1) → chọn (C). (A) 3 lần chỉ đủ cho tối đa 7 phần tử; (B) 1 là tốt nhất; (D) 9 là tìm tuần tự."
+      }
+    },
+    "sch-029": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "「線性搜尋法」是循序搜尋法的別稱，並非二分搜尋法，故 (C) 有誤。其餘皆正確：(A) 二分平均效率 O(log₂n) 優於循序 O(n)；(B) 資料須先排序；(D) 最多比較 ⌊log₂N⌋ + 1 次。",
+        "vi": "«Tìm kiếm tuyến tính» (Linear Search) là tên gọi khác của Tìm kiếm tuần tự, KHÔNG phải Tìm kiếm nhị phân → (C) SAI. Các phát biểu (A), (B), (D) đều đúng."
+      }
+    },
+    "sch-030": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "二分搜尋法對已遞減排序的資料同樣適用（只需反轉比較方向），最多約比較 log₂N 次（精確為 ⌊log₂N⌋ + 1，當 N > 1000 時約等於 log₂N），故選 (B)。(A) 1 為最佳；(C) log₁₀N 底數錯誤；(D) N 為循序搜尋。",
+        "vi": "Tìm nhị phân áp dụng tốt trên dãy đã sắp xếp giảm dần (chỉ cần đảo chiều so sánh), số lần so sánh tối đa khoảng **`log₂N`** (chính xác là `⌊log₂N⌋ + 1`) → chọn (B). (A) 1 là tốt nhất; (C) sai cơ số 10; (D) là tìm tuần tự."
+      }
+    },
+    "sch-031": {
+      "answer": 1,
+      "confidence": "high",
+      "viOptions": {
+        "A": "3 lần",
+        "B": "4 lần",
+        "C": "5 lần",
+        "D": "6 lần"
+      },
+      "explanation": {
+        "zh": "資料組 A[0..8] = [3, 7, 12, 37, 41, 45, 62, 69, 80]，找 41：\n• 循序搜尋：依序比 3, 7, 12, 37, 41，共 5 次。\n• 二分搜尋：L=0, H=8 → M=⌊(0+8)/2⌋=4，A[4]=41，第 1 次就找到，共 1 次。\n兩者相差 5 − 1 = 4 次，故選 (B)。(C) 5 次忘了減去二分搜尋的 1 次；(A)(D) 計算錯誤。",
+        "vi": "Dãy `A[0..8] = [3, 7, 12, 37, 41, 45, 62, 69, 80]`, tìm `41`:\n• Tìm tuần tự: so lần lượt `3, 7, 12, 37, 41` → **5 lần**.\n• Tìm nhị phân: `L=0, H=8 ⇒ M=4`, `A[4]=41` trúng ngay lần đầu → **1 lần**.\nTìm tuần tự nhiều hơn tìm nhị phân: `5 − 1 = 4` lần → chọn (B)."
+      }
+    },
+    "sch-032": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "陣列 A[0..8] = [1, 3, 5, 7, 9, 11, 13, 15, 17]，目標 14，以 M = ⌊(L+H)/2⌋ 模擬：\n• 第 1 次：L=0, H=8 → M=4，A[4]=9；14 > 9 → L=5。\n• 第 2 次：L=5, H=8 → M=6，A[6]=13；14 > 13 → L=7。\n• 第 3 次：L=7, H=8 → M=7，A[7]=15；14 < 15 → H=6。\n此時 L=7 > H=6 迴圈終止，判定不存在！共比較 3 次（即使採 ⌈(L+H)/2⌉ 結果亦為 3 次），選 (B)。",
+        "vi": "Mô phỏng tìm `14` trên `A[0..8] = [1, 3, 5, 7, 9, 11, 13, 15, 17]` (`M = ⌊(L+H)/2⌋`):\n• Lần 1: `L=0, H=8 ⇒ M=4`, `A[4]=9`; `14 > 9 ⇒ L=5`.\n• Lần 2: `L=5, H=8 ⇒ M=6`, `A[6]=13`; `14 > 13 ⇒ L=7`.\n• Lần 3: `L=7, H=8 ⇒ M=7`, `A[7]=15`; `14 < 15 ⇒ H=6`.\nLúc này `L = 7 > H = 6` nên dừng và kết luận không tồn tại sau đúng **3 lần** so sánh (dùng `⌈(L+H)/2⌉` cũng ra 3 lần) → chọn (B)."
+      }
+    },
+    "sch-033": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 9-4 節（tr.519–521）：二元樹搜尋法兼具鏈結插入便利性與樹高搜尋能力，其效率介於「循序搜尋與二分搜尋」之間，選 (D)。(A)(B)(C) 將內部/外部搜尋混入比較對象，不符教材原文。",
+        "vi": "Theo mục 9-4 giáo trình (tr.519–521), hiệu suất của tìm kiếm cây nhị phân nằm giữa **tìm kiếm tuần tự và tìm kiếm nhị phân** → chọn (D). Các phương án (A), (B), (C) ghép sai khái niệm tìm kiếm trong/ngoài."
+      }
+    },
+    "sch-034": {
+      "answer": 0,
+      "confidence": "low",
+      "needsReview": true,
+      "explanation": {
+        "zh": "【掃描檔截字與假設 ⚠】原題 tr.522 遭裁切，原檔可見文字為「對於含 n 筆資料的二元樹,其搜尋一筆資料時,在最…次?」，四選項為時間複雜度 O(n)、O(log₂n)、O(n²)、O(n³)。AI 依教材第 9-4 節「最壞 O(n)；平均 O(log₂n)；最佳 O(1)」推斷截去字句為「最壞情況下時間複雜度為何（或最多需比較幾次）」。當二元搜尋樹退化為斜曲二元樹時，高度為 n，最壞情況需 O(n)，故選 (A)。(B) O(log₂n) 為平均情況；(C)(D) 超過節點總數。",
+        "vi": "[Lưu ý trang bị cắt mép ⚠ & Giả định] Chữ gốc đọc được ở tr.522 là «對於含 n 筆資料的二元樹,其搜尋一筆資料時,在最…次?» cùng 4 phương án độ phức tạp. AI khôi phục phần bị cắt là «trong trường hợp xấu nhất cần độ phức tạp thời gian là bao nhiêu» (khớp mục 9-4 trang 521: Xấu nhất `O(n)`, trung bình `O(log₂n)`, tốt nhất `O(1)`). Khi cây nhị phân lệch hẳn sang một bên, tìm kiếm xấu nhất phải duyệt hết `n` nút → **`O(n)`** → chọn (A). (B) `O(log₂n)` là trường hợp trung bình; (C), (D) vượt quá số nút."
+      }
+    },
+    "sch-035": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "對照教材第 9-4 節二元樹搜尋法定義與優點：(A) 滿足「左子樹的值 ≤ 樹根的值 ≤ 右子樹的值」；(B) 插入與刪除只需更改少數指標；(C) 搜尋效率介於循序法與二分法之間。三者全對，故選 (D) 以上皆是。",
+        "vi": "Theo đúng định nghĩa và ưu điểm mục 9-4: (A) tính chất BST «trái ≤ gốc ≤ phải»; (B) chèn/xóa chỉ cần đổi ít con trỏ; (C) hiệu suất nằm giữa tìm tuần tự và nhị phân. Cả 3 đều đúng → chọn (D) Tất cả đều đúng."
+      }
+    },
+    "sch-036": {
+      "answer": 2,
+      "confidence": "low",
+      "needsReview": true,
+      "explanation": {
+        "zh": "【掃描檔截字與假設 ⚠】原題 tr.522 頁面邊緣被截切，原檔可見陣列 `5, 7, 9, 2, 1, 4` 與問題「請問利用二元樹搜尋法找尋數值 9,必須比較多少次?」，括號內「(建立成二元搜尋樹)」為整理檔補註。AI 假設依教材第 9-4 節同數列範例（tr.521）由左至右依序插入建樹：5 為根 → 7 放 5 右子 → 9 放 7 右子 → 2 放 5 左子 → 1 放 2 左子 → 4 放 2 右子。搜尋 9：① 比 5 (9 > 5 往右) → ② 比 7 (9 > 7 往右) → ③ 比 9 (相等找到)。共比較 3 次，選 (C)。(A) 1 只比到根 5；(B) 2 只比到 7；(D) 4 過多。",
+        "vi": "[Lưu ý trang bị cắt mép ⚠ & Giả định] Chữ gốc đọc được gồm mảng `5, 7, 9, 2, 1, 4` và câu hỏi tìm `9` mất mấy lần so sánh; cụm «(建立成二元搜尋樹)» được bổ chú theo ngữ cảnh. AI giả định xây cây BST bằng cách chèn tuần tự từ trái sang phải đúng như ví dụ cùng mảng `5, 7, 9, 2, 1, 4` ở mục 9-4 (tr.521): gốc `5`, con phải `7`, con phải của `7` là `9`, con trái `2` (có con `1, 4`). Tìm `9`: ① so với `5` (`9 > 5` sang phải) → ② so với `7` (`9 > 7` sang phải) → ③ so với `9` (bằng nhau, tìm thấy). Tổng cộng **3 lần** so sánh → chọn (C)."
+      }
     }
   },
   "aiQuestions": [
@@ -369,10 +1192,22 @@
       },
       "code": null,
       "options": [
-        { "zh": "120，呼叫 4 次", "vi": "120, gọi 4 lần" },
-        { "zh": "120，呼叫 5 次", "vi": "120, gọi 5 lần" },
-        { "zh": "24，呼叫 5 次", "vi": "24, gọi 5 lần" },
-        { "zh": "120，呼叫 6 次", "vi": "120, gọi 6 lần" }
+        {
+          "zh": "120，呼叫 4 次",
+          "vi": "120, gọi 4 lần"
+        },
+        {
+          "zh": "120，呼叫 5 次",
+          "vi": "120, gọi 5 lần"
+        },
+        {
+          "zh": "24，呼叫 5 次",
+          "vi": "24, gọi 5 lần"
+        },
+        {
+          "zh": "120，呼叫 6 次",
+          "vi": "120, gọi 6 lần"
+        }
       ],
       "answer": 1,
       "explanation": {
@@ -393,10 +1228,22 @@
       },
       "code": null,
       "options": [
-        { "zh": "6，呼叫 2 次", "vi": "6, gọi 2 lần" },
-        { "zh": "6，呼叫 3 次", "vi": "6, gọi 3 lần" },
-        { "zh": "3，呼叫 3 次", "vi": "3, gọi 3 lần" },
-        { "zh": "6，呼叫 4 次", "vi": "6, gọi 4 lần" }
+        {
+          "zh": "6，呼叫 2 次",
+          "vi": "6, gọi 2 lần"
+        },
+        {
+          "zh": "6，呼叫 3 次",
+          "vi": "6, gọi 3 lần"
+        },
+        {
+          "zh": "3，呼叫 3 次",
+          "vi": "3, gọi 3 lần"
+        },
+        {
+          "zh": "6，呼叫 4 次",
+          "vi": "6, gọi 4 lần"
+        }
       ],
       "answer": 1,
       "explanation": {
