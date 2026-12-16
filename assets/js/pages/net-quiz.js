@@ -26,8 +26,8 @@ function getScopeLabel(type, value) {
     const ch = networkChapters.find(c => c.id === value);
     return ch ? ch.title : { zh: value, vi: value };
   }
-  if (type === 'wrong') return t('quiz.scopeWrong');
-  if (type === 'flagged') return t('quiz.scopeFlagged');
+  if (type === 'wrong') return t('quiz.scope.wrong');
+  if (type === 'flagged') return t('quiz.scope.flagged');
   return t('net.scopeAll');
 }
 
@@ -47,8 +47,8 @@ async function renderSetup() {
   const scopeSel = el('select', { class: 'quiz-select', 'aria-label': 'Scope' },
     el('option', { value: 'all-book' }, `${t('net.scopeAll').zh} / ${t('net.scopeAll').vi}`),
     el('option', { value: 'chapter' }, `${t('net.scopeChapter').zh} / ${t('net.scopeChapter').vi}`),
-    el('option', { value: 'wrong' }, `${t('quiz.scopeWrong').zh} / ${t('quiz.scopeWrong').vi} (${prog.wrongIds.length})`),
-    el('option', { value: 'flagged' }, `${t('quiz.scopeFlagged').zh} / ${t('quiz.scopeFlagged').vi} (${prog.flaggedIds.length})`)
+    el('option', { value: 'wrong' }, `${t('quiz.scope.wrong').zh} / ${t('quiz.scope.wrong').vi} (${prog.wrongIds.length})`),
+    el('option', { value: 'flagged' }, `${t('quiz.scope.flagged').zh} / ${t('quiz.scope.flagged').vi} (${prog.flaggedIds.length})`)
   );
 
   const chSel = el('select', { class: 'quiz-select', 'aria-label': 'Chapter' },
@@ -59,12 +59,12 @@ async function renderSetup() {
   chSel.hidden = true;
 
   const modeSel = el('select', { class: 'quiz-select', 'aria-label': 'Mode' },
-    el('option', { value: 'practice' }, `${t('quiz.modePractice').zh} / ${t('quiz.modePractice').vi}`),
-    el('option', { value: 'exam' }, `${t('quiz.modeExam').zh} / ${t('quiz.modeExam').vi}`)
+    el('option', { value: 'practice' }, `${t('quiz.mode.practice').zh} / ${t('quiz.mode.practice').vi}`),
+    el('option', { value: 'exam' }, `${t('quiz.mode.exam').zh} / ${t('quiz.mode.exam').vi}`)
   );
 
   const limitSel = el('select', { class: 'quiz-select', 'aria-label': 'Limit' },
-    el('option', { value: 'all' }, `${t('quiz.countAll').zh} / ${t('quiz.countAll').vi}`),
+    el('option', { value: 'all' }, `${t('quiz.count.all').zh} / ${t('quiz.count.all').vi}`),
     el('option', { value: '10' }, '10'),
     el('option', { value: '25' }, '25'),
     el('option', { value: '50' }, '50')
@@ -116,15 +116,15 @@ async function renderSetup() {
   const clearWrap = el('div', { class: 'quiz-actions' });
   const renderClear = () => {
     if (!confirmClear) {
-      const btn = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.clearProgress'), true));
+      const btn = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.resetBtn'), true));
       btn.addEventListener('click', () => { confirmClear = true; renderClear(); applyLang(); });
       clearWrap.replaceChildren(btn);
     } else {
-      const yes = el('button', { type: 'button', class: 'btn btn-danger' }, bi(t('quiz.confirmYes'), true));
+      const yes = el('button', { type: 'button', class: 'btn btn-danger' }, bi(t('quiz.resetYes'), true));
       yes.addEventListener('click', () => { clearProgress('net'); renderSetup(); });
-      const no = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.confirmNo'), true));
+      const no = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.resetNo'), true));
       no.addEventListener('click', () => { confirmClear = false; renderClear(); applyLang(); });
-      clearWrap.replaceChildren(el('span', { class: 'badge badge-warn' }, bi(t('quiz.clearConfirm'), true)), yes, no);
+      clearWrap.replaceChildren(el('span', { class: 'badge badge-warn' }, bi(t('quiz.resetAsk'), true)), yes, no);
     }
   };
   renderClear();
@@ -137,10 +137,10 @@ async function renderSetup() {
   );
 
   const setupCard = el('section', { class: 'card net-card stack' },
-    el('div', { class: 'quiz-field' }, el('label', {}, bi(t('quiz.scopeLabel'), true)), scopeSel, chSel),
-    el('div', { class: 'quiz-field' }, el('label', {}, bi(t('quiz.modeLabel'), true)), modeSel),
-    el('div', { class: 'quiz-field' }, el('label', {}, bi(t('quiz.countLabel'), true)), limitSel),
-    el('label', { class: 'quiz-check' }, shuffleChk, bi(t('quiz.shuffleOpt'), true)),
+    el('div', { class: 'quiz-field' }, el('label', {}, bi(t('quiz.scope'), true)), scopeSel, chSel),
+    el('div', { class: 'quiz-field' }, el('label', {}, bi(t('quiz.mode'), true)), modeSel),
+    el('div', { class: 'quiz-field' }, el('label', {}, bi(t('quiz.count'), true)), limitSel),
+    el('label', { class: 'quiz-check' }, shuffleChk, bi(t('quiz.shuffleO'), true)),
     countPreview,
     el('div', { class: 'quiz-actions' },
       startBtn,

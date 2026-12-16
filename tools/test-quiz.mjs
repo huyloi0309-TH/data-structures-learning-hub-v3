@@ -4,6 +4,7 @@
 // Run from project root:  node tools/test-quiz.mjs
 import { allQuestions, bookQuestions } from '../assets/data/quizzes/index.js';
 import { lessons } from '../assets/data/lessons.js';
+import { networkChapters, loadNetworkChapter } from '../assets/data/networks/index.js';
 import { buildSessionQuestions, gradeSession, filterQuestions } from '../assets/js/structures/quiz-core.js';
 
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
@@ -46,4 +47,24 @@ const wrongChoices = new Map(sample.map(q => [q.id, (q.correctPos + 1) % 4]));
 const wrongRes = gradeSession(sample, wrongChoices, lessons);
 assert(wrongRes.correct === 0 && wrongRes.wrongCount === 10 && wrongRes.percent === 0, 'Wrong choice grading failed');
 
-console.log(`Quiz tests passed: 127 book questions + ${allQuestions.length - 127} AI supplements verified across 1000 shuffle rounds`);
+console.log(`DS quiz tests passed: 127 book questions + ${allQuestions.length - 127} AI supplements verified across 1000 shuffle rounds`);
+
+// Computer Network quiz tests (293 questions across 12 chapters with questions)
+const loadedNet = await Promise.all(networkChapters.filter(c => c.questionCount > 0).map(c => loadNetworkChapter(c.id)));
+const netQuestions = loadedNet.flatMap(ch => ch.questions);
+assert(netQuestions.length === 293, `Expected 293 network questions, got ${netQuestions.length}`);
+assert(filterQuestions(netQuestions, [], { type: 'chapter', value: 'ch09' }).length === 18, 'Ch09 filter must return 18');
+
+for (let r = 0; r < 1000; r++) {
+  const session = buildSessionQuestions(netQuestions, { shuffleQuestions: true, shuffleOptions: true });
+  assert(session.length === 293, `Net round ${r}: length mismatch`);
+  const allCorrectChoices = new Map();
+  for (const sq of session) {
+    assert(sq.displayOptions[sq.correctPos].key === sq.answer, `Net round ${r} ${sq.id}: key mapping corrupted`);
+    allCorrectChoices.set(sq.id, sq.correctPos);
+  }
+  const res = gradeSession(session, allCorrectChoices, []);
+  assert(res.correct === 293 && res.percent === 100 && res.wrongCount === 0, `Net round ${r}: grading mismatch`);
+}
+
+console.log('Network quiz tests passed: 293 questions verified across 1000 shuffle rounds');

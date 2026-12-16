@@ -26,15 +26,15 @@ function render() {
   const clearWrap = el('span', { class: 'quiz-actions' });
   const renderClear = () => {
     if (!confirmClear) {
-      const btn = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.clearProgress'), true));
+      const btn = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.resetBtn'), true));
       btn.addEventListener('click', () => { confirmClear = true; renderClear(); applyLang(); });
       clearWrap.replaceChildren(btn);
     } else {
-      const yes = el('button', { type: 'button', class: 'btn btn-danger' }, bi(t('quiz.confirmYes'), true));
+      const yes = el('button', { type: 'button', class: 'btn btn-danger' }, bi(t('quiz.resetYes'), true));
       yes.addEventListener('click', () => { clearProgress('net'); render(); });
-      const no = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.confirmNo'), true));
+      const no = el('button', { type: 'button', class: 'btn btn-secondary' }, bi(t('quiz.resetNo'), true));
       no.addEventListener('click', () => { confirmClear = false; renderClear(); applyLang(); });
-      clearWrap.replaceChildren(el('span', { class: 'badge badge-warn' }, bi(t('quiz.clearConfirm'), true)), yes, no);
+      clearWrap.replaceChildren(el('span', { class: 'badge badge-warn' }, bi(t('quiz.resetAsk'), true)), yes, no);
     }
   };
   renderClear();

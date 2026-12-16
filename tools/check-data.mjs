@@ -150,5 +150,61 @@ if (existsSync(codeDir)) {
   }
 }
 
-console.log(errors.length ? errors.join('\n') : `Data checks passed (${lessons.length} lessons, ${topicCount} topics, ${Object.keys(ui).length} UI strings, ${quizCount} quiz questions, ${codeTopicCount} code topics / ${codeExCount} exercises)`);
+// 6. Computer Network data validation
+const netDir = 'assets/data/networks';
+let netChaptersCount = 0;
+let netConceptCount = 0;
+let netQuestionCount = 0;
+let netReviewCount = 0;
+if (existsSync(netDir)) {
+  const { networkChapters, loadNetworkChapter } = await import(`../${netDir}/index.js`);
+  const expectedNet = {
+    ch01: [8, 25], ch02: [9, 25], ch03: [8, 25], ch05: [9, 25], ch07: [9, 25],
+    ch08: [8, 25], ch09: [8, 18], ch10: [8, 25], ch11: [9, 25], ch12: [8, 25],
+    ch13: [8, 25], ch14: [9, 25], ch15: [4, 0]
+  };
+  if (networkChapters.length !== 13) errors.push(`networks: expected 13 chapters, got ${networkChapters.length}`);
+  const netConceptIds = new Set();
+  const netQIds = new Set();
+  for (const meta of networkChapters) {
+    netChaptersCount++;
+    const ch = await loadNetworkChapter(meta.id);
+    const exp = expectedNet[meta.id];
+    if (!exp) { errors.push(`networks: unexpected chapter ${meta.id}`); continue; }
+    if (ch.concepts.length !== exp[0]) errors.push(`networks/${meta.id}: expected ${exp[0]} concepts, got ${ch.concepts.length}`);
+    if (ch.questions.length !== exp[1]) errors.push(`networks/${meta.id}: expected ${exp[1]} questions, got ${ch.questions.length}`);
+    if (!isBilingual(ch.title)) errors.push(`networks/${meta.id}: title needs zh and vi`);
+    if (!isBilingual(ch.keyPoints)) errors.push(`networks/${meta.id}: keyPoints needs zh and vi`);
+    for (const c of ch.concepts) {
+      netConceptCount++;
+      if (netConceptIds.has(c.id)) errors.push(`networks/${meta.id}: duplicate concept id ${c.id}`);
+      netConceptIds.add(c.id);
+      if (!isBilingual(c.title)) errors.push(`networks ${c.id}: title needs zh and vi`);
+      if (!isBilingual(c.definition)) errors.push(`networks ${c.id}: definition needs zh and vi`);
+      if (!isBilingual(c.why)) errors.push(`networks ${c.id}: why needs zh and vi`);
+      if (!isBilingual(c.content)) errors.push(`networks ${c.id}: content needs zh and vi`);
+    }
+    for (const q of ch.questions) {
+      netQuestionCount++;
+      if (netQIds.has(q.id)) errors.push(`networks/${meta.id}: duplicate question id ${q.id}`);
+      netQIds.add(q.id);
+      if (!isBilingual(q.question)) errors.push(`networks ${q.id}: question needs zh and vi`);
+      const keys = (q.options || []).map(o => o.key);
+      if (!keys.includes(q.answer)) errors.push(`networks ${q.id}: answer ${q.answer} not in options ${keys.join(',')}`);
+      for (const opt of q.options || []) {
+        if (!isBilingual(opt)) errors.push(`networks ${q.id}: option ${opt.key} needs zh and vi`);
+        if (!isBilingual(q.optionAnalysis?.[opt.key])) errors.push(`networks ${q.id}: optionAnalysis[${opt.key}] needs zh and vi`);
+      }
+      if (q.needsReview) {
+        netReviewCount++;
+        if (!isBilingual(q.reviewNote)) errors.push(`networks ${q.id}: needsReview requires reviewNote`);
+      }
+    }
+  }
+  if (netConceptCount !== 105) errors.push(`networks: expected 105 concepts total, got ${netConceptCount}`);
+  if (netQuestionCount !== 293) errors.push(`networks: expected 293 questions total, got ${netQuestionCount}`);
+  if (netReviewCount !== 6) errors.push(`networks: expected 6 flagged questions, got ${netReviewCount}`);
+}
+
+console.log(errors.length ? errors.join('\n') : `Data checks passed (${lessons.length} lessons, ${topicCount} topics, ${Object.keys(ui).length} UI strings, ${quizCount} quiz questions, ${codeTopicCount} code topics / ${codeExCount} exercises, ${netChaptersCount} net chapters / ${netConceptCount} concepts / ${netQuestionCount} net questions)`);
 process.exit(errors.length ? 1 : 0);

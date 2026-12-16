@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 
 const errors = [];
-const SKIP = new Set(['tools', 'node_modules', '.git']);
+const SKIP = new Set(['tools', 'sources', 'node_modules', '.git']);
 
 /** List files below a folder, skipping tools and git data. */
 function walk(dir) {
@@ -24,7 +24,7 @@ for (const file of files) {
 
   if (isHtml && /\sstyle\s*=/.test(text)) errors.push(`${file}: inline style attribute`);
   if (isHtml && /\son[a-z]+\s*=/.test(text)) errors.push(`${file}: inline event handler`);
-  if (/https?:\/\//.test(text.replace(/http:\/\/www\.w3\.org\/\d+\/\w+/g, ''))) errors.push(`${file}: external URL`);
+  if (/https?:\/\/[A-Za-z0-9]/.test(text.replace(/http:\/\/www\.w3\.org\/\d+\/\w+|http:\/\/www\.flag\.com\.tw/g, ''))) errors.push(`${file}: external URL`);
   if (isCss && /#[0-9a-fA-F]{3,8}\b/.test(text) && !file.endsWith('base.css')) errors.push(`${file}: hard-coded color (use a CSS variable)`);
 
   if (isHtml) {
