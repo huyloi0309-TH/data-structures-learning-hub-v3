@@ -72,8 +72,15 @@ def build_quizzes(topic_map, raw_questions, answers_data):
         options = []
         for key in ("A", "B", "C", "D"):
             zh_opt = rq["zhOptions"][key]
-            vi_opt = vi_override.get(key) or rq["viOptions"].get(key) or zh_opt
-            options.append({"zh": zh_opt, "vi": vi_opt})
+            raw_vi = rq["viOptions"].get(key)
+            ai_vi = vi_override.get(key)
+            if raw_vi:
+                opt = {"zh": zh_opt, "vi": raw_vi}
+            elif ai_vi:
+                opt = {"zh": zh_opt, "vi": ai_vi, "viSource": "ai"}
+            else:
+                opt = {"zh": zh_opt, "vi": zh_opt}
+            options.append(opt)
         item = {
             "id": qid,
             "topic": slug,

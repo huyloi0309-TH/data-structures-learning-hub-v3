@@ -86,19 +86,23 @@ export const quiz = [
     "options": [
       {
         "zh": "C",
-        "vi": "C"
+        "vi": "C",
+        "viSource": "ai"
       },
       {
         "zh": "C++",
-        "vi": "C++"
+        "vi": "C++",
+        "viSource": "ai"
       },
       {
         "zh": "PASCAL",
-        "vi": "PASCAL"
+        "vi": "PASCAL",
+        "viSource": "ai"
       },
       {
         "zh": "BASIC",
-        "vi": "BASIC"
+        "vi": "BASIC",
+        "viSource": "ai"
       }
     ],
     "answer": 3,

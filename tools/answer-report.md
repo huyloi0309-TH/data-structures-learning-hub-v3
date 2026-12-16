@@ -54,3 +54,44 @@ Giữ nguyên 100% văn bản chữ Hán gốc (`zh`), bổ sung đầy đủ tr
 - `rec-008` (`72`, `24`, `81`, `Không trả về giá trị` cho `沒有值傳回`)
 - `rec-009`, `rec-010`, `rec-011`, `rec-016`, `rec-017`, `rec-018`, `rec-019` (số và biểu thức toán học)
 - `rec-015` (bổ sung A, B, C bên cạnh D có sẵn)
+
+---
+
+# Báo cáo đáp án Chương 4 — Hàng đợi (佇列)
+
+> Quy trình áp dụng: (1) Giải độc lập lượt 1; (2) Chạy mô phỏng thật bằng `node tools/verify-queue.mjs` cho 7 câu tính toán/truy vết (`que-005`, `que-006`, `que-007`, `que-013`, `que-014`, `que-015`, `que-016` — 7/7 PASS); (3) Giải lại độc lập lượt 2 và đối chiếu; (4) Rà soát lại riêng nhóm 8 câu đáp án **C** vì phân bố lệch về C (xác nhận toàn bộ 8 câu đều là vị trí đáp án cố định trong sách gốc, không có lỗi chấm).
+
+## 1. Thống kê tổng quan (16 câu gốc — `queue`: 12 câu, `array-queue`: 4 câu; 0 câu AI thêm)
+
+### Phân bố đáp án A / B / C / D (16 câu gốc)
+
+| Đáp án | Số câu | Danh sách câu |
+|---|---:|---|
+| **A** (`0`) | 1 | `que-010` |
+| **B** (`1`) | 2 | `que-008`, `que-009` |
+| **C** (`2`) | 8 | `que-002`, `que-003`, `que-004`, `que-006`, `que-007`, `que-012`, `que-014`, `que-015` |
+| **D** (`3`) | 5 | `que-001`, `que-005`, `que-011`, `que-013`, `que-016` |
+| **Tổng** | **16** | *(Tích lũy 2 chương đã xong: **35 / 127 câu gốc** — A: 5, B: 10, C: 11, D: 9)* |
+
+> **Kiểm tra lệch phân bố:** Đáp án **C** chiếm 8/16 câu (50%) do tác giả sách đặt chữ `佇列` ở phương án (C) trong 3 câu lý thuyết đầu (`que-002`, `que-003`, `que-004`) và kết quả chạy code thật của 4 câu mô phỏng (`que-006 = CD`, `que-007 = 2 3 4`, `que-014 = 3`, `que-015 = Rear = N−1`) cũng rơi đúng vào (C). Đã rà soát lại toàn bộ 8 câu — 100% chính xác.
+
+### Phân bố theo mức độ tin cậy (`confidence`)
+
+| Mức độ | Số câu gốc | Danh sách câu | Lý do |
+|---|---:|---|---|
+| `high` | 13 | `que-003`..`que-015` | Khái niệm FIFO chuẩn hoặc kết quả mô phỏng Node khớp tuyệt đối 2 lượt |
+| `medium` | 1 | `que-016` | Điều kiện rỗng tổng quát là `Front = Rear`, nhưng trong 4 phương án chỉ có `Front = Rear = −1` (rỗng ban đầu) đúng |
+| `low` (`needsReview: true`) | 2 | `que-001`, `que-002` | Trang scan gốc tr.240 có dấu cảnh báo `⚠ trang mờ` |
+
+## 2. Các câu hai lượt giải từng có lưu ý / không khớp & câu mờ `⚠`
+
+- **Không có câu nào hai lượt giải bị lệch đáp án.** Hai lượt giải khớp 16/16 câu.
+- **Lưu ý 1 (`que-016`):** Lượt 1 ghi nhận điều kiện tổng quát của `IsEmpty` trong hàng đợi mảng là `Front == Rear` (cả khi đã từng thêm rồi xóa hết ở giữa mảng), còn `Front = Rear = -1` là trạng thái rỗng khởi tạo. Tuy nhiên 3 phương án còn lại là `top = N-1` (Stack full), `top = -1` (Stack empty), `Rear = N-1` (Queue full) nên **(D) là phương án đúng duy nhất**. Đặt `confidence: "medium"` và giải thích rõ cả hai điều kiện trong `explanation`.
+- **Lưu ý 2 (2 câu mờ `⚠`: `que-001`, `que-002`):** Cả hai câu đều ở trang 240 có dấu `⚠ trang mờ`. Đề và 4 phương án chữ Hán trong file `.docx` đều đã đọc đủ nghĩa (AI không cần suy đoán/khôi phục chữ Hán bị mất). Đặt `confidence: "low"`, `needsReview: true` và ghi rõ đoạn chữ gốc vs phần AI dịch trong `explanation`.
+- **Lưu ý 3 (`que-013`):** Phương án `(A) E` là phương án nhiễu của đề gốc dù không có `Add(E)`; mô phỏng khẳng định `Delete` cuối trả ra **`B` (D)**.
+
+## 3. Bản dịch tiếng Việt phương án bổ sung (`viSource: "ai"`)
+
+- **`que-001`:** Giữ nguyên chữ Hán gốc `(A) 堆疊 (B) 陣列 (C) 鏈狀 (D) 佇列`, thêm bản dịch tiếng Việt có gắn `viSource: "ai"` (`Ngăn xếp`, `Mảng`, `Danh sách liên kết (dạng chuỗi móc xích)`, `Hàng đợi`).
+- 6 câu thuần ký hiệu/số (`que-006`, `que-007`, `que-013`, `que-014`, `que-015`, `que-016`) giữ nguyên ký hiệu chung cho cả `zh` và `vi`.
+

@@ -65,5 +65,51 @@ if (existsSync(quizDir)) {
   }
 }
 
-console.log(errors.length ? errors.join('\n') : `Data checks passed (${lessons.length} lessons, ${Object.keys(ui).length} UI strings, ${quizCount} quiz questions)`);
+// 4. Topic theory files (checked as they appear)
+const topicDir = 'assets/data/topics';
+let topicCount = 0;
+if (existsSync(topicDir)) {
+  for (const file of readdirSync(topicDir).filter(f => f.endsWith('.js'))) {
+    const slug = file.replace('.js', '');
+    const { topic } = await import(`../${topicDir}/${file}`);
+    topicCount++;
+    const at = `topics/${file}`;
+    if (!slugs.has(slug)) errors.push(`${at}: no lesson with slug ${slug}`);
+    if (!topic || topic.slug !== slug) errors.push(`${at}: topic.slug must match filename`);
+    if (!isBilingual(topic.title)) errors.push(`${at}: title needs zh and vi`);
+    if (!isBilingual(topic.summary)) errors.push(`${at}: summary needs zh and vi`);
+    if (!Array.isArray(topic.definition) || !topic.definition.length) errors.push(`${at}: missing definition`);
+    else topic.definition.forEach((p, i) => { if (!isBilingual(p)) errors.push(`${at}: definition[${i}] needs zh and vi`); });
+    if (!Array.isArray(topic.traits) || !topic.traits.length) errors.push(`${at}: missing traits`);
+    else topic.traits.forEach((p, i) => { if (!isBilingual(p)) errors.push(`${at}: traits[${i}] needs zh and vi`); });
+    if (!isBilingual(topic.visualIntro)) errors.push(`${at}: visualIntro needs zh and vi`);
+    if (topic.incomplete && !isBilingual(topic.incompleteNote)) errors.push(`${at}: incomplete=true requires bilingual incompleteNote`);
+    if (!Array.isArray(topic.codeExamples) || !topic.codeExamples.length) errors.push(`${at}: missing codeExamples`);
+    else topic.codeExamples.forEach((ex, i) => {
+      if (!isBilingual(ex.title)) errors.push(`${at}: codeExamples[${i}].title needs zh and vi`);
+      if (typeof ex.code !== 'string' || !ex.code.trim()) errors.push(`${at}: codeExamples[${i}].code empty`);
+      (ex.annotations || []).forEach((a, j) => { if (!isBilingual(a)) errors.push(`${at}: codeExamples[${i}].annotations[${j}] needs zh and vi`); });
+    });
+    if (!topic.comparison || !isBilingual(topic.comparison.title)) errors.push(`${at}: comparison.title needs zh and vi`);
+    else {
+      const cols = topic.comparison.headers?.length || 0;
+      if (cols < 2) errors.push(`${at}: comparison needs >= 2 headers`);
+      topic.comparison.headers.forEach((h, i) => { if (!isBilingual(h)) errors.push(`${at}: comparison.headers[${i}] needs zh and vi`); });
+      (topic.comparison.rows || []).forEach((row, r) => {
+        if (row.length !== cols) errors.push(`${at}: comparison.rows[${r}] has ${row.length} cells, expected ${cols}`);
+        row.forEach((cell, c) => { if (!isBilingual(cell)) errors.push(`${at}: comparison.rows[${r}][${c}] needs zh and vi`); });
+      });
+    }
+    if (!Array.isArray(topic.complexity) || !topic.complexity.length) errors.push(`${at}: missing complexity`);
+    else topic.complexity.forEach((c, i) => {
+      if (!isBilingual(c.operation) || !isBilingual(c.note)) errors.push(`${at}: complexity[${i}] needs bilingual operation and note`);
+    });
+    if (!Array.isArray(topic.applications) || topic.applications.length < 2) errors.push(`${at}: needs >= 2 applications`);
+    else topic.applications.forEach((a, i) => {
+      if (!isBilingual(a.title) || !isBilingual(a)) errors.push(`${at}: applications[${i}] needs bilingual title and body`);
+    });
+  }
+}
+
+console.log(errors.length ? errors.join('\n') : `Data checks passed (${lessons.length} lessons, ${topicCount} topics, ${Object.keys(ui).length} UI strings, ${quizCount} quiz questions)`);
 process.exit(errors.length ? 1 : 0);

@@ -14,19 +14,23 @@ export const quiz = [
     "options": [
       {
         "zh": "72",
-        "vi": "72"
+        "vi": "72",
+        "viSource": "ai"
       },
       {
         "zh": "24",
-        "vi": "24"
+        "vi": "24",
+        "viSource": "ai"
       },
       {
         "zh": "81",
-        "vi": "81"
+        "vi": "81",
+        "viSource": "ai"
       },
       {
         "zh": "沒有值傳回",
-        "vi": "Không trả về giá trị"
+        "vi": "Không trả về giá trị",
+        "viSource": "ai"
       }
     ],
     "answer": 2,
@@ -50,19 +54,23 @@ export const quiz = [
     "options": [
       {
         "zh": "10",
-        "vi": "10"
+        "vi": "10",
+        "viSource": "ai"
       },
       {
         "zh": "28",
-        "vi": "28"
+        "vi": "28",
+        "viSource": "ai"
       },
       {
         "zh": "64",
-        "vi": "64"
+        "vi": "64",
+        "viSource": "ai"
       },
       {
         "zh": "136",
-        "vi": "136"
+        "vi": "136",
+        "viSource": "ai"
       }
     ],
     "answer": 3,

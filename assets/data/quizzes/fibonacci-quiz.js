@@ -14,19 +14,23 @@ export const quiz = [
     "options": [
       {
         "zh": "計算 n 階乘",
-        "vi": "Tính n giai thừa"
+        "vi": "Tính n giai thừa",
+        "viSource": "ai"
       },
       {
         "zh": "費氏數列",
-        "vi": "Dãy Fibonacci"
+        "vi": "Dãy Fibonacci",
+        "viSource": "ai"
       },
       {
         "zh": "河內塔問題",
-        "vi": "Bài toán Tháp Hà Nội"
+        "vi": "Bài toán Tháp Hà Nội",
+        "viSource": "ai"
       },
       {
         "zh": "以上皆是",
-        "vi": "Tất cả đều đúng"
+        "vi": "Tất cả đều đúng",
+        "viSource": "ai"
       }
     ],
     "answer": 1,
@@ -50,19 +54,23 @@ export const quiz = [
     "options": [
       {
         "zh": "8",
-        "vi": "8"
+        "vi": "8",
+        "viSource": "ai"
       },
       {
         "zh": "13",
-        "vi": "13"
+        "vi": "13",
+        "viSource": "ai"
       },
       {
         "zh": "21",
-        "vi": "21"
+        "vi": "21",
+        "viSource": "ai"
       },
       {
         "zh": "34",
-        "vi": "34"
+        "vi": "34",
+        "viSource": "ai"
       }
     ],
     "answer": 1,
@@ -86,19 +94,23 @@ export const quiz = [
     "options": [
       {
         "zh": "21",
-        "vi": "21"
+        "vi": "21",
+        "viSource": "ai"
       },
       {
         "zh": "20",
-        "vi": "20"
+        "vi": "20",
+        "viSource": "ai"
       },
       {
         "zh": "18",
-        "vi": "18"
+        "vi": "18",
+        "viSource": "ai"
       },
       {
         "zh": "13",
-        "vi": "13"
+        "vi": "13",
+        "viSource": "ai"
       }
     ],
     "answer": 0,

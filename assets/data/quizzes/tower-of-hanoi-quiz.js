@@ -14,15 +14,18 @@ export const quiz = [
     "options": [
       {
         "zh": "1, 2, 1",
-        "vi": "1, 2, 1"
+        "vi": "1, 2, 1",
+        "viSource": "ai"
       },
       {
         "zh": "1, 1, 2",
-        "vi": "1, 1, 2"
+        "vi": "1, 1, 2",
+        "viSource": "ai"
       },
       {
         "zh": "2, 1, 1",
-        "vi": "2, 1, 1"
+        "vi": "2, 1, 1",
+        "viSource": "ai"
       },
       {
         "zh": "以上皆非",
@@ -50,19 +53,23 @@ export const quiz = [
     "options": [
       {
         "zh": "1,1,2,3,1,2,1",
-        "vi": "1,1,2,3,1,2,1"
+        "vi": "1,1,2,3,1,2,1",
+        "viSource": "ai"
       },
       {
         "zh": "1,2,1,3,1,1,2",
-        "vi": "1,2,1,3,1,1,2"
+        "vi": "1,2,1,3,1,1,2",
+        "viSource": "ai"
       },
       {
         "zh": "2,1,1,3,1,2,1",
-        "vi": "2,1,1,3,1,2,1"
+        "vi": "2,1,1,3,1,2,1",
+        "viSource": "ai"
       },
       {
         "zh": "1,2,1,3,1,2,1",
-        "vi": "1,2,1,3,1,2,1"
+        "vi": "1,2,1,3,1,2,1",
+        "viSource": "ai"
       }
     ],
     "answer": 3,
@@ -86,19 +93,23 @@ export const quiz = [
     "options": [
       {
         "zh": "4, 8",
-        "vi": "4, 8"
+        "vi": "4, 8",
+        "viSource": "ai"
       },
       {
         "zh": "3, 7",
-        "vi": "3, 7"
+        "vi": "3, 7",
+        "viSource": "ai"
       },
       {
         "zh": "2, 3",
-        "vi": "2, 3"
+        "vi": "2, 3",
+        "viSource": "ai"
       },
       {
         "zh": "3, 4",
-        "vi": "3, 4"
+        "vi": "3, 4",
+        "viSource": "ai"
       }
     ],
     "answer": 1,
@@ -122,19 +133,23 @@ export const quiz = [
     "options": [
       {
         "zh": "31",
-        "vi": "31"
+        "vi": "31",
+        "viSource": "ai"
       },
       {
         "zh": "32",
-        "vi": "32"
+        "vi": "32",
+        "viSource": "ai"
       },
       {
         "zh": "15",
-        "vi": "15"
+        "vi": "15",
+        "viSource": "ai"
       },
       {
         "zh": "16",
-        "vi": "16"
+        "vi": "16",
+        "viSource": "ai"
       }
     ],
     "answer": 0,
@@ -158,19 +173,23 @@ export const quiz = [
     "options": [
       {
         "zh": "2n−1",
-        "vi": "2n−1"
+        "vi": "2n−1",
+        "viSource": "ai"
       },
       {
         "zh": "2ⁿ−1",
-        "vi": "2ⁿ−1"
+        "vi": "2ⁿ−1",
+        "viSource": "ai"
       },
       {
         "zh": "2(n−1)",
-        "vi": "2(n−1)"
+        "vi": "2(n−1)",
+        "viSource": "ai"
       },
       {
         "zh": "2ⁿ⁻¹",
-        "vi": "2ⁿ⁻¹"
+        "vi": "2ⁿ⁻¹",
+        "viSource": "ai"
       }
     ],
     "answer": 1,

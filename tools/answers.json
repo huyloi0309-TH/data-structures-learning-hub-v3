@@ -219,6 +219,142 @@
         "zh": "設 T(n) 為搬移 n 個盤子的最少次數，遞迴關係為 T(n) = 2·T(n−1) + 1 且 T(1) = 1，解得 T(n) = 2ⁿ − 1。",
         "vi": "Gọi T(n) là số lần chuyển tối thiểu cho n đĩa. Do phải chuyển n−1 đĩa hai lần và đĩa lớn nhất 1 lần nên T(n) = 2·T(n−1) + 1 với T(1) = 1, giải ra T(n) = 2ⁿ − 1. Chọn (B)."
       }
+    },
+    "que-001": {
+      "answer": 3,
+      "confidence": "low",
+      "needsReview": true,
+      "viOptions": {
+        "A": "Ngăn xếp",
+        "B": "Mảng",
+        "C": "Danh sách liên kết (dạng chuỗi móc xích)",
+        "D": "Hàng đợi"
+      },
+      "explanation": {
+        "zh": "【掃描檔模糊備註】原題頁碼 tr.240 標記 ⚠ 頁面模糊；題幹「下列哪一種資料結構具有 FIFO (先進先出) 之特性?」與四選項「(A) 堆疊 (B) 陣列 (C) 鏈狀 (D) 佇列」皆為原檔辨識文字，AI 未改寫原文，僅補譯四選項越南文。解析：佇列（Queue）的定義即為先進先出（FIFO），因此選 (D)。其餘選項：(A) 堆疊為後進先出 (LIFO)；(B) 陣列是連續索引儲存結構，非 FIFO 專屬規則；(C) 鏈狀（鏈結串列）以指標串接節點，存取不限 FIFO。",
+        "vi": "[Lưu ý trang scan mờ ⚠] Trang gốc tr.240 được đánh dấu mờ ở dòng phương án; đề gốc và 4 phương án chữ Hán giữ nguyên văn từ file Word (AI không khôi phục thêm chữ Hán, chỉ bổ sung bản dịch tiếng Việt cho 4 phương án A–D). Phân tích: Hàng đợi (Queue) có đặc trưng cốt lõi là vào trước ra trước (FIFO) → chọn (D). Các phương án sai: (A) Ngăn xếp hoạt động theo LIFO (vào sau ra trước); (B) Mảng là cấu trúc lưu liên tiếp truy cập theo chỉ số, không mang tính FIFO; (C) Dạng chuỗi liên kết (Linked) nối bằng con trỏ, có thể thêm/xóa linh hoạt."
+      }
+    },
+    "que-002": {
+      "answer": 2,
+      "confidence": "low",
+      "needsReview": true,
+      "explanation": {
+        "zh": "【掃描檔模糊備註】原題頁碼 tr.240 標記 ⚠ 頁面模糊；題幹與四選項文字皆為原檔已有內容，AI 未增補缺字。解析：佇列（Queue）的加入（Enqueue）在後端（Rear）、刪除（Dequeue）在前端（Front），兩操作發生在不同端，故選 (C)。其餘選項：(A) 陣列可依索引任意存取各位置；(B) 堆疊的 Push 與 Pop 均發生在同一端（頂端 Top）；(D) 串列（List）可在開頭、中間或尾端進行增刪。",
+        "vi": "[Lưu ý trang scan mờ ⚠] Trang gốc tr.240 được đánh dấu ⚠ mờ; tuy nhiên toàn bộ đề bài và 4 phương án đều đã đọc rõ từ file Word gốc (AI không cần khôi phục chữ bị mất). Phân tích: Hàng đợi (Queue) thêm phần tử ở cuối (Rear) và xóa phần tử ở đầu (Front), tức mọi thao tác thêm/xóa diễn ra ở hai đầu khác nhau → chọn (C). Các phương án sai: (A) Mảng truy cập ngẫu nhiên mọi chỉ số; (B) Ngăn xếp thêm và xóa ở cùng một đầu (đỉnh Top); (D) Danh sách cho phép chèn/xóa ở nhiều vị trí bất kỳ."
+      }
+    },
+    "que-003": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "佇列（Queue）是先進先出（FIFO），而非後進先出（LIFO），因此 (C) 不正確。其餘選項皆正確：(A) 陣列宣告後配置固定大小之連續記憶體；(B) 堆疊確為後進先出（LIFO）；(D) 佇列確為先進先出（FIFO）。",
+        "vi": "Hàng đợi (Queue) xử lý theo nguyên tắc vào trước ra trước (FIFO), không phải LIFO → phát biểu (C) là SAI. Các phương án còn lại đều đúng: (A) Mảng có vùng nhớ cố định; (B) Ngăn xếp đúng là LIFO; (D) Hàng đợi đúng là FIFO."
+      }
+    },
+    "que-004": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "先排隊者先買到票、後到者排在隊尾，完全符合「先進先出（FIFO）」特性，是佇列（Queue）最經典的生活應用，選 (C)。其餘選項：(A) 陣列強調固定索引隨機存取；(B) 堆疊是後進先出（後到先服務，不符排隊規則）；(D) 字串是字元序列。",
+        "vi": "Người xếp trước được phục vụ trước, người đến sau đứng cuối hàng đúng hoàn toàn với quy tắc vào trước ra trước (FIFO) của Hàng đợi (Queue) → chọn (C). Các phương án sai: (A) Mảng dùng lưu dữ liệu theo chỉ số; (B) Ngăn xếp là vào sau ra trước (ngược với xếp hàng); (D) Chuỗi dùng lưu dãy ký tự."
+      }
+    },
+    "que-005": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "三個敘述皆正確：(A) 佇列是 FIFO 結構；(B) 大小為 N 的環狀佇列為區分「全空（Front == Rear）」與「全滿（(Rear+1) % N == Front）」，通常空留 1 格，故 8 格最多存 8−1 = 7 筆資料；(C) 佇列可用一維陣列搭配 Front、Rear 指標實作。因此選 (D) 以上皆是。",
+        "vi": "Cả ba phát biểu đều đúng: (A) Hàng đợi có tính FIFO; (B) Hàng đợi vòng kích thước N thường chừa trống 1 ô để phân biệt trạng thái rỗng (`Front == Rear`) và đầy (`(Rear + 1) % N == Front`), nên 8 ô nhớ lưu tối đa 8 − 1 = 7 phần tử; (C) Có thể cài đặt hàng đợi bằng mảng một chiều cùng chỉ số Front và Rear. Vì vậy chọn (D) Tất cả đều đúng."
+      }
+    },
+    "que-006": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依 FIFO（後端加入、前端刪除）逐步追蹤：初始 [] → Add(A): [A] → Delete() 取出 A: [] → Add(B): [B] → Add(C): [B, C] → Add(D): [B, C, D] → Delete() 取出最前端的 B: [C, D]。由前而後順序為 CD，選 (C)。其餘選項：(A) BC 誤把最後一次 Delete 當作刪 D；(B) ABCD 忽略了兩次 Delete；(D) DC 把前後順序顛倒成堆疊式。",
+        "vi": "Mô phỏng từng bước theo FIFO (thêm ở cuối, xóa ở đầu): Ban đầu `[]` → `Add(A)` → `[A]` → `Delete()` lấy A → `[]` → `Add(B)` → `[B]` → `Add(C)` → `[B, C]` → `Add(D)` → `[B, C, D]` → `Delete()` lấy B → còn `[C, D]`. Từ trước ra sau là `CD` → chọn (C). Các phương án sai: (A) BC xóa nhầm D ở cuối; (B) ABCD không xóa phần tử nào; (D) DC đảo ngược thứ tự."
+      }
+    },
+    "que-007": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "逐步模擬：初始 [] → Add(1): [1] → Add(2): [1, 2] → Add(3): [1, 2, 3] → Delete() 刪除最先進入的 1: [2, 3] → Add(4): [2, 3, 4]。由前到後內容為 2 3 4，選 (C)。其餘選項：(A) 1 2 3 4 未刪除 1；(B) 4 3 2 方向相反；(D) 1 2 3 漏了 Delete 與 Add(4)。",
+        "vi": "Mô phỏng từng bước: `[]` → `Add(1)` → `[1]` → `Add(2)` → `[1, 2]` → `Add(3)` → `[1, 2, 3]` → `Delete()` xóa phần tử đầu là `1` → `[2, 3]` → `Add(4)` → `[2, 3, 4]`. Nội dung từ trước đến sau là `2 3 4` → chọn (C). Các phương án sai: (A) quên lệnh Delete; (B) đảo ngược thứ tự từ sau ra trước; (D) không xóa 1 và không thêm 4."
+      }
+    },
+    "que-008": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "作業系統的 CPU 排程（Scheduling）會將等待執行的行程放入就緒佇列（Ready Queue），依抵達或輪轉順序分配 CPU，故選 (B) 佇列。其餘選項：(A) 堆疊用於函數呼叫與回溯；(C) 堆積（Heap）用於優先權佇列或堆積排序，而非一般 FIFO 排程主概念；(D) 樹狀結構用於階層關係。",
+        "vi": "Hệ điều hành dùng Hàng đợi (Queue — ví dụ Ready Queue) để xếp hàng và lập lịch (Scheduling) cấp phát CPU cho các tiến trình chờ thực thi → chọn (B). Các phương án sai: (A) Ngăn xếp dùng cho lời gọi hàm/đệ quy; (C) Heap dùng cho cấu trúc ưu tiên/sắp xếp vun đống; (D) Cây biểu diễn dữ liệu phân cấp."
+      }
+    },
+    "que-009": {
+      "answer": 1,
+      "confidence": "high",
+      "explanation": {
+        "zh": "作業系統之排程安排（Job/CPU Scheduling）是佇列（Queue）的核心應用，選 (B)。其餘選項皆使用堆疊（Stack）或遞迴：(A) 老鼠走迷宮需回溯路徑（堆疊）；(C) 河內塔問題以遞迴／堆疊求解；(D) 副程式呼叫由系統堆疊保存返回位址。",
+        "vi": "Lập lịch công việc của hệ điều hành dùng Hàng đợi (Queue) để xử lý lần lượt → chọn (B). Ba phương án còn lại đều là ứng dụng kinh điển của Ngăn xếp (Stack) / Đệ quy: (A) Chuột đi mê cung cần quay lui; (C) Tháp Hà Nội dùng đệ quy; (D) Gọi chương trình con lưu địa chỉ quay về trong ngăn xếp."
+      }
+    },
+    "que-010": {
+      "answer": 0,
+      "confidence": "high",
+      "explanation": {
+        "zh": "網路印表機需按照各使用者送出列印請求的先後順序依序列印（Print Spooler / 列印佇列），完全符合先進先出（FIFO），故選 (A) 佇列。其餘選項：(B) 堆疊會讓最後送出的文件先印；(C) 堆積依鍵值極值取出而非到達順序；(D) 二元樹用於階層與搜尋。",
+        "vi": "Máy in mạng cần in lần lượt từng tài liệu theo đúng thứ tự gửi đến trước – in trước (Print Queue / Spooler), đúng tính chất FIFO của Hàng đợi → chọn (A). Các phương án sai: (B) Ngăn xếp sẽ in ngược tài liệu gửi sau cùng trước; (C) Heap lấy theo khóa lớn/nhỏ nhất; (D) Cây nhị phân dùng cho lưu trữ phân cấp và tìm kiếm."
+      }
+    },
+    "que-011": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "副程式呼叫的回歸位址須遵循「最後呼叫的函數最先返回」（LIFO），應使用「堆疊（Stack）」而非佇列，因此 (D) 有誤。其餘敘述皆正確：(A) 佇列具 FIFO 性質；(B) 加入端稱 Rear（後端）；(C) 刪除端稱 Front（前端）。",
+        "vi": "Lưu địa chỉ quay về khi gọi chương trình con phải tuân theo nguyên tắc hàm gọi sau cùng quay về trước (LIFO), tức dùng Ngăn xếp (Stack) chứ không dùng Hàng đợi → phát biểu (D) là SAI. Các phương án (A), (B), (C) đều mô tả đúng tính chất FIFO, đầu thêm Rear và đầu xóa Front của hàng đợi."
+      }
+    },
+    "que-012": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "呼叫函式時儲存返回位址與傳遞參數屬於「堆疊（Stack）」的應用，不是佇列，故選 (C)。其餘三項皆為教材第 4-1 節列舉的佇列應用：(A) 鍵盤緩衝區依按鍵順序讀出；(B) 作業系統工作排程；(D) 圖形廣度優先搜尋（BFS）。",
+        "vi": "Lưu địa chỉ quay về và truyền tham số khi gọi hàm là ứng dụng của Ngăn xếp (Stack), KHÔNG dùng hàng đợi → chọn (C). Cả ba phương án còn lại đều dùng hàng đợi theo đúng giáo trình mục 4-1: (A) Bộ đệm bàn phím đọc phím theo thứ tự gõ; (B) Lập lịch công việc hệ điều hành; (D) Duyệt đồ thị theo chiều rộng BFS."
+      }
+    },
+    "que-013": {
+      "answer": 3,
+      "confidence": "high",
+      "explanation": {
+        "zh": "逐步追蹤佇列狀態：初始 [] → Add(A): [A] → Add(B): [A, B] → Add(C): [A, B, C] → 第 1 次 Delete 取出最前端的 A，剩 [B, C] → Add(D): [B, C, D] → 最後一個 Delete 取出最前端的 B，剩 [C, D]。故最後取出值為 B，選 (D)。其餘選項：(A) E 根本未曾加入佇列（為原題干擾項）；(B) D 是最後加入者；(C) C 是下一次 Delete 才會取出的元素。",
+        "vi": "Mô phỏng từng bước: Ban đầu `[]` → `Add(A); Add(B); Add(C)` → `[A, B, C]` → `Delete` lần 1 lấy ra `A`, còn `[B, C]` → `Add(D)` → `[B, C, D]` → `Delete` cuối cùng lấy ra phần tử đứng đầu là **`B`** (còn `[C, D]`). Chọn (D). Các phương án sai: (A) `E` không hề được thêm vào (chỉ là phương án nhiễu của đề gốc); (B) `D` nằm ở cuối hàng; (C) `C` là phần tử sẽ được lấy ở lần xóa kế tiếp."
+      }
+    },
+    "que-014": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "步驟一：將 1, 2, 3, 4 依序 Push 進堆疊，堆疊由底到頂為 [1, 2, 3, 4]。步驟二：依 LIFO 連續 Pop 出三筆，依序得到 4、3、2（堆疊剩 1）。步驟三：依 Pop 順序 Enqueue 進佇列，佇列由前到後為 [4, 3, 2]。步驟四：依 FIFO 從佇列 Dequeue，第 1 筆取出 4，第 2 筆取出 3，故選 (C)。其餘選項：(A) 1 仍在堆疊中未取出；(B) 2 是第 3 筆 Dequeue；(D) 4 是第 1 筆 Dequeue。",
+        "vi": "Bước 1: Push lần lượt 1, 2, 3, 4 vào Ngăn xếp → ngăn xếp từ đáy lên đỉnh là `[1, 2, 3, 4]`. Bước 2: Pop 3 phần tử theo LIFO lần lượt thu được `4`, `3`, `2` (ngăn xếp còn `1`). Bước 3: Enqueue theo đúng thứ tự đó vào Hàng đợi → hàng đợi từ đầu đến cuối là `[4, 3, 2]`. Bước 4: Dequeue theo FIFO: lần 1 lấy `4`, lần 2 lấy **`3`** → chọn (C). Các phương án sai: (A) 1 chưa từng được Pop ra; (B) 2 là phần tử Dequeue thứ 3; (D) 4 là phần tử Dequeue thứ 1."
+      }
+    },
+    "que-015": {
+      "answer": 2,
+      "confidence": "high",
+      "explanation": {
+        "zh": "依教材第 4-2 節（tr.248–258）線性陣列佇列定義：陣列索引為 A[0]…A[N−1]，初始 Front = Rear = −1，每次加入先 Rear = Rear + 1 再存入 A[Rear]。當 Rear 推進到最後一格索引 N−1 時即判斷為佇列滿溢（Full），選 (C)。其餘選項：(A) top = N−1 是「堆疊」滿溢條件；(B) top = −1 是「堆疊」為空條件；(D) Front = Rear = −1 是佇列初始為空條件。",
+        "vi": "Theo mục 4-2 giáo trình (tr.248–258), hàng đợi cài đặt bằng mảng tuyến tính `A[0..N−1]` khởi tạo `Front = Rear = −1`, mỗi lần thêm sẽ tăng `Rear` lên 1. Khi `Rear` chạm chỉ số cuối cùng `N − 1` thì điều kiện đầy (Full) là `Rear = N−1` → chọn (C). Các phương án sai: (A) `top = N−1` là điều kiện đầy của Ngăn xếp; (B) `top = −1` là điều kiện rỗng của Ngăn xếp; (D) `Front = Rear = −1` là điều kiện rỗng ban đầu của Hàng đợi."
+      }
+    },
+    "que-016": {
+      "answer": 3,
+      "confidence": "medium",
+      "explanation": {
+        "zh": "依教材第 4-2 節（tr.248–258）：剛建立空佇列時 Front = Rear = −1，而一般判斷為空的通式是 Front = Rear（當所有已加入元素皆被刪除後兩指標再次相等）。四個選項中僅 (D) Front = Rear = −1 表達佇列為空的條件，故選 (D)。其餘選項：(A) top = N−1 為堆疊滿；(B) top = −1 為堆疊空；(C) Rear = N−1 為佇列滿。",
+        "vi": "Theo mục 4-2 giáo trình (tr.248–258), hàng đợi mảng khởi tạo rỗng với `Front = Rear = −1` (và tổng quát là `Front == Rear` sau khi xóa hết phần tử đã thêm). Trong 4 phương án chỉ có (D) `Front = Rear = −1` là điều kiện rỗng của hàng đợi → chọn (D). Các phương án sai: (A) `top = N−1` là Ngăn xếp đầy; (B) `top = −1` là Ngăn xếp rỗng; (C) `Rear = N−1` là Hàng đợi đầy."
+      }
     }
   },
   "aiQuestions": [

@@ -59,6 +59,22 @@
     "rec-016": "tower-of-hanoi",
     "rec-017": "tower-of-hanoi",
     "rec-018": "tower-of-hanoi",
-    "rec-019": "tower-of-hanoi"
+    "rec-019": "tower-of-hanoi",
+    "que-001": "queue",
+    "que-002": "queue",
+    "que-003": "queue",
+    "que-004": "queue",
+    "que-005": "queue",
+    "que-006": "queue",
+    "que-007": "queue",
+    "que-008": "queue",
+    "que-009": "queue",
+    "que-010": "queue",
+    "que-011": "queue",
+    "que-012": "queue",
+    "que-013": "array-queue",
+    "que-014": "array-queue",
+    "que-015": "array-queue",
+    "que-016": "array-queue"
   }
 }
