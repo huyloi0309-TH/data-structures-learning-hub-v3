@@ -26,6 +26,9 @@
   --mod-tree: #d97706;
   --mod-sorting: #db2777;
   --mod-searching: #2563eb;
+  --net-accent: #0f766e;
+  --net-accent-dark: #115e59;
+  --net-accent-soft: #ccfbf1;
 
   --gradient-hero: linear-gradient(135deg, #4338ca 0%, #7c3aed 100%);
   --shadow-sm: 0 1px 3px rgba(26, 34, 51, 0.1);

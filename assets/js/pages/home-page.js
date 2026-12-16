@@ -5,6 +5,7 @@ import { el, bi } from '../shared/dom.js';
 import { modules, lessons, lessonsOf } from '../../data/lessons.js';
 import { bookQuestions } from '../../data/quizzes/index.js';
 import { codeTopics } from '../../data/code/index.js';
+import { networkChapters } from '../../data/networks/index.js';
 import { loadProgress } from '../shared/progress.js';
 
 const progress = loadProgress();
@@ -51,5 +52,13 @@ const doneCodeEx = codeTopics.reduce((s, tp) =>
 document.getElementById('codelab-home-meta').replaceChildren(bi({
   zh: `${codeTopics.length} 個主題 · 已完成 ${doneCodeEx}/${totalCodeEx} 題練習`,
   vi: `${codeTopics.length} chủ đề · Đã hoàn thành ${doneCodeEx}/${totalCodeEx} bài tập`
+}, true));
+document.getElementById('net-card-link').href = projectUrl('networks/index.html');
+const netProg = loadProgress('net');
+const netDone = Object.keys(netProg.answered || {}).length;
+const netTotal = networkChapters.reduce((s, c) => s + c.questionCount, 0);
+document.getElementById('net-home-meta').replaceChildren(bi({
+  zh: `${networkChapters.length} 章 · 105 個概念 · 已作答 ${netDone}/${netTotal} 題`,
+  vi: `${networkChapters.length} chương · 105 khái niệm · Đã làm ${netDone}/${netTotal} câu`
 }, true));
 applyLang();

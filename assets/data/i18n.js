@@ -4,6 +4,7 @@ export const ui = {
   'nav.home': { zh: '首頁', vi: 'Trang chủ' },
   'nav.modules': { zh: '課程', vi: 'Bài học' },
   'nav.codelab': { zh: '程式碼實戰', vi: 'Code Lab' },
+  'nav.networks': { zh: '計算機網路', vi: 'Mạng máy tính' },
   'nav.playground': { zh: '遊樂場', vi: 'Thực hành tự do' },
   'nav.practice': { zh: '練習', vi: 'Luyện tập' },
   'nav.glossary': { zh: '詞彙表', vi: 'Thuật ngữ' },
@@ -215,5 +216,37 @@ export const ui = {
   'codelab.homeCardDesc': {
     zh: '涵蓋 6 大單元 C 語言核心程式：逐行解說、1–3 行填空與模擬期末手寫測驗。',
     vi: 'Tổng hợp code C trọng tâm của 6 chương: giải thích từng dòng, điền 1–3 dòng thiếu và thi thử.'
-  }
+  },
+  'net.title': { zh: '計算機網路（考試複習專區）', vi: 'Mạng máy tính (Ôn thi & Trắc nghiệm)' },
+  'net.lead': {
+    zh: '獨立收錄 13 個章節、105 個核心概念與 293 題課後評量詳解（含繁中、越南語與英文術語）。',
+    vi: 'Khu ôn tập độc lập gồm 13 chương, 105 khái niệm trọng tâm và 293 câu trắc nghiệm kèm phân tích cả 4 phương án.'
+  },
+  'net.homeCardTitle': { zh: '計算機網路（13 章 · 293 題）', vi: 'Mạng máy tính (13 chương · 293 câu)' },
+  'net.homeCardDesc': {
+    zh: '獨立專區：分章閱讀重點概念、快速複習重點整理盒，並可進行 293 題測驗與逐項解析。',
+    vi: 'Khu học riêng: đọc lý thuyết theo chương, ôn nhanh Cần nhớ, tra cứu thuật ngữ và luyện 293 câu trắc nghiệm.'
+  },
+  'net.incomplete': { zh: '內容不完整', vi: 'Chưa đầy đủ' },
+  'net.quizAllBtn': { zh: '測驗全部 293 題', vi: 'Làm quiz toàn bộ (293 câu)' },
+  'net.reviewBtn': { zh: '重點快速複習', vi: 'Ôn nhanh (Cần nhớ)' },
+  'net.glossaryBtn': { zh: '中越英術語表', vi: 'Thuật ngữ' },
+  'net.quizChapterBtn': { zh: '測驗本章試題', vi: 'Làm quiz chương này' },
+  'net.backIndex': { zh: '返回網路目錄', vi: 'Về trang chủ Mạng máy tính' },
+  'net.prevCh': { zh: '上一章', vi: 'Chương trước' },
+  'net.nextCh': { zh: '下一章', vi: 'Chương sau' },
+  'net.searchCh': { zh: '搜尋本章概念（中／越／英）…', vi: 'Tìm khái niệm trong chương (Trung / Việt / Anh)…' },
+  'net.searchReview': { zh: '搜尋重點整理（中／越／英）…', vi: 'Tìm kiếm trong phần Cần nhớ…' },
+  'net.searchGlossary': { zh: '搜尋術語（繁中／Tiếng Việt／English）…', vi: 'Tìm thuật ngữ bằng tiếng Trung, Việt hoặc Anh…' },
+  'net.toc': { zh: '本章概念目錄', vi: 'Mục lục khái niệm' },
+  'net.def': { zh: '定義', vi: 'Định nghĩa' },
+  'net.why': { zh: '為什麼會出現這個概念', vi: 'Vì sao khái niệm này ra đời' },
+  'net.content': { zh: '主要知識內容', vi: 'Nội dung chính' },
+  'net.keyPoints': { zh: '重點整理（重點回顧）', vi: 'Cần nhớ (Tóm tắt trọng tâm)' },
+  'net.expandAll': { zh: '全部展開', vi: 'Mở tất cả' },
+  'net.collapseAll': { zh: '全部收合', vi: 'Thu gọn tất cả' },
+  'net.print': { zh: '列印複習頁', vi: 'In trang ôn nhanh' },
+  'net.noQuiz': { zh: '本章節無測驗題。', vi: 'Chương này không có câu trắc nghiệm.' },
+  'net.scopeAll': { zh: '全部 293 題', vi: 'Toàn bộ 293 câu' },
+  'net.scopeChapter': { zh: '依章節選擇', vi: 'Theo chương' }
 };

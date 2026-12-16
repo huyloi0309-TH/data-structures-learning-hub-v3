@@ -11,7 +11,8 @@ const LINKS = [
   { key: 'nav.codelab', path: 'code-lab/index.html' },
   { key: 'nav.playground', path: 'playground/index.html' },
   { key: 'nav.practice', path: 'quiz/index.html' },
-  { key: 'nav.glossary', path: 'glossary/index.html' }
+  { key: 'nav.glossary', path: 'glossary/index.html' },
+  { key: 'nav.networks', path: 'networks/index.html' }
 ];
 
 /** Build an absolute URL string for a project-relative path. */

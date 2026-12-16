@@ -1,0 +1,197 @@
+/* Computer Network learning section styles (uses CSS variables from base.css only). */
+
+.net-theme {
+  --color-primary: var(--net-accent);
+  --color-primary-dark: var(--net-accent-dark);
+  --color-primary-soft: var(--net-accent-soft);
+}
+
+.net-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.net-search {
+  flex: 1 1 220px;
+  min-height: var(--touch-size);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.net-card {
+  border-left: 4px solid var(--net-accent);
+}
+
+.net-home-card {
+  border-left: 4px solid var(--net-accent);
+  background: var(--color-surface);
+}
+
+.net-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.net-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-size);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 0.92rem;
+}
+
+.net-toc a:hover,
+.net-toc a:focus-visible {
+  border-color: var(--net-accent);
+  background: var(--net-accent-soft);
+}
+
+.net-concept {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--net-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.net-concept > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.05rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-size);
+}
+
+.net-concept > summary::after {
+  content: '▾';
+  font-size: 1rem;
+  color: var(--net-accent);
+  flex-shrink: 0;
+}
+
+.net-concept:not([open]) > summary::after {
+  content: '▸';
+}
+
+.net-concept-body {
+  margin-top: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.net-block-label {
+  font-weight: 700;
+  color: var(--net-accent-dark);
+  margin-bottom: var(--space-1);
+}
+
+.net-why {
+  background: var(--color-surface-alt);
+  border-left: 3px solid var(--net-accent);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.net-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font: inherit;
+}
+
+.net-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.net-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.net-table th,
+.net-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.net-table th {
+  background: var(--net-accent-soft);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.net-keypoints {
+  background: var(--net-accent-soft);
+  border: 1px solid var(--net-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.quiz-analysis-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.quiz-analysis-list li {
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-border);
+}
+
+.quiz-analysis-list li.is-ok {
+  border-left-color: var(--color-active);
+}
+
+.quiz-analysis-list li.is-bad {
+  border-left-color: var(--color-error);
+}
+
+.quiz-tip,
+.quiz-theory-ref {
+  margin: var(--space-2) 0 0;
+  font-size: 0.94rem;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .net-toolbar,
+  .btn {
+    display: none;
+  }
+  .net-keypoints {
+    break-inside: avoid;
+  }
+}
