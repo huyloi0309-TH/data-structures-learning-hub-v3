@@ -9,7 +9,8 @@ const EMPTY = () => ({
   flaggedIds: [],  // bookmarked question ids
   visitedLessons: [], // lesson slugs the learner has opened
   history: [],     // last 30 completed attempts { date, mode, scopeLabel, score, total, percent, seconds }
-  bestPercent: 0
+  bestPercent: 0,
+  codeLab: { completed: {}, attempts: {}, history: [], bestPercent: 0 }
 });
 
 export function loadProgress() {
@@ -17,17 +18,48 @@ export function loadProgress() {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY();
     const parsed = JSON.parse(raw);
+    const cl = parsed.codeLab && typeof parsed.codeLab === 'object' ? parsed.codeLab : {};
     return {
       answered: parsed.answered && typeof parsed.answered === 'object' ? parsed.answered : {},
       wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
       flaggedIds: Array.isArray(parsed.flaggedIds) ? parsed.flaggedIds : [],
       visitedLessons: Array.isArray(parsed.visitedLessons) ? parsed.visitedLessons : [],
       history: Array.isArray(parsed.history) ? parsed.history : [],
-      bestPercent: typeof parsed.bestPercent === 'number' ? parsed.bestPercent : 0
+      bestPercent: typeof parsed.bestPercent === 'number' ? parsed.bestPercent : 0,
+      codeLab: {
+        completed: cl.completed && typeof cl.completed === 'object' ? cl.completed : {},
+        attempts: cl.attempts && typeof cl.attempts === 'object' ? cl.attempts : {},
+        history: Array.isArray(cl.history) ? cl.history : [],
+        bestPercent: typeof cl.bestPercent === 'number' ? cl.bestPercent : 0
+      }
     };
   } catch {
     return EMPTY();
   }
+}
+
+export function recordCodeExercise(exId, passed, selfMarked = false) {
+  const state = loadProgress();
+  state.codeLab.attempts[exId] = (state.codeLab.attempts[exId] || 0) + 1;
+  state.codeLab.completed[exId] = { passed: Boolean(passed), selfMarked: Boolean(selfMarked), lastAt: Date.now() };
+  saveProgress(state);
+  return state;
+}
+
+export function recordCodeExam(entry) {
+  const state = loadProgress();
+  state.codeLab.history.unshift({ ...entry, date: Date.now() });
+  if (state.codeLab.history.length > 20) state.codeLab.history.length = 20;
+  if (entry.percent > state.codeLab.bestPercent) state.codeLab.bestPercent = entry.percent;
+  saveProgress(state);
+  return state;
+}
+
+export function clearCodeProgress() {
+  const state = loadProgress();
+  state.codeLab = { completed: {}, attempts: {}, history: [], bestPercent: 0 };
+  saveProgress(state);
+  return state;
 }
 
 /** Mark a lesson slug as visited in localStorage. */

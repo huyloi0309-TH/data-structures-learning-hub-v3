@@ -8,6 +8,7 @@ const ROOT = new URL('../../../', import.meta.url);
 const LINKS = [
   { key: 'nav.home', path: 'index.html' },
   { key: 'nav.modules', path: 'modules/index.html' },
+  { key: 'nav.codelab', path: 'code-lab/index.html' },
   { key: 'nav.playground', path: 'playground/index.html' },
   { key: 'nav.practice', path: 'quiz/index.html' },
   { key: 'nav.glossary', path: 'glossary/index.html' }

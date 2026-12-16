@@ -1,0 +1,94 @@
+/* Code Lab styles: code editor lines, blank slots, side-by-side diff, and paper mode. */
+.cl-shell { display: grid; gap: var(--space-4); }
+
+.cl-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cl-tab {
+  min-height: var(--touch-size); padding: 0 var(--space-3); border-radius: 999px;
+  border: 2px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.cl-tab[aria-selected="true"] {
+  border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary);
+}
+.cl-tab[aria-selected="true"] .vi { color: var(--color-on-primary-muted); }
+
+/* Code frame: horizontal scroll stays inside this box so 375px viewports never overflow. */
+.cl-code-wrap {
+  border: 2px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-bg); overflow-x: auto; font-family: var(--font-code); font-size: 0.92rem;
+}
+.cl-line {
+  display: flex; align-items: stretch; min-width: max-content; border-bottom: 1px solid var(--color-border);
+}
+.cl-line:last-child { border-bottom: 0; }
+.cl-ln {
+  flex: none; width: 2.8rem; padding: 0.35rem 0.5rem; text-align: right;
+  color: var(--color-muted); background: var(--color-surface-alt); border-right: 1px solid var(--color-border);
+  user-select: none;
+}
+.cl-code-btn {
+  flex: 1; text-align: left; border: 0; background: transparent; color: var(--color-text);
+  font: inherit; padding: 0.35rem 0.75rem; white-space: pre; cursor: pointer;
+}
+.cl-code-btn:hover { background: var(--color-primary-soft); }
+.cl-line.is-selected .cl-code-btn { background: var(--color-primary-soft); font-weight: 700; }
+.cl-line.is-selected .cl-ln { background: var(--color-primary); color: var(--color-on-primary); }
+
+.cl-code-text {
+  flex: 1; padding: 0.35rem 0.75rem; white-space: pre; color: var(--color-text);
+}
+
+/* Blank slot inside code */
+.cl-line.is-blank { background: var(--color-surface); }
+.cl-line.is-blank .cl-ln { background: var(--color-highlight); color: var(--color-text); font-weight: 700; }
+.cl-slot-wrap {
+  flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  padding: 0.35rem 0.75rem; min-width: 18rem;
+}
+.cl-slot-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.1rem 0.5rem; border-radius: 999px; font-weight: 700; font-size: var(--font-size-small);
+  background: var(--color-primary-soft); color: var(--color-primary-dark);
+}
+.cl-input {
+  flex: 1 1 16rem; min-height: 2.5rem; padding: 0.35rem 0.6rem;
+  font-family: var(--font-code); font-size: 0.92rem; line-height: 1.4;
+  border: 2px solid var(--color-primary); border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-text); resize: vertical;
+}
+.cl-input.is-ok { border-color: var(--color-active); background: var(--color-bg); }
+.cl-input.is-diff { border-color: var(--color-highlight); }
+
+.cl-paper-blank {
+  flex: 1; min-height: 2.2rem; border: 2px dashed var(--color-border); border-radius: var(--radius-sm);
+  padding: 0.35rem 0.6rem; color: var(--color-muted); display: flex; align-items: center; gap: var(--space-2);
+}
+
+/* Line note & feedback panels */
+.cl-note-panel {
+  border-left: 5px solid var(--color-primary); background: var(--color-surface-alt);
+  padding: var(--space-3); border-radius: var(--radius-sm);
+}
+.cl-diff-card {
+  border: 1px solid var(--color-border); border-left: 5px solid var(--color-highlight);
+  border-radius: var(--radius-sm); padding: var(--space-3); background: var(--color-surface);
+  display: grid; gap: var(--space-2);
+}
+.cl-diff-card.is-ok { border-left-color: var(--color-active); }
+.cl-diff-line {
+  font-family: var(--font-code); font-size: 0.9rem; background: var(--color-bg);
+  padding: var(--space-2); border-radius: var(--radius-sm); overflow-x: auto;
+  display: flex; flex-wrap: wrap; gap: 0.3rem;
+}
+.cl-tok-ok { color: var(--color-active); }
+.cl-tok-bad { background: var(--color-highlight); color: var(--color-text); font-weight: 700; padding: 0 3px; border-radius: 3px; }
+
+.cl-trace-list { margin: 0; padding-left: 1.3rem; display: grid; gap: var(--space-1); }
+.cl-ex-pills { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.cl-ex-pill {
+  min-width: var(--touch-size); min-height: var(--touch-size); padding: 0 var(--space-2);
+  border: 2px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.cl-ex-pill.is-current { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary); }
+.cl-ex-pill.is-done:not(.is-current) { border-color: var(--color-active); color: var(--color-active); }

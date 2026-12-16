@@ -32,7 +32,7 @@ if (lessons.length !== 24) errors.push(`expected 24 lessons, found ${lessons.len
 for (const [key, value] of Object.entries(ui)) {
   if (!isBilingual(value)) errors.push(`i18n ${key}: needs zh and vi`);
 }
-const htmlFiles = ['index.html', ...['modules', 'playground', 'practice', 'quiz', 'glossary', 'lessons'].filter(existsSync)
+const htmlFiles = ['index.html', ...['modules', 'playground', 'practice', 'quiz', 'code-lab', 'glossary', 'lessons'].filter(existsSync)
   .flatMap(d => readdirSync(d).filter(f => f.endsWith('.html')).map(f => `${d}/${f}`))];
 for (const file of htmlFiles) {
   for (const m of readFileSync(file, 'utf8').matchAll(/data-i18n="([^"]+)"/g)) {
@@ -111,5 +111,44 @@ if (existsSync(topicDir)) {
   }
 }
 
-console.log(errors.length ? errors.join('\n') : `Data checks passed (${lessons.length} lessons, ${topicCount} topics, ${Object.keys(ui).length} UI strings, ${quizCount} quiz questions)`);
+// 5. Code Lab topic files (checked as they appear)
+const codeDir = 'assets/data/code';
+let codeTopicCount = 0;
+let codeExCount = 0;
+const exIds = new Set();
+if (existsSync(codeDir)) {
+  for (const file of readdirSync(codeDir).filter(f => f.endsWith('.js') && f !== 'index.js')) {
+    const { codeTopic } = await import(`../${codeDir}/${file}`);
+    codeTopicCount++;
+    const at = `code/${file}`;
+    if (!codeTopic || !slugs.has(codeTopic.topicId)) errors.push(`${at}: unknown topicId ${codeTopic?.topicId}`);
+    if (!['book', 'ai'].includes(codeTopic?.source)) errors.push(`${at}: source must be book or ai`);
+    if (!isBilingual(codeTopic?.title)) errors.push(`${at}: title needs zh and vi`);
+    const lineNums = new Set();
+    (codeTopic?.lines || []).forEach(l => {
+      lineNums.add(l.n);
+      if (!isBilingual(l.note)) errors.push(`${at}: line ${l.n} note needs zh and vi`);
+    });
+    const exs = codeTopic?.exercises || [];
+    if (exs.length < 5) errors.push(`${at}: needs at least 5 exercises, has ${exs.length}`);
+    const levels = new Set(exs.map(e => e.level));
+    for (const reqLvl of [1, 2, 3]) {
+      if (!levels.has(reqLvl)) errors.push(`${at}: missing level ${reqLvl} exercise`);
+    }
+    exs.forEach(ex => {
+      codeExCount++;
+      if (exIds.has(ex.id)) errors.push(`${at}: duplicate exercise id ${ex.id}`);
+      exIds.add(ex.id);
+      if (![1, 2, 3].includes(ex.level)) errors.push(`${at} ${ex.id}: level must be 1..3`);
+      if (!Array.isArray(ex.hidden) || ex.hidden.length !== ex.level) errors.push(`${at} ${ex.id}: hidden length must match level ${ex.level}`);
+      ex.hidden.forEach(ln => { if (!lineNums.has(ln)) errors.push(`${at} ${ex.id}: hidden line ${ln} not found`); });
+      if (!Array.isArray(ex.answers) || ex.answers.length !== ex.hidden.length) errors.push(`${at} ${ex.id}: answers length mismatch`);
+      if (!isBilingual(ex.hint)) errors.push(`${at} ${ex.id}: hint needs zh and vi`);
+      if (!isBilingual(ex.explanation)) errors.push(`${at} ${ex.id}: explanation needs zh and vi`);
+      (ex.commonMistakes || []).forEach((m, i) => { if (!isBilingual(m)) errors.push(`${at} ${ex.id}: commonMistakes[${i}] needs zh and vi`); });
+    });
+  }
+}
+
+console.log(errors.length ? errors.join('\n') : `Data checks passed (${lessons.length} lessons, ${topicCount} topics, ${Object.keys(ui).length} UI strings, ${quizCount} quiz questions, ${codeTopicCount} code topics / ${codeExCount} exercises)`);
 process.exit(errors.length ? 1 : 0);

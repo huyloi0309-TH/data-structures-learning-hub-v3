@@ -3,6 +3,7 @@ export const ui = {
   'site.title': { zh: '資料結構學習站', vi: 'Trang học Cấu trúc dữ liệu' },
   'nav.home': { zh: '首頁', vi: 'Trang chủ' },
   'nav.modules': { zh: '課程', vi: 'Bài học' },
+  'nav.codelab': { zh: '程式碼實戰', vi: 'Code Lab' },
   'nav.playground': { zh: '遊樂場', vi: 'Thực hành tự do' },
   'nav.practice': { zh: '練習', vi: 'Luyện tập' },
   'nav.glossary': { zh: '詞彙表', vi: 'Thuật ngữ' },
@@ -174,5 +175,45 @@ export const ui = {
     vi: 'Tìm kiếm nhanh thuật ngữ Cấu trúc dữ liệu & Giải thuật bằng cả 3 ngôn ngữ Trung, Việt, Anh.'
   },
   'glossary.search': { zh: '搜尋詞彙（中文 / Việt / English）', vi: 'Tìm thuật ngữ (Trung / Việt / Anh)' },
-  'glossary.empty': { zh: '找不到符合的詞彙。', vi: 'Không tìm thấy thuật ngữ phù hợp.' }
+  'glossary.empty': { zh: '找不到符合的詞彙。', vi: 'Không tìm thấy thuật ngữ phù hợp.' },
+
+  'codelab.title': { zh: '程式碼實戰區（期末手寫填空）', vi: 'Code Lab (Ôn thi điền code C)' },
+  'codelab.lead': {
+    zh: '針對 C 語言期末申論題型：提供完整範例與 1–3 行挖空練習，支援學習、自動比對與紙筆自評。',
+    vi: 'Ôn thi tự luận cuối kỳ: học code C chuẩn giáo trình, luyện điền 1–3 dòng bị xóa và tự chấm như viết giấy.'
+  },
+  'codelab.aiBadge': { zh: 'AI 補充程式碼', vi: 'Code do AI bổ sung' },
+  'codelab.bookBadge': { zh: '教材原碼', vi: 'Code giáo trình' },
+  'codelab.examBtn': { zh: '模擬實戰測驗', vi: 'Thi thử Code Lab' },
+  'codelab.practiceBtn': { zh: '練習寫程式', vi: 'Luyện viết code' },
+  'codelab.soon': { zh: '程式碼練習即將推出', vi: 'Code Lab: Sắp ra mắt' },
+  'codelab.mode.learn': { zh: '學習程式碼', vi: 'Học code' },
+  'codelab.mode.fill': { zh: '填空練習', vi: 'Điền dòng thiếu' },
+  'codelab.mode.paper': { zh: '紙筆模擬（手寫）', vi: 'Viết tay trên giấy' },
+  'codelab.copy': { zh: '複製程式碼', vi: 'Chép code' },
+  'codelab.copied': { zh: '已複製！', vi: 'Đã chép!' },
+  'codelab.clickLineHint': { zh: '點選任一行程式碼以查看雙語解說。', vi: 'Bấm vào một dòng code bất kỳ để xem giải thích song ngữ.' },
+  'codelab.traceTitle': { zh: '手算追蹤範例', vi: 'Ví dụ chạy tay từng bước' },
+  'codelab.hint': { zh: '提示', vi: 'Gợi ý' },
+  'codelab.check': { zh: '檢查答案', vi: 'Kiểm tra' },
+  'codelab.showAns': { zh: '看標準答案', vi: 'Xem đáp án' },
+  'codelab.nextEx': { zh: '換一題', vi: 'Bài khác' },
+  'codelab.ignoreWs': { zh: '忽略所有空白字元', vi: 'Bỏ qua mọi khoảng trắng' },
+  'codelab.selfOk': { zh: '我的寫法也正確（自評通過）', vi: 'Cách viết của tôi cũng đúng (tự chấm)' },
+  'codelab.paperRight': { zh: '我寫對了', vi: 'Tôi viết đúng' },
+  'codelab.paperWrong': { zh: '我寫錯了', vi: 'Tôi viết sai' },
+  'codelab.paperBlank': { zh: '請在紙上寫出第 {n} 行程式碼', vi: 'Hãy viết ra giấy dòng code số {n}' },
+  'codelab.yourCode': { zh: '你的寫法', vi: 'Bài của bạn' },
+  'codelab.stdCode': { zh: '標準寫法', vi: 'Đáp án chuẩn' },
+  'codelab.mistakes': { zh: '常見錯誤', vi: 'Lỗi thường gặp' },
+  'codelab.levelLabel': { zh: '難度（缺行數）', vi: 'Mức độ (số dòng ẩn)' },
+  'codelab.levelMix': { zh: '混合 1–3 行', vi: 'Trộn 1–3 dòng' },
+  'codelab.timerOpt': { zh: '啟用倒數計時器', vi: 'Bật đồng hồ đếm ngược' },
+  'codelab.shortcuts': { zh: '快捷鍵：Tab 切換輸入框 · Ctrl+Enter 檢查答案', vi: 'Phím tắt: Tab chuyển ô · Ctrl+Enter kiểm tra' },
+  'codelab.backList': { zh: '返回 Code Lab 目錄', vi: 'Về danh sách Code Lab' },
+  'codelab.homeCardTitle': { zh: '程式碼實戰區（Code Lab）', vi: 'Khu Code Lab (Ôn thi viết code C)' },
+  'codelab.homeCardDesc': {
+    zh: '涵蓋 6 大單元 C 語言核心程式：逐行解說、1–3 行填空與模擬期末手寫測驗。',
+    vi: 'Tổng hợp code C trọng tâm của 6 chương: giải thích từng dòng, điền 1–3 dòng thiếu và thi thử.'
+  }
 };
